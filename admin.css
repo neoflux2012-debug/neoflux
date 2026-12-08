@@ -1,0 +1,1240 @@
+/* ==========================================
+   NEO FLUX - PAINEL ADMIN (admin.css)
+   ========================================== */
+
+/* Variáveis Globais */
+:root {
+    --cor-fundo: #050505;
+    --cor-fundo-alt: #0a0a0a;
+    --cor-card: #121212;
+    --cor-card-hover: #161616;
+    --cor-azul: #00d2ff;
+    --cor-roxo: #8a2be2;
+    --texto-principal: #ffffff;
+    --texto-secundario: #a0a0a0;
+    --texto-terciario: #6b6b6b;
+    --borda-sutil: #2a2a2a;
+    --borda-hover: #3a3a3a;
+    
+    --gradiente-neo: linear-gradient(135deg, var(--cor-azul) 0%, var(--cor-roxo) 100%);
+    --sombra-media: 0 4px 20px rgba(0, 0, 0, 0.5);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image:
+        radial-gradient(ellipse at top, rgba(138, 43, 226, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom, rgba(0, 210, 255, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+/* Header e Logo */
+header {
+    width: 100%;
+    padding: 40px 20px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.logo {
+    max-width: 160px;
+    filter: drop-shadow(0 0 24px rgba(138, 43, 226, 0.4));
+    transition: var(--transition);
+    animation: logoFloat 6s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* Controle de Telas */
+main {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tela {
+    display: none;
+    animation: fadeIn 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+}
+
+.tela.ativa { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tipografia */
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+
+h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: var(--gradiente-neo);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+}
+
+h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 10px; }
+p { text-align: center; color: var(--texto-secundario); margin-bottom: 15px; line-height: 1.6; font-size: 0.95rem; }
+a { color: var(--cor-azul); text-decoration: none; transition: var(--transition); }
+
+/* Formulários */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--cor-card);
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid var(--borda-sutil);
+    width: 100%;
+    box-shadow: var(--sombra-media);
+}
+
+label {
+    font-size: 0.88rem;
+    color: var(--texto-principal);
+    font-weight: 500;
+    margin-bottom: -4px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px 15px;
+    background-color: var(--cor-fundo-alt);
+    border: 1px solid var(--borda-sutil);
+    border-radius: 6px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+input:focus, select:focus {
+    border-color: var(--cor-roxo);
+    box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+}
+/* Botões */
+.botao-principal {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--gradiente-neo);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 14px rgba(138, 43, 226, 0.3);
+}
+
+.botao-principal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(138, 43, 226, 0.45);
+}
+
+/* ==========================================
+   LAYOUT DO PAINEL ADMIN
+   ========================================== */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.admin-titulo {
+    color: var(--cor-azul);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.admin-titulo i {
+    color: var(--cor-azul);
+    filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.5));
+    width: 32px;
+    height: 32px;
+}
+
+.botao-admin-sair {
+    width: auto;
+    padding: 12px 22px;
+    background: #333;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.botao-admin-sair:hover { background: #444; }
+
+/* Monitor */
+.admin-card-monitor {
+    background: linear-gradient(135deg, rgba(243,156,18,0.15) 0%, rgba(230,126,34,0.10) 100%), #121212;
+    border: 1px solid #f39c12;
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(243, 156, 18, 0.08);
+}
+
+.admin-card-monitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-card-monitor-titulo {
+    color: #f39c12;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.admin-card-monitor-titulo i { width: 24px; height: 24px; }
+
+.admin-card-monitor-subtitulo {
+    margin: 0;
+    color: #ccc;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.admin-monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.admin-monitor-stat {
+    background: #0a0a0a;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+    transition: all 0.25s ease;
+}
+
+.admin-monitor-stat:hover {
+    border-color: #555;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.admin-monitor-stat-label {
+    margin: 0;
+    color: #888;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.admin-monitor-stat-valor {
+    margin: 8px 0 0 0;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.admin-stat-laranja { color: #ff9800; }
+.admin-stat-azul { color: var(--cor-azul); }
+.admin-stat-vermelho { color: #e74c3c; }
+
+.botao-admin-whatsapp {
+    margin-top: 20px;
+    width: auto;
+    padding: 12px 22px;
+    background: #25D366;
+    font-size: 0.88rem;
+}
+
+.botao-admin-whatsapp:hover { background: #1eb85a; }
+
+/* Autopilot */
+.admin-card-autopilot {
+    background: #0a0a0a;
+    border: 1px dashed #f39c12;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.admin-autopilot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.admin-autopilot-titulo {
+    color: #f39c12;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.admin-autopilot-titulo i { width: 20px; height: 20px; }
+
+.admin-autopilot-subtitulo {
+    color: #888;
+    font-size: 0.8rem;
+    margin: 5px 0 0 0;
+    text-align: left;
+}
+
+.admin-btn-ausente {
+    padding: 11px 22px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    background: #333;
+    color: #ccc;
+    transition: all 0.3s ease;
+    font-size: 0.88rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-btn-ausente:hover { background: #444; color: white; }
+
+.admin-painel-despacho {
+    display: none;
+    margin-top: 24px;
+    border-top: 1px solid #333;
+    padding-top: 24px;
+}
+
+.admin-despacho-titulo {
+    color: white;
+    margin: 0 0 16px 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.admin-lista-despacho {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.admin-tabela-titulo {
+    color: white;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.admin-tabela-titulo i { color: #f39c12; width: 18px; height: 18px; }
+
+.admin-tabela-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--borda-sutil);
+    background: var(--cor-card);
+}
+
+/* Tabelas Gerais */
+.tabela-admin {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    color: #ccc;
+    font-size: 0.88rem;
+    min-width: 650px;
+}
+
+.tabela-admin thead {
+    background: #0a0a0a;
+    border-bottom: 2px solid #333;
+}
+
+.tabela-admin th {
+    padding: 16px 18px;
+    color: #888;
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.tabela-admin td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #222;
+    vertical-align: middle;
+    line-height: 1.5;
+}
+
+.tabela-admin tbody tr { transition: background 0.2s ease; }
+.tabela-admin tbody tr:hover { background: rgba(0, 210, 255, 0.04); }
+.tabela-admin tbody tr:last-child td { border-bottom: none; }
+
+/* Células e Badges */
+.tabela-admin .cliente-nome {
+    color: white;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.92rem;
+}
+
+.tabela-admin .cliente-email {
+    color: #888;
+    font-size: 0.78rem;
+    display: block;
+}
+
+.tabela-admin .cliente-plano {
+    color: var(--cor-azul);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+}
+
+.tabela-admin .badge-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabela-admin .badge-ativo {
+    background: rgba(0, 200, 83, 0.15);
+    color: #00c853;
+    border: 1px solid rgba(0, 200, 83, 0.4);
+}
+
+.tabela-admin .badge-pendente {
+    background: rgba(255, 152, 0, 0.15);
+    color: #ff9800;
+    border: 1px solid rgba(255, 152, 0, 0.4);
+}
+
+.tabela-admin .badge-vencido {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.4);
+}
+
+.tabela-admin .badge-suspenso {
+    background: rgba(150, 150, 150, 0.15);
+    color: #bbb;
+    border: 1px solid rgba(150, 150, 150, 0.4);
+}
+
+.tabela-admin .btn-acao {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 2px;
+    white-space: nowrap;
+}
+
+.tabela-admin .btn-acao:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.tabela-admin .btn-pago {
+    background: rgba(0, 200, 83, 0.15);
+    color: #00c853;
+    border: 1px solid #00c853;
+}
+
+.tabela-admin .btn-pago:hover {
+    background: #00c853;
+    color: white;
+}
+
+.tabela-admin .btn-suspender {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+.tabela-admin .btn-suspender:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+.tabela-admin .btn-plano {
+    background: rgba(52, 152, 219, 0.15);
+    color: #3498db;
+    border: 1px solid #3498db;
+}
+
+.tabela-admin .btn-plano:hover {
+    background: #3498db;
+    color: white;
+}
+
+/* 🔹 NOVO BOTÃO EXCLUIR */
+.tabela-admin .btn-excluir {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border: 1px solid #c0392b;
+}
+
+.tabela-admin .btn-excluir:hover {
+    background: #c0392b;
+    color: white;
+}
+
+.texto-centro { text-align: center; }
+.texto-direita { text-align: right; }
+.admin-tabela-vazia {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Caixa de Clientes */
+.admin-caixa-clientes {
+    background: var(--cor-card);
+    border: 1px solid var(--borda-sutil);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 25px;
+}
+
+.admin-clientes-titulo {
+    color: white;
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borda-sutil);
+}
+
+.admin-clientes-titulo i {
+    color: var(--cor-azul);
+    width: 22px;
+    height: 22px;
+}
+
+/* Filtros */
+.admin-filtros {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.admin-input-busca {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 16px;
+    background: #000;
+    border: 1px solid var(--borda-sutil);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.admin-input-busca:focus {
+    border-color: var(--cor-roxo);
+    outline: none;
+}
+
+/* ==========================================
+   RESPONSIVIDADE (Celular)
+   ========================================== */
+@media (max-width: 900px) {
+    .admin-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .admin-titulo { font-size: 1.5rem; }
+    .botao-admin-sair { width: 100%; }
+
+    .admin-monitor-grid { grid-template-columns: 1fr; }
+    .admin-monitor-stat-valor { font-size: 1.6rem; }
+
+    .admin-autopilot-header { flex-direction: column; align-items: stretch; }
+    .admin-btn-ausente { width: 100%; justify-content: center; }
+
+    .admin-caixa-clientes { padding: 18px; }
+    .admin-filtros { flex-direction: column; }
+    .admin-input-busca { min-width: 100%; }
+
+    /* Tabela vira Cards */
+    .tabela-admin { min-width: 100%; display: block; }
+    .tabela-admin thead { display: none; }
+    
+    .tabela-admin tbody, .tabela-admin tr, .tabela-admin td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabela-admin tr {
+        background: #0a0a0a;
+        border: 1px solid var(--borda-sutil);
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+
+    .tabela-admin td {
+        padding: 8px 0;
+        border-bottom: 1px dashed #222;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+    }
+
+    .tabela-admin td:last-child { border-bottom: none; }
+
+    .tabela-admin td::before {
+        content: attr(data-label);
+        color: #888;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-right: 12px;
+    }
+
+    .tabela-admin .btn-acao {
+        flex: 1;
+        justify-content: center;
+        padding: 10px;
+        margin: 4px 2px;
+    }
+}
+
+/* MARKETPLACE - ADMIN */
+.admin-marketplace{margin:30px 0 50px;padding:26px;background:#101018;border:1px solid #37304a;border-radius:18px}
+.admin-marketplace-title{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.admin-marketplace-title h2{display:flex;align-items:center;gap:10px;text-align:left;margin:0 0 8px;font-size:1.45rem}
+.admin-marketplace-title p{text-align:left;margin:0}
+.admin-market-btn,.admin-market-list button{padding:10px 16px;background:#25153a;color:white;border:1px solid #8a2be2;border-radius:9px;cursor:pointer;margin:6px 8px 0 0}
+.admin-market-list button:hover,.admin-market-btn:hover{background:#452269}
+.admin-market-list button:disabled{opacity:.5;cursor:wait}
+#market-admin-status{text-align:left;margin:16px 0;color:#b9a5e8}
+.admin-market-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.admin-market-stats>div{background:#181320;border:1px solid #37304a;padding:18px;border-radius:12px}
+.admin-market-stats small{display:block;color:#aaa;margin-bottom:10px}
+.admin-market-stats strong{font-size:1.9rem;color:#d2adff}
+.admin-market-section{margin-top:26px}
+.admin-market-section h3{margin-bottom:14px}
+.admin-market-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.admin-market-list article{padding:18px;background:#17141e;border:1px solid #36303e;border-radius:12px;overflow-wrap:anywhere}
+.admin-market-list article strong{display:block;margin-bottom:10px}
+.admin-market-list article p{text-align:left;margin:0 0 12px;font-size:.85rem}
+@media(max-width:650px){.admin-marketplace{padding:16px}.admin-market-stats{grid-template-columns:1fr}}
+
+/* Painel de precos */
+.admin-precos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.admin-precos-item{border:1px solid #49405f;background:rgba(138,43,226,.07);border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:9px}
+.admin-precos-item h4{margin:0;color:#e7d6ff}
+.admin-precos-item label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#ddd}
+.admin-precos-item input,.admin-precos-item select{box-sizing:border-box;width:100%;padding:9px;border-radius:7px;border:1px solid #555;background:#171421;color:#fff}
+.admin-precos-item label.admin-precos-check{flex-direction:row;align-items:center}
+.admin-precos-item .admin-precos-check input{width:auto}
+.admin-precos-aviso{border-left:3px solid #f39c12;padding:12px;background:rgba(243,156,18,.09);line-height:1.5}
+/* ==========================================
+   NEO FLUX ADMIN 2.0
+   MENU LATERAL E NAVEGAÇÃO
+========================================== */
+
+main {
+    max-width: 1600px;
+}
+
+.neo-admin-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.neo-admin-sidebar {
+    position: sticky;
+    top: 20px;
+    padding: 24px 14px;
+    background: #100c19;
+    border: 1px solid #35264b;
+    border-radius: 18px;
+    min-height: 540px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.neo-sidebar-marca {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.neo-sidebar-marca strong {
+    color: #ffffff;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.neo-sidebar-marca small {
+    color: #a995c7;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.neo-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.neo-nav-btn {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: #b6a7c9;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.neo-nav-btn:hover {
+    background: #241735;
+    color: white;
+}
+
+.neo-nav-btn.ativo {
+    background: linear-gradient(110deg, #502480, #302047);
+    color: white;
+    border-color: #7642ae;
+    font-weight: 600;
+}
+
+.neo-sidebar-rodape {
+    margin-top: auto;
+    padding: 10px;
+    color: #786a91;
+    font-size: 11px;
+}
+
+.neo-admin-conteudo {
+    min-width: 0;
+}
+
+.neo-admin-conteudo > [data-admin-secao] {
+    display: none;
+}
+
+.neo-admin-conteudo > [data-admin-secao].neo-secao-ativa {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.neo-admin-conteudo .admin-marketplace,
+.neo-admin-conteudo .admin-caixa-clientes {
+    margin-top: 0;
+}
+
+@media (max-width: 850px) {
+    .neo-admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .neo-admin-sidebar {
+        position: static;
+        min-height: auto;
+        gap: 14px;
+    }
+
+    .neo-sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .neo-nav-btn {
+        min-width: max-content;
+        text-align: center;
+    }
+}
+/* NEO FLUX - VISÃO GERAL */
+
+.neo-dashboard-inicio {
+    display: none;
+}
+
+.neo-dashboard-inicio.neo-secao-ativa {
+    display: block;
+}
+
+.neo-boas-vindas {
+    padding: 28px;
+    background: linear-gradient(120deg, #25143b, #100d1a);
+    border: 1px solid #503271;
+    border-radius: 18px;
+    margin-bottom: 22px;
+}
+
+.neo-boas-vindas span {
+    color: #bd94f5;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.neo-boas-vindas h2 {
+    color: white;
+    background: none;
+    -webkit-text-fill-color: white;
+    text-align: left;
+    margin: 12px 0;
+}
+
+.neo-boas-vindas p,
+.neo-dashboard-resumo p {
+    text-align: left;
+}
+
+.neo-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.neo-dashboard-card {
+    padding: 24px;
+    background: #171121;
+    border: 1px solid #39274e;
+    border-radius: 15px;
+}
+
+.neo-dashboard-card span {
+    display: block;
+    color: #b6a7c9;
+    font-size: 13px;
+}
+
+.neo-dashboard-card strong {
+    display: block;
+    color: white;
+    font-size: 34px;
+    margin-top: 12px;
+}
+
+.neo-dashboard-resumo {
+    margin-top: 22px;
+    padding: 24px;
+    background: #171121;
+    border: 1px solid #39274e;
+    border-radius: 15px;
+}
+
+.neo-dashboard-atalhos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.neo-dashboard-atalhos button {
+    padding: 15px;
+    border: 1px solid #66408e;
+    border-radius: 10px;
+    background: #2b1a40;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.neo-dashboard-atalhos button:hover {
+    background: #472669;
+}
+
+@media (max-width: 650px) {
+    .neo-dashboard-grid,
+    .neo-dashboard-atalhos {
+        grid-template-columns: 1fr;
+    }
+}
+/* EDITOR DE PLANOS - NEO FLUX */
+
+.neo-preco-grupo {
+    padding: 15px;
+    background: rgba(20, 13, 33, 0.7);
+    border: 1px solid #44305e;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.neo-preco-grupo h5 {
+    margin: 0 0 5px;
+    color: #c89aff;
+    font-size: 14px;
+}
+
+.neo-preco-previa {
+    padding: 16px;
+    background: #251637;
+    border: 1px solid #8151b5;
+    border-radius: 12px;
+}
+
+.neo-preco-previa h5 {
+    margin: 0 0 12px;
+    color: #d7b4ff;
+}
+
+.neo-preco-previa p {
+    margin: 10px 0;
+    color: white;
+    font-size: 13px;
+}
+
+.neo-preco-previa strong {
+    color: #b88aff;
+    font-size: 18px;
+}
+
+.neo-preco-previa del {
+    color: #92869d;
+    margin-right: 8px;
+}
+
+.neo-preco-previa small {
+    display: block;
+    color: #b5a1cb;
+    margin-top: 4px;
+}
+/* =========================================
+   NEO FLUX ADMIN 2.0 - EDITOR INTELIGENTE
+========================================= */
+
+.neo-editor-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+.neo-editor-menu {
+    background: #140f20;
+    border: 1px solid #49315f;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.neo-editor-menu h4 {
+    color: #cda7ff;
+    font-size: 13px;
+    margin: 10px 0 14px;
+}
+
+.neo-editor-familias {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 25px;
+}
+
+.neo-familia-btn,
+.neo-plano-btn {
+    font-family: inherit;
+    cursor: pointer;
+    color: #c8b6dc;
+    background: #21172e;
+    border: 1px solid #403052;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.neo-familia-btn {
+    padding: 11px 5px;
+    font-size: 12px;
+}
+
+.neo-editor-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.neo-plano-btn {
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+    font-size: 13px;
+}
+
+.neo-familia-btn:hover,
+.neo-plano-btn:hover {
+    background: #38214f;
+    color: white;
+}
+
+.neo-familia-btn.ativo,
+.neo-plano-btn.ativo {
+    background: #59328b;
+    color: white;
+    border-color: #a66be8;
+    font-weight: 600;
+}
+
+.neo-editor-principal {
+    min-width: 0;
+    background: #140f20;
+    border: 1px solid #49315f;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.neo-editor-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.neo-editor-cabecalho small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ac86d9;
+}
+
+.neo-editor-cabecalho h3 {
+    color: white;
+    margin: 6px 0 0;
+}
+
+.neo-editor-indicador {
+    color: #cba6f5;
+    background: #2b1c40;
+    padding: 9px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* Apenas um card visível por vez */
+
+#precos-planos-grid {
+    display: block;
+    margin: 0;
+}
+
+#precos-planos-grid .admin-precos-item {
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+#precos-planos-grid .admin-precos-item.neo-plano-visivel {
+    display: flex;
+}
+
+#precos-planos-grid .neo-preco-grupo {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+    .neo-editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .neo-editor-lista {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .neo-editor-principal {
+        padding: 14px;
+    }
+}
+/* ABA TESTE GRÁTIS */
+.neo-teste-admin { margin-bottom: 25px; }
+.neo-teste-descricao { text-align: left; margin: 12px 0 20px; }
+.neo-teste-resumo { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:22px; }
+.neo-teste-resumo article { background:#0a0a0a; border:1px solid #333; border-radius:12px; padding:18px; }
+.neo-teste-resumo small { display:block; color:#aaa; margin-bottom:8px; }
+.neo-teste-resumo strong { font-size:1.9rem; color:#b78aff; }
+#neo-teste-filtro { max-width:250px; }
+@media(max-width:900px){ #neo-teste-filtro { max-width:none; } }
+
+/* =====================================
+   NEO FLUX - TESTE GRÁTIS ADMIN
+   ===================================== */
+
+.neo-teste-cabecalho {
+    margin-bottom: 25px;
+}
+
+.neo-teste-cabecalho h2 {
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+.neo-teste-cabecalho p {
+    text-align: left;
+}
+
+.neo-teste-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.neo-teste-card {
+    background: #0a0a0a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.neo-teste-card span {
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+.neo-teste-card strong {
+    color: #fff;
+    font-size: 2rem;
+}
+
+.neo-teste-card:nth-child(1) strong {
+    color: #00c853;
+}
+
+.neo-teste-card:nth-child(2) strong {
+    color: #ff9800;
+}
+
+.neo-teste-card:nth-child(3) strong {
+    color: #e74c3c;
+}
+
+.neo-teste-card:nth-child(4) strong {
+    color: #b066ff;
+}
+
+.neo-teste-aviso {
+    margin-top: 20px;
+    color: #888;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+@media (max-width: 900px) {
+    .neo-teste-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .neo-teste-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Restrições administrativas */
+.neo-restricoes-admin { display:none; width:100%; }
+.neo-restricoes-admin.neo-secao-ativa { display:block; }
+.neo-restricoes-topo { margin-bottom:22px; }
+.neo-restricoes-topo h2 { font-size:25px; margin-bottom:7px; }
+.neo-restricoes-topo p { color:var(--texto-secundario); }
+.neo-restricoes-form,.neo-restricoes-lista { background:var(--cor-card);border:1px solid var(--borda-sutil);border-radius:16px;padding:22px;margin:18px 0; }
+.neo-restricoes-form label { display:block;margin:14px 0 7px;color:#ddd;font-size:13px;font-weight:600; }
+.neo-restricoes-form input,.neo-restricoes-form select,.neo-restricoes-form textarea { width:100%;padding:12px 14px;border-radius:9px;border:1px solid var(--borda-sutil);background:#090909;color:white;outline:none; }
+.neo-restricoes-form textarea { resize:vertical; }
+.neo-restricoes-form button { margin-top:18px; }
+.neo-restricoes-lista h3 { margin-bottom:14px; }
+.neo-restricao-item { background:#1a1a1a;border:1px solid #303030;border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:9px; }
+.neo-restricao-item span { color:#ffbd66;font-size:13px; }
+.neo-restricao-item p,.neo-restricao-item small { color:#c3c3c3; }
+.neo-restricao-item button { align-self:flex-start;margin-top:8px; }
