@@ -1,0 +1,3027 @@
+
+/* =====================================================
+   NEO FOOD — IDENTIDADE VISUAL
+   ETAPA 1 — BASE, LOGIN E ESTRUTURA PRINCIPAL
+===================================================== */
+
+/* 1. VARIÁVEIS DO SISTEMA */
+:root {
+    --roxo-950: #241044;
+    --roxo-900: #32145c;
+    --roxo-800: #452078;
+    --roxo-700: #5b2c91;
+    --roxo-600: #7040aa;
+    --roxo-500: #8558bd;
+    --roxo-100: #eee7f7;
+    --roxo-50: #f7f3fb;
+
+    --verde-700: #16845b;
+    --verde-600: #1c9b6b;
+    --verde-100: #e2f5ec;
+
+    --fundo: #f6f7fb;
+    --superficie: #ffffff;
+    --texto: #252238;
+    --texto-secundario: #77758a;
+    --borda: #e9e7ef;
+
+    --vermelho: #d94b5b;
+    --vermelho-claro: #fff0f1;
+    --amarelo: #d99a24;
+    --amarelo-claro: #fff7e6;
+    --azul: #3979c9;
+    --azul-claro: #edf4ff;
+
+    --sombra-leve: 0 3px 14px rgba(39, 24, 65, 0.05);
+    --sombra-card: 0 8px 28px rgba(39, 24, 65, 0.07);
+    --sombra-forte: 0 18px 55px rgba(39, 24, 65, 0.13);
+
+    --raio-pequeno: 8px;
+    --raio-medio: 14px;
+    --raio-grande: 20px;
+
+    --largura-sidebar: 260px;
+    --transicao: 0.25s ease;
+}
+
+/* 2. RESET E CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 14px;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--roxo-100);
+    color: var(--roxo-900);
+}
+
+/* 3. BARRA DE ROLAGEM */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d8d1e2;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--roxo-500);
+}
+
+/* 4. TELA DE LOGIN */
+.tela-login {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: var(--superficie);
+}
+
+.login-apresentacao {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 58px 65px;
+    color: white;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,.13), transparent 27%),
+        radial-gradient(circle at 15% 90%, rgba(145,105,205,.3), transparent 35%),
+        linear-gradient(145deg, #241044 0%, #452078 55%, #7040aa 100%);
+}
+
+.login-apresentacao::before,
+.login-apresentacao::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.login-apresentacao::before {
+    width: 430px;
+    height: 430px;
+    right: -180px;
+    bottom: -120px;
+}
+
+.login-apresentacao::after {
+    width: 300px;
+    height: 300px;
+    right: -110px;
+    bottom: -55px;
+}
+
+.login-marca,
+.sidebar-marca {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.login-marca {
+    position: relative;
+    z-index: 1;
+    font-family: "Outfit", sans-serif;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.login-marca strong,
+.login-marca-mobile strong {
+    font-weight: 800;
+}
+
+.marca-icone {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: rgba(255,255,255,.15);
+    color: white;
+    font-size: 21px;
+}
+
+.login-texto {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: auto 0;
+}
+
+.login-etiqueta,
+.form-etiqueta {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.login-etiqueta {
+    margin-bottom: 24px;
+    color: #d9c7f4;
+}
+
+.login-texto h1 {
+    margin-bottom: 22px;
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(38px, 4.5vw, 62px);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -1.8px;
+}
+
+.login-texto p {
+    max-width: 440px;
+    color: rgba(255,255,255,.76);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.login-rodape {
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,.65);
+    font-size: 12px;
+}
+
+.login-formulario-area {
+    display: grid;
+    place-items: center;
+    padding: 50px 35px;
+    background: #fff;
+}
+
+.login-formulario {
+    width: 100%;
+    max-width: 410px;
+}
+
+.login-marca-mobile {
+    display: none;
+}
+
+.form-etiqueta {
+    margin-bottom: 13px;
+    color: var(--roxo-600);
+}
+
+.login-formulario h2 {
+    margin-bottom: 10px;
+    font-family: "Outfit", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.login-formulario > p {
+    margin-bottom: 34px;
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+.login-formulario label {
+    display: block;
+    margin: 19px 0 9px;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campo-login {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: #fbfaff;
+    transition: var(--transicao);
+}
+
+.campo-login:focus-within {
+    border-color: var(--roxo-500);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(112,64,170,.10);
+}
+
+.campo-login i {
+    color: var(--roxo-500);
+    font-size: 16px;
+}
+
+.campo-login input {
+    width: 100%;
+    height: 50px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.campo-login input::placeholder {
+    color: #aaa6b5;
+}
+
+.login-erro {
+    margin-top: 12px;
+    color: var(--vermelho);
+    font-size: 12px;
+}
+
+.btn-login {
+    width: 100%;
+    min-height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    border: none;
+    border-radius: var(--raio-medio);
+    background: linear-gradient(110deg, var(--roxo-800), var(--roxo-600));
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(91,44,145,.22);
+    transition: var(--transicao);
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(91,44,145,.30);
+}
+
+.login-seguranca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.login-seguranca i {
+    color: var(--verde-600);
+}
+
+/* 5. ESTRUTURA DO SISTEMA */
+/* 5. ESTRUTURA DO SISTEMA */
+.neofood-app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.neofood-app:not([hidden]) {
+    display: block;
+}
+
+.neofood-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.neofood-conteudo {
+    width: calc(100% - var(--largura-sidebar));
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--largura-sidebar);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-rodape {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+}
+
+.sidebar {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--largura-sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 17px 18px;
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid var(--borda);
+}
+
+.sidebar-marca {
+    padding: 0 10px 25px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.sidebar-marca .marca-icone {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, var(--roxo-800), var(--roxo-500));
+    box-shadow: 0 5px 12px rgba(91,44,145,.2);
+}
+
+.sidebar-marca strong {
+    display: block;
+    color: var(--roxo-900);
+    font-family: "Outfit", sans-serif;
+    font-size: 17px;
+    letter-spacing: .5px;
+}
+
+.sidebar-marca small {
+    display: block;
+    margin-top: 3px;
+    color: var(--texto-secundario);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.sidebar-estabelecimento {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 20px 2px 23px;
+    padding: 13px;
+    border: 1px solid #eee8f5;
+    border-radius: 12px;
+    background: var(--roxo-50);
+}
+
+.sidebar-estabelecimento span,
+.sidebar-plano > span {
+    color: var(--texto-secundario);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.sidebar-estabelecimento strong {
+    overflow: hidden;
+    color: var(--roxo-900);
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menu-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-titulo {
+    margin: 15px 10px 7px;
+    color: #a09aaa;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.menu-item {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: #716d7e;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transicao);
+}
+
+.menu-item i {
+    width: 19px;
+    color: #9690a2;
+    text-align: center;
+    font-size: 15px;
+    transition: var(--transicao);
+}
+
+.menu-item:hover {
+    background: var(--roxo-50);
+    color: var(--roxo-800);
+}
+
+.menu-item:hover i {
+    color: var(--roxo-600);
+}
+
+.menu-item.ativo {
+    background: linear-gradient(100deg, var(--roxo-800), var(--roxo-600));
+    color: white;
+    box-shadow: 0 5px 13px rgba(91,44,145,.18);
+}
+
+.menu-item.ativo i {
+    color: white;
+}
+
+.sidebar-plano {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: auto;
+    padding: 15px;
+    border: 1px solid #e9e0f4;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #faf7ff, #f0e9f9);
+}
+
+.sidebar-plano strong {
+    color: var(--roxo-800);
+    font-family: "Outfit", sans-serif;
+    font-size: 19px;
+}
+
+.sidebar-plano small {
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+.btn-sair {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 0 13px;
+    border: 1px solid #f3e3e5;
+    border-radius: 11px;
+    background: #fff8f8;
+    color: var(--vermelho);
+    font-size: 12px;
+    font-weight: 700;
+    transition: var(--transicao);
+}
+
+.btn-sair:hover {
+    background: var(--vermelho-claro);
+}
+
+/* 6. ÁREA PRINCIPAL E CABEÇALHO */
+.conteudo-principal {
+    width: calc(100% - var(--largura-sidebar));
+    min-height: 100vh;
+    margin-left: var(--largura-sidebar);
+}
+
+.topbar {
+    position: sticky;
+    z-index: 50;
+    top: 0;
+    min-height: 83px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 35px;
+    border-bottom: 1px solid var(--borda);
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(14px);
+}
+
+.topbar-titulo > span {
+    color: var(--roxo-600);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.topbar-titulo h1 {
+    margin-top: 3px;
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.topbar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.usuario-avatar {
+    width: 41px;
+    height: 41px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e9def5;
+    border-radius: 13px;
+    background: var(--roxo-50);
+    color: var(--roxo-700);
+    font-size: 15px;
+}
+
+.topbar-usuario strong {
+    display: block;
+    color: var(--texto);
+    font-size: 12px;
+}
+
+.topbar-usuario small {
+    display: block;
+    margin-top: 3px;
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+.btn-menu-mobile {
+    display: none;
+}
+
+/* 7. ÁREAS DOS MÓDULOS */
+.modulo-tela {
+    width: 100%;
+    padding: 30px 35px 45px;
+    animation: entradaModulo .3s ease both;
+}
+
+@keyframes entradaModulo {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 8. CABEÇALHOS DOS MÓDULOS */
+.cabecalho-modulo,
+.modulo-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.cabecalho-modulo h2,
+.modulo-cabecalho h2 {
+    margin: 5px 0 7px;
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.cabecalho-modulo p,
+.modulo-cabecalho p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.etiqueta-modulo {
+    color: var(--roxo-600);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+/* 9. BOTÕES GERAIS */
+.modulo-tela button:not(.menu-item):not(.btn-menu-mobile),
+.painel-conteudo button {
+    transition: var(--transicao);
+}
+
+.modulo-tela button:not(.menu-item):not(.btn-menu-mobile) {
+    border-radius: 10px;
+}
+
+.modulo-tela button:hover:not(:disabled) {
+    filter: brightness(.97);
+}
+
+/* 10. PAINÉIS E CARDS */
+.painel-card,
+.painel-conteudo,
+.painel-conteudo-gerencia,
+.bloco-configuracao {
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+    background: var(--superficie);
+    box-shadow: var(--sombra-leve);
+}
+
+.painel-card,
+.painel-conteudo {
+    padding: 23px;
+}
+
+.painel-card h3,
+.bloco-configuracao h3 {
+    margin-bottom: 8px;
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+}
+
+.painel-card p,
+.bloco-configuracao p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 11. INDICADORES */
+.inicio-indicadores,
+.grade-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 23px;
+}
+
+.indicador-card,
+.card-indicador {
+    min-width: 0;
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+    background: white;
+    box-shadow: var(--sombra-leve);
+    transition: var(--transicao);
+}
+
+.indicador-card:hover,
+.card-indicador:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-card);
+}
+
+.indicador-card > i,
+.card-indicador > i,
+.indicador-icone {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: var(--roxo-100);
+    color: var(--roxo-700);
+    font-size: 17px;
+}
+
+.indicador-card span,
+.card-indicador p {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.indicador-card strong,
+.card-indicador strong {
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* 12. CONTEÚDO DA VISÃO GERAL */
+.boas-vindas {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 175px;
+    margin-bottom: 23px;
+    padding: 30px 35px;
+    overflow: hidden;
+    border-radius: var(--raio-grande);
+    background: linear-gradient(115deg, #32145c, #7040aa);
+    color: white;
+    box-shadow: 0 10px 25px rgba(69,32,120,.17);
+}
+
+.boas-vindas span {
+    color: #d9c7f4;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.boas-vindas h2 {
+    margin: 9px 0;
+    font-family: "Outfit", sans-serif;
+    font-size: 27px;
+}
+
+.boas-vindas p {
+    color: rgba(255,255,255,.75);
+    font-size: 12px;
+}
+
+.boas-vindas-icone {
+    width: 95px;
+    height: 95px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 28px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-size: 39px;
+}
+
+.inicio-conteudo {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 18px;
+}
+
+/* 13. CONFIGURAÇÕES */
+.grade-configuracoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.bloco-configuracao {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    transition: var(--transicao);
+}
+
+.bloco-configuracao:hover {
+    transform: translateY(-2px);
+    border-color: #d9c8eb;
+    box-shadow: var(--sombra-card);
+}
+
+.bloco-configuracao .indicador-icone {
+    flex-shrink: 0;
+}
+
+/* 14. ESTADOS VAZIOS E MENSAGENS */
+.mensagem-vazia,
+.estado-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 170px;
+    padding: 25px;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+.mensagem-vazia > i,
+.estado-vazio > i {
+    color: var(--roxo-500);
+    font-size: 28px;
+}
+
+.mensagem-vazia h3 {
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+}
+
+.mensagem-vazia p,
+.estado-vazio p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 15. STATUS E INDICADORES */
+.status-atualizacao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #d8efe3;
+    border-radius: 30px;
+    background: var(--verde-100);
+    color: var(--verde-700);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-ponto {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--verde-600);
+    box-shadow: 0 0 0 4px rgba(28,155,107,.12);
+}
+
+/* 16. RESPONSIVIDADE */
+@media (max-width: 1150px) {
+    .inicio-indicadores,
+    .grade-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .modulo-tela {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+
+    .topbar {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+}
+
+@media (max-width: 850px) {
+    :root {
+        --largura-sidebar: 245px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+        box-shadow: var(--sombra-forte);
+    }
+
+    .sidebar.aberto {
+        transform: translateX(0);
+    }
+
+    .neofood-conteudo {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+}
+
+    .btn-menu-mobile {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--borda);
+        border-radius: 11px;
+        background: white;
+        color: var(--roxo-800);
+        font-size: 17px;
+    }
+
+    .topbar {
+        justify-content: flex-start;
+    }
+
+    .topbar-usuario {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    .tela-login {
+        grid-template-columns: 1fr;
+    }
+
+    .login-apresentacao {
+        display: none;
+    }
+
+    .login-formulario-area {
+        min-height: 100vh;
+        padding: 35px 24px;
+    }
+
+    .login-marca-mobile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 45px;
+        color: var(--roxo-800);
+        font-family: "Outfit", sans-serif;
+        font-size: 21px;
+    }
+
+    .login-marca-mobile i {
+        width: 39px;
+        height: 39px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--roxo-800);
+        color: white;
+    }
+
+    .login-formulario h2 {
+        font-size: 28px;
+    }
+
+    .topbar {
+        min-height: 72px;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .topbar-titulo h1 {
+        font-size: 17px;
+    }
+
+    .topbar-usuario strong {
+        max-width: 105px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .topbar-usuario small {
+        font-size: 9px;
+    }
+
+    .usuario-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .modulo-tela {
+        padding: 22px 16px 35px;
+    }
+
+    .boas-vindas {
+        min-height: 145px;
+        padding: 23px;
+    }
+
+    .boas-vindas h2 {
+        font-size: 21px;
+    }
+
+    .boas-vindas-icone {
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
+        font-size: 25px;
+    }
+
+    .inicio-indicadores,
+    .grade-indicadores {
+        gap: 11px;
+    }
+
+    .indicador-card,
+    .card-indicador {
+        min-height: 95px;
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .indicador-card > i,
+    .card-indicador > i,
+    .indicador-icone {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .indicador-card strong,
+    .card-indicador strong {
+        font-size: 17px;
+    }
+
+    .inicio-conteudo,
+    .grade-configuracoes {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-modulo,
+    .modulo-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cabecalho-modulo h2,
+    .modulo-cabecalho h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 390px) {
+    .inicio-indicadores,
+    .grade-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar-usuario > div:last-child {
+        display: none;
+    }
+}
+
+/* =====================================================
+   NEO FOOD — ETAPA 2
+   ATENDIMENTO, COZINHA, GARÇOM, CAIXA E ESTOQUE
+===================================================== */
+
+/* 1. FORMULÁRIOS E CAMPOS GERAIS */
+.modulo-tela input,
+.modulo-tela select,
+.modulo-tela textarea,
+.painel-conteudo input,
+.painel-conteudo select,
+.painel-conteudo textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: var(--texto);
+    font-size: 13px;
+    transition: var(--transicao);
+}
+
+.modulo-tela textarea,
+.painel-conteudo textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.modulo-tela input:focus,
+.modulo-tela select:focus,
+.modulo-tela textarea:focus,
+.painel-conteudo input:focus,
+.painel-conteudo select:focus,
+.painel-conteudo textarea:focus {
+    border-color: var(--roxo-500);
+    box-shadow: 0 0 0 3px rgba(112,64,170,.10);
+}
+
+.modulo-tela input::placeholder,
+.modulo-tela textarea::placeholder {
+    color: #aaa6b5;
+}
+
+/* 2. BOTÕES GERAIS DOS MÓDULOS */
+.modulo-tela button:not(.menu-item):not(.btn-menu-mobile),
+.painel-conteudo button,
+#neo-food-pedidos button,
+#neo-food-cozinha button,
+#neo-food-garcom button,
+#neo-food-caixa button,
+#neo-food-estoque button {
+    min-height: 39px;
+    padding: 10px 15px;
+    border: 1px solid #e5dced;
+    border-radius: 10px;
+    background: var(--roxo-50);
+    color: var(--roxo-800);
+    font-size: 12px;
+    font-weight: 700;
+    transition: var(--transicao);
+}
+
+.modulo-tela button:hover:not(:disabled),
+.painel-conteudo button:hover:not(:disabled),
+#neo-food-pedidos button:hover:not(:disabled),
+#neo-food-cozinha button:hover:not(:disabled),
+#neo-food-garcom button:hover:not(:disabled),
+#neo-food-caixa button:hover:not(:disabled),
+#neo-food-estoque button:hover:not(:disabled) {
+    border-color: var(--roxo-500);
+    background: var(--roxo-100);
+    transform: translateY(-1px);
+}
+
+.botao-primario {
+    border-color: var(--roxo-700) !important;
+    background: var(--roxo-700) !important;
+    color: #fff !important;
+}
+
+.botao-primario:hover {
+    background: var(--roxo-800) !important;
+}
+
+.botao-secundario {
+    border-color: var(--borda) !important;
+    background: #fff !important;
+    color: var(--texto) !important;
+}
+
+/* 3. ATENDIMENTO */
+#neo-food-pedidos {
+    width: 100%;
+}
+
+.nf-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+    background: #fff;
+    box-shadow: var(--sombra-leve);
+}
+
+.nf-pedidos h2 {
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 23px;
+}
+
+.nf-pedidos h3 {
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+}
+
+.nf-pedidos > input,
+.nf-pedidos > select,
+.nf-pedidos > textarea {
+    max-width: 650px;
+}
+
+.nf-acoes-pedido {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.nf-acoes-pedido button {
+    min-height: 95px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px !important;
+    border: 1px solid #e6daf2 !important;
+    border-radius: 15px !important;
+    background: var(--roxo-50) !important;
+    color: var(--roxo-800) !important;
+    font-size: 14px !important;
+}
+
+.nf-acoes-pedido button:hover {
+    border-color: var(--roxo-500) !important;
+    background: var(--roxo-100) !important;
+}
+
+.nf-lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.nf-produto {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    background: #fff;
+    transition: var(--transicao);
+}
+
+.nf-produto:hover {
+    transform: translateY(-3px);
+    border-color: #d9c8eb;
+    box-shadow: var(--sombra-card);
+}
+
+.nf-produto img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 11px;
+    background: var(--roxo-50);
+}
+
+.nf-produto h3 {
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.nf-produto p {
+    color: var(--verde-700);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.nf-quantidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 7px;
+    border-radius: 10px;
+    background: var(--fundo);
+}
+
+.nf-quantidade button {
+    width: 34px;
+    min-height: 34px !important;
+    padding: 5px !important;
+    font-size: 17px !important;
+}
+
+.nf-quantidade strong {
+    min-width: 22px;
+    color: var(--texto);
+    text-align: center;
+    font-size: 15px;
+}
+
+.nf-pouco-estoque {
+    border-color: #f1dfb8 !important;
+    background: var(--amarelo-claro) !important;
+    color: #9a6a13 !important;
+}
+
+.nf-pedidos hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--borda);
+}
+
+.nf-erro {
+    padding: 14px;
+    border: 1px solid #f4d0d4;
+    border-radius: 10px;
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+    font-size: 13px;
+}
+
+/* 4. PEDIDOS E STATUS */
+.nf-pedidos > article,
+.nf-pedido-status {
+    padding: 17px;
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    background: #fff;
+}
+
+.nf-pedidos article p {
+    margin: 7px 0;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.nf-pedidos article strong {
+    color: var(--texto);
+}
+
+.nf-acoes-pedido + button {
+    align-self: flex-start;
+}
+
+.nf-pedido-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--azul-claro);
+    color: var(--azul);
+}
+
+/* 5. COZINHA */
+.nf-cozinha {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.nf-cozinha > h2 {
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 25px;
+}
+
+.nf-cozinha-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.nf-cozinha-resumo > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: var(--sombra-leve);
+}
+
+.nf-cozinha-resumo strong {
+    color: var(--roxo-800);
+    font-family: "Outfit", sans-serif;
+    font-size: 27px;
+}
+
+.nf-cozinha-resumo span {
+    color: var(--texto-secundario);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.nf-cozinha-abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.nf-cozinha-abas button {
+    min-width: 130px;
+}
+
+.nf-cozinha-pedidos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.nf-cozinha-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--roxo-600);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--sombra-leve);
+}
+
+.nf-cozinha-pedido h3 {
+    color: var(--roxo-900);
+    font-family: "Outfit", sans-serif;
+    font-size: 17px;
+}
+
+.nf-cozinha-pedido > strong {
+    align-self: flex-start;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--roxo-100);
+    color: var(--roxo-800);
+    font-size: 10px;
+}
+
+.nf-cozinha-pedido p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.nf-cozinha-pedido h4 {
+    margin-top: 5px;
+    color: var(--texto);
+    font-size: 12px;
+}
+
+.nf-cozinha-pedido ul {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-left: 20px;
+    color: var(--texto);
+    font-size: 12px;
+}
+
+.nf-cozinha-pedido li::marker {
+    color: var(--roxo-600);
+}
+
+.nf-cozinha-observacao {
+    padding: 11px;
+    border-radius: 9px;
+    background: var(--amarelo-claro);
+    color: #8b641e !important;
+}
+
+.nf-cozinha-ingredientes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border: 1px solid #f0dfbd;
+    border-radius: 15px;
+    background: #fffaf0;
+}
+
+.nf-cozinha-ingredientes h3 {
+    color: #8d641d;
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+}
+
+.nf-cozinha-ingredientes p {
+    color: #90794e;
+    font-size: 12px;
+}
+
+/* 6. GARÇOM */
+.nf-garcom {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.nf-garcom > h2 {
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 25px;
+}
+
+.nf-garcom-resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.nf-garcom-resumo p {
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    background: white;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: var(--sombra-leve);
+}
+
+.nf-garcom-mesas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.nf-garcom-mesa {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--sombra-leve);
+    transition: var(--transicao);
+}
+
+.nf-garcom-mesa:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-card);
+}
+
+.nf-garcom-mesa h3 {
+    color: var(--roxo-900);
+    font-family: "Outfit", sans-serif;
+    font-size: 18px;
+}
+
+.nf-garcom-mesa strong {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--verde-100);
+    color: var(--verde-700);
+    font-size: 10px;
+}
+
+.nf-garcom-mesa button {
+    width: 100%;
+}
+
+.nf-garcom-comanda,
+.nf-garcom-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--sombra-leve);
+}
+
+.nf-garcom-comanda h3,
+.nf-garcom-pedido h3 {
+    color: var(--roxo-900);
+    font-family: "Outfit", sans-serif;
+}
+
+.nf-garcom-comanda p,
+.nf-garcom-pedido p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 7. CAIXA */
+.caixa-painel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.caixa-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: white;
+    box-shadow: var(--sombra-leve);
+}
+
+.caixa-status h3 {
+    margin-top: 7px;
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 20px;
+}
+
+.caixa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.caixa-badge.aberto {
+    background: var(--verde-100);
+    color: var(--verde-700);
+}
+
+.caixa-badge.fechado {
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+}
+
+.caixa-abertura,
+.caixa-formularios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    padding: 22px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: white;
+}
+
+.caixa-abertura {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+}
+
+.caixa-formularios > div {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: #fdfcff;
+}
+
+.caixa-formularios h3,
+.caixa-abertura h3 {
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+}
+
+.caixa-tabela,
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    background: white;
+}
+
+.caixa-tabela table,
+.tabela-responsiva table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.caixa-tabela th,
+.tabela-responsiva th {
+    padding: 14px;
+    background: var(--roxo-50);
+    color: var(--roxo-900);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.caixa-tabela td,
+.tabela-responsiva td {
+    padding: 13px 14px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto-secundario);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.caixa-tabela tr:hover td,
+.tabela-responsiva tr:hover td {
+    background: #fcfaff;
+}
+
+.btn-caixa-fechar {
+    border-color: #f1cfd3 !important;
+    background: var(--vermelho-claro) !important;
+    color: var(--vermelho) !important;
+}
+
+/* 8. ESTOQUE */
+.estoque-painel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.estoque-cabecalho,
+.estoque-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.estoque-cabecalho h3,
+.estoque-titulo h3 {
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 19px;
+}
+
+.estoque-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.estoque-indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: white;
+    box-shadow: var(--sombra-leve);
+}
+
+.estoque-indicador strong {
+    color: var(--roxo-800);
+    font-family: "Outfit", sans-serif;
+    font-size: 23px;
+}
+
+.estoque-indicador span {
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.estoque-bloco,
+.estoque-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 21px;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--sombra-leve);
+}
+
+.estoque-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.estoque-lista,
+.estoque-produtos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.estoque-item,
+.estoque-produto,
+.estoque-movimento {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.estoque-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.estoque-item-info strong {
+    color: var(--texto);
+    font-size: 13px;
+}
+
+.estoque-item-info span {
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.estoque-item-saldo {
+    color: var(--roxo-800);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.estoque-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--verde-100);
+    color: var(--verde-700);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.estoque-vazio {
+    padding: 30px;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+.estoque-vazio i {
+    margin-bottom: 10px;
+    color: var(--roxo-500);
+    font-size: 27px;
+}
+
+/* 9. GERÊNCIA */
+.painel-gerencia {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.painel-gerencia .cabecalho-modulo {
+    margin-bottom: 0;
+}
+
+.grade-indicadores {
+    align-items: stretch;
+}
+
+.card-indicador {
+    min-height: 105px;
+}
+
+.painel-conteudo-gerencia {
+    padding: 24px;
+}
+
+.cabecalho-secao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.cabecalho-secao h3 {
+    color: var(--texto);
+    font-family: "Outfit", sans-serif;
+    font-size: 17px;
+}
+
+.cabecalho-secao p {
+    margin-top: 5px;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* 10. QR CODE, RELATÓRIOS E FUNCIONÁRIOS */
+#nf-gerencia-qrcode,
+#nf-resultado-qrcode,
+#neo-food-relatorios,
+#neo-food-funcionarios,
+#neo-food-configuracoes {
+    width: 100%;
+}
+
+#modulo-qrcode .painel-conteudo,
+#modulo-relatorios .painel-conteudo,
+#modulo-funcionarios .painel-conteudo {
+    margin-top: 20px;
+}
+
+#modulo-funcionarios .grade-indicadores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 11. ÍCONES LUCIDE */
+[data-lucide] {
+    vertical-align: middle;
+}
+
+.card-indicador [data-lucide],
+.bloco-configuracao [data-lucide] {
+    width: 20px;
+    height: 20px;
+}
+
+/* 12. RESPONSIVIDADE DOS MÓDULOS */
+@media (max-width: 1100px) {
+    .nf-garcom-mesas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .nf-lista-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .nf-cozinha-pedidos {
+        grid-template-columns: 1fr;
+    }
+
+    .nf-garcom-mesas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .caixa-formularios {
+        grid-template-columns: 1fr;
+    }
+
+    .estoque-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .nf-pedidos {
+        padding: 16px;
+    }
+
+    .nf-acoes-pedido {
+        grid-template-columns: 1fr;
+    }
+
+    .nf-acoes-pedido button {
+        min-height: 60px !important;
+    }
+
+    .nf-lista-produtos {
+        grid-template-columns: 1fr;
+    }
+
+    .nf-produto img {
+        height: 190px;
+    }
+
+    .nf-cozinha-resumo {
+        gap: 9px;
+    }
+
+    .nf-cozinha-resumo > div {
+        padding: 12px;
+    }
+
+    .nf-cozinha-resumo strong {
+        font-size: 21px;
+    }
+
+    .nf-cozinha-resumo span {
+        font-size: 10px;
+    }
+
+    .nf-garcom-resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .nf-garcom-mesas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nf-garcom-mesa {
+        padding: 13px;
+    }
+
+    .caixa-status {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .estoque-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .estoque-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .estoque-item,
+    .estoque-produto,
+    .estoque-movimento {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .painel-conteudo-gerencia {
+        padding: 16px;
+    }
+}
+/* ==========================================
+   NEO FOOD — ETAPA 3
+   ACABAMENTO DA ÁREA ADMINISTRATIVA
+========================================== */
+
+.painel-gerencia,
+#neo-food-relatorios,
+#neo-food-funcionarios,
+#neo-food-configuracoes,
+#nf-gerencia-qrcode {
+    width: 100%;
+    min-width: 0;
+    color: var(--cor-texto, #29243a);
+}
+
+.painel-gerencia h2,
+.painel-gerencia h3,
+#neo-food-relatorios h2,
+#neo-food-funcionarios h2,
+#neo-food-configuracoes h2 {
+    color: var(--cor-texto, #29243a);
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.painel-gerencia button,
+#neo-food-relatorios button,
+#neo-food-funcionarios button,
+#neo-food-configuracoes button {
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.painel-gerencia button:hover,
+#neo-food-relatorios button:hover,
+#neo-food-funcionarios button:hover,
+#neo-food-configuracoes button:hover {
+    transform: translateY(-1px);
+}
+
+.painel-gerencia input,
+.painel-gerencia select,
+.painel-gerencia textarea,
+#neo-food-relatorios input,
+#neo-food-funcionarios input,
+#neo-food-configuracoes input,
+#neo-food-configuracoes select,
+#neo-food-configuracoes textarea {
+    max-width: 100%;
+    min-width: 0;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 10px;
+    padding: 11px 13px;
+    background: #fff;
+    color: var(--cor-texto, #29243a);
+    font: inherit;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.painel-gerencia input:focus,
+.painel-gerencia select:focus,
+.painel-gerencia textarea:focus,
+#neo-food-relatorios input:focus,
+#neo-food-funcionarios input:focus,
+#neo-food-configuracoes input:focus,
+#neo-food-configuracoes select:focus,
+#neo-food-configuracoes textarea:focus {
+    border-color: var(--cor-primaria, #7652c8);
+    box-shadow: 0 0 0 3px rgba(118, 82, 200, .12);
+}
+
+.painel-gerencia table,
+#neo-food-relatorios table,
+#neo-food-funcionarios table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.painel-gerencia th,
+#neo-food-relatorios th,
+#neo-food-funcionarios th {
+    padding: 13px 15px;
+    background: #f7f5fb;
+    color: #625b70;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.painel-gerencia td,
+#neo-food-relatorios td,
+#neo-food-funcionarios td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #efedf3;
+    color: #494354;
+    font-size: 14px;
+}
+
+.painel-gerencia tr:last-child td,
+#neo-food-relatorios tr:last-child td,
+#neo-food-funcionarios tr:last-child td {
+    border-bottom: 0;
+}
+
+.painel-gerencia .mensagem-vazia,
+#neo-food-relatorios .mensagem-vazia,
+#neo-food-funcionarios .mensagem-vazia {
+    padding: 32px 20px;
+    border: 1px dashed #dcd5e9;
+    border-radius: 14px;
+    background: #faf9fc;
+    color: #777083;
+    text-align: center;
+}
+
+#nf-resultado-qrcode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+#nf-resultado-qrcode .etiqueta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid #e9e5f0;
+    border-radius: 14px;
+    background: #fff;
+    text-align: center;
+}
+
+#nf-resultado-qrcode .qr {
+    padding: 10px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+@media (max-width: 700px) {
+    .painel-gerencia,
+    #neo-food-relatorios,
+    #neo-food-funcionarios,
+    #neo-food-configuracoes {
+        overflow-x: hidden;
+    }
+
+    .painel-gerencia table,
+    #neo-food-relatorios table,
+    #neo-food-funcionarios table {
+        min-width: 600px;
+    }
+
+    #nf-resultado-qrcode {
+        justify-content: center;
+    }
+}
+/* ==========================================
+   NEO FOOD — ETAPA 4
+   ATENDIMENTO E PEDIDOS
+========================================== */
+
+.nf-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.nf-pedidos h2 {
+    margin: 0;
+    color: var(--cor-texto, #29243a);
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.nf-acoes-pedido {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.nf-pedidos button,
+.nf-cozinha button,
+.nf-garcom button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--cor-primaria, #7652c8);
+    color: #fff;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.nf-pedidos button:hover,
+.nf-cozinha button:hover,
+.nf-garcom button:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.nf-lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.nf-produto,
+.nf-pedido-status {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(35, 25, 60, .04);
+}
+
+.nf-produto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nf-produto img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f8f7fb;
+}
+
+.nf-produto h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.nf-produto p {
+    margin: 0;
+    color: var(--cor-primaria, #7652c8);
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.nf-quantidade {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nf-quantidade button {
+    width: 38px;
+    min-height: 38px;
+    padding: 5px;
+    font-size: 18px;
+}
+
+.nf-pedidos .nf-pouco-estoque {
+    background: #fff7e8;
+    color: #a66a12;
+    border: 1px solid #f2dfba;
+}
+
+.nf-pedido-status {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nf-erro {
+    padding: 14px;
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #b42318;
+}
+
+@media (max-width: 600px) {
+    .nf-acoes-pedido {
+        grid-template-columns: 1fr;
+    }
+
+    .nf-lista-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .nf-produto {
+        padding: 11px;
+    }
+
+    .nf-produto img {
+        height: 110px;
+    }
+
+    .nf-pedidos h2 {
+        font-size: 21px;
+    }
+}
+/* ==========================================
+   NEO FOOD — ETAPA 5
+   COZINHA E GARÇOM
+========================================== */
+
+/* PAINEL DA COZINHA */
+
+.nf-cozinha {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.nf-cozinha h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.nf-cozinha-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.nf-cozinha-resumo > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.nf-cozinha-resumo strong {
+    color: var(--cor-primaria, #7652c8);
+    font-size: 27px;
+}
+
+.nf-cozinha-resumo span {
+    color: #777083;
+    font-size: 13px;
+}
+
+.nf-cozinha-abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nf-cozinha-pedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.nf-cozinha-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(35, 25, 60, .04);
+}
+
+.nf-cozinha-pedido h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.nf-cozinha-pedido ul {
+    padding-left: 20px;
+    margin: 0;
+    color: #514b5d;
+}
+
+.nf-cozinha-observacao {
+    padding: 11px;
+    border-radius: 9px;
+    background: #fff8e8;
+    color: #805b1c;
+    font-size: 13px;
+}
+
+.nf-cozinha-ingredientes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.nf-cozinha-ingredientes h3 {
+    margin: 0;
+}
+
+.nf-cozinha-ingredientes input {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px;
+    border: 1px solid #e4dfeb;
+    border-radius: 10px;
+}
+
+/* PAINEL DO GARÇOM */
+
+.nf-garcom,
+.nf-garcom-comanda {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.nf-garcom h2,
+.nf-garcom-comanda h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.nf-garcom-resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.nf-garcom-resumo p {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 12px;
+    background: #fff;
+    font-weight: 650;
+}
+
+.nf-garcom-mesas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.nf-garcom-mesa {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(35, 25, 60, .04);
+}
+
+.nf-garcom-mesa h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.nf-garcom-comanda {
+    padding: 20px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 15px;
+    background: #fff;
+}
+
+.nf-garcom-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border-bottom: 1px solid #efedf3;
+}
+
+@media (max-width: 600px) {
+    .nf-cozinha-resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .nf-cozinha-pedidos {
+        grid-template-columns: 1fr;
+    }
+
+    .nf-garcom-resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .nf-garcom-mesas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* ==========================================
+   NEO FOOD — ETAPA 6
+   CAIXA E ESTOQUE
+========================================== */
+
+/* CAIXA */
+
+.caixa-painel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.caixa-status,
+.caixa-abertura,
+.caixa-formularios,
+.caixa-tabela {
+    padding: 20px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 15px;
+    background: #fff;
+}
+
+.caixa-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.caixa-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #e9f8ef;
+    color: #23834a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.caixa-formularios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.caixa-painel input,
+.caixa-painel select,
+.caixa-painel textarea,
+.estoque-painel input,
+.estoque-painel select,
+.estoque-painel textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #e4dfeb;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--cor-texto, #29243a);
+}
+
+.caixa-painel button,
+.estoque-painel button {
+    min-height: 40px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--cor-primaria, #7652c8);
+    color: #fff;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.caixa-painel button:hover,
+.estoque-painel button:hover {
+    filter: brightness(1.07);
+}
+
+.caixa-tabela,
+.tabela-responsiva {
+    overflow-x: auto;
+}
+
+.caixa-tabela table,
+.tabela-responsiva table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+}
+
+.caixa-tabela th,
+.caixa-tabela td,
+.tabela-responsiva th,
+.tabela-responsiva td {
+    padding: 13px;
+    border-bottom: 1px solid #efedf3;
+    text-align: left;
+}
+
+.caixa-tabela th,
+.tabela-responsiva th {
+    background: #f8f6fb;
+    color: #514768;
+    font-size: 13px;
+}
+
+/* ESTOQUE */
+
+.estoque-painel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.estoque-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.estoque-cabecalho h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.estoque-indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.estoque-indicador {
+    padding: 18px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.estoque-indicador strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--cor-primaria, #7652c8);
+    font-size: 25px;
+}
+
+.estoque-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 15px;
+    background: #fff;
+}
+
+.estoque-titulo {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.estoque-formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+.estoque-lista,
+.estoque-produtos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.estoque-item,
+.estoque-produto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #efedf3;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.estoque-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.estoque-item-saldo {
+    font-weight: 750;
+    color: var(--cor-primaria, #7652c8);
+}
+
+.estoque-status {
+    display: inline-flex;
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #e9f8ef;
+    color: #23834a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.estoque-movimento {
+    padding: 14px;
+    border-bottom: 1px solid #efedf3;
+}
+
+.estoque-vazio {
+    padding: 25px;
+    color: #817b8c;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .caixa-status,
+    .estoque-cabecalho {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .caixa-status button,
+    .estoque-cabecalho button {
+        width: 100%;
+    }
+
+    .caixa-formularios,
+    .estoque-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .caixa-abertura,
+    .caixa-formularios,
+    .caixa-tabela,
+    .estoque-bloco {
+        padding: 14px;
+    }
+}
+/* ==========================================
+   NEO FOOD — ETAPA 7
+   GERÊNCIA, RELATÓRIOS E SISTEMA
+========================================== */
+
+/* CONFIGURAÇÕES */
+
+.grade-configuracoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.bloco-configuracao {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid var(--cor-borda, #e8e5ef);
+    border-radius: 15px;
+    background: #fff;
+    transition: .2s ease;
+}
+
+.bloco-configuracao:hover {
+    border-color: var(--cor-primaria, #7652c8);
+    transform: translateY(-2px);
+}
+
+.bloco-configuracao h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+}
+
+.bloco-configuracao p {
+    margin: 0;
+    color: #777083;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.bloco-configuracao .indicador-icone {
+    flex-shrink: 0;
+    color: var(--cor-primaria, #7652c8);
+}
+
+/* RELATÓRIOS */
+
+#modulo-relatorios .grade-indicadores {
+    margin: 20px 0;
+}
+
+#neo-food-relatorios {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#neo-food-relatorios canvas {
+    max-width: 100%;
+}
+
+#neo-food-relatorios table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#neo-food-relatorios th,
+#neo-food-relatorios td {
+    padding: 13px;
+    border-bottom: 1px solid #efedf3;
+    text-align: left;
+}
+
+/* FUNCIONÁRIOS */
+
+#neo-food-funcionarios {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#neo-food-funcionarios table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#neo-food-funcionarios th,
+#neo-food-funcionarios td {
+    padding: 13px;
+    border-bottom: 1px solid #efedf3;
+    text-align: left;
+}
+
+#neo-food-funcionarios button,
+#neo-food-configuracoes button,
+#nf-gerencia-qrcode button {
+    min-height: 40px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--cor-primaria, #7652c8);
+    color: #fff;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+/* QR CODE */
+
+#nf-gerencia-qrcode,
+#nf-resultado-qrcode {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+#nf-resultado-qrcode {
+    margin-top: 20px;
+}
+
+#nf-resultado-qrcode canvas,
+#nf-resultado-qrcode img {
+    max-width: 100%;
+    height: auto;
+    padding: 10px;
+    border: 1px solid #e8e5ef;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.etiqueta {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid #e8e5ef;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.qr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ESTADOS VAZIOS */
+
+.mensagem-vazia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 180px;
+    padding: 25px;
+    color: #777083;
+    text-align: center;
+}
+
+.mensagem-vazia [data-lucide] {
+    width: 34px;
+    height: 34px;
+    color: var(--cor-primaria, #7652c8);
+}
+
+.mensagem-vazia h3 {
+    margin: 0;
+    color: var(--cor-texto, #29243a);
+}
+
+.mensagem-vazia p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+    .grade-configuracoes {
+        grid-template-columns: 1fr;
+    }
+
+    #neo-food-relatorios,
+    #neo-food-funcionarios {
+        overflow-x: auto;
+    }
+
+    #neo-food-relatorios table,
+    #neo-food-funcionarios table {
+        min-width: 520px;
+    }
+
+    .bloco-configuracao {
+        padding: 16px;
+    }
+}
