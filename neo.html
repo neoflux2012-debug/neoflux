@@ -9,7 +9,6 @@
     <title>Neo Flux | Tecnologia que transforma negócios</title>
 
     <meta name="description" content="Conheça a Neo Flux. Soluções inteligentes para transformar a gestão e impulsionar empresas.">
-
     <meta name="theme-color" content="#090914">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,17 +25,17 @@
 
 <div class="site-wrapper">
 
-    <!-- HEADER -->
+    <!-- CABEÇALHO -->
 
     <header class="main-header">
 
-        <a href="#inicio" class="brand">
+        <a href="#inicio" class="brand" aria-label="Neo Flux - Início">
             <div class="brand-icon">
-                <img src="neo-logo.png" alt="Neo Flux">
+                <img src="neo-logo.png" alt="Logo Neo Flux">
             </div>
         </a>
 
-        <nav class="main-nav">
+        <nav class="main-nav" id="mainNav">
 
             <a href="#inicio">Início</a>
             <a href="#solucoes">Soluções</a>
@@ -58,16 +57,26 @@
 
         </div>
 
-        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">
+        <button
+            class="mobile-menu"
+            id="mobileMenu"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mainNav">
+
             <i data-lucide="menu"></i>
+
         </button>
 
     </header>
 
 
-    <!-- HERO -->
+    <!-- CONTEÚDO PRINCIPAL -->
 
     <main>
+
+        <!-- APRESENTAÇÃO -->
 
         <section class="hero" id="inicio">
 
@@ -112,12 +121,15 @@
             </div>
 
 
+            <!-- ILUSTRAÇÃO DA PLATAFORMA -->
+
             <div class="hero-visual">
 
                 <div class="visual-glow"></div>
 
                 <div class="floating-card card-top">
                     <i data-lucide="trending-up"></i>
+
                     <div>
                         <strong>Mais organização</strong>
                         <span>Gestão inteligente</span>
@@ -143,9 +155,14 @@
 
                     <div class="preview-body">
 
-                        <span class="preview-label">PLATAFORMA DE GESTÃO</span>
+                        <span class="preview-label">
+                            PLATAFORMA DE GESTÃO
+                        </span>
 
-                        <h3>Seu negócio.<br>Em movimento.</h3>
+                        <h3>
+                            Seu negócio.<br>
+                            Em movimento.
+                        </h3>
 
                         <div class="preview-grid">
 
@@ -193,6 +210,7 @@
 
                 <div class="floating-card card-bottom">
                     <i data-lucide="zap"></i>
+
                     <div>
                         <strong>Neo Flux</strong>
                         <span>Inteligência em gestão</span>
@@ -236,7 +254,9 @@
                         <i data-lucide="briefcase-business"></i>
                     </div>
 
-                    <span class="solution-category">GESTÃO DE SERVIÇOS</span>
+                    <span class="solution-category">
+                        GESTÃO DE SERVIÇOS
+                    </span>
 
                     <h3>Neo Serviços</h3>
 
@@ -262,7 +282,9 @@
                         <i data-lucide="utensils"></i>
                     </div>
 
-                    <span class="solution-category">RESTAURANTES</span>
+                    <span class="solution-category">
+                        RESTAURANTES
+                    </span>
 
                     <h3>Neo Food</h3>
 
@@ -288,7 +310,9 @@
                         <i data-lucide="layers"></i>
                     </div>
 
-                    <span class="solution-category">NOVAS POSSIBILIDADES</span>
+                    <span class="solution-category">
+                        NOVAS POSSIBILIDADES
+                    </span>
 
                     <h3>Novas soluções</h3>
 
@@ -310,13 +334,15 @@
         </section>
 
 
-        <!-- SOBRE -->
+        <!-- SOBRE A NEO FLUX -->
 
         <section class="about-section" id="sobre">
 
             <div class="about-content">
 
-                <span class="section-tag">SOBRE A NEO FLUX</span>
+                <span class="section-tag">
+                    SOBRE A NEO FLUX
+                </span>
 
                 <h2>
                     Não criamos apenas sistemas.
@@ -338,60 +364,400 @@
             </div>
 
             <div class="about-highlight">
+
                 <i data-lucide="rocket"></i>
-                <h3>O futuro da gestão começa agora.</h3>
+
+                <h3>
+                    O futuro da gestão começa agora.
+                </h3>
+
                 <span>NEO FLUX TECHNOLOGY</span>
+
             </div>
 
         </section>
 
 
-        <!-- PLANOS -->
+        <!-- PLANOS E ASSINATURAS -->
 
         <section class="plans-section section-container" id="planos">
 
             <div class="section-heading">
 
-                <span class="section-tag">PLANOS E ASSINATURAS</span>
+                <span class="section-tag">
+                    PLANOS E ASSINATURAS
+                </span>
 
                 <h2>
-                    A solução certa para
-                    <span>cada momento do seu negócio.</span>
+                    Escolha como deseja
+                    <span>evoluir com a Neo Flux.</span>
                 </h2>
 
                 <p>
-                    Escolha sua solução, conheça os recursos
-                    disponíveis e encontre o plano ideal.
+                    Temos soluções para diferentes momentos e
+                    necessidades. Encontre o plano ideal para
+                    acompanhar o crescimento do seu negócio.
                 </p>
 
             </div>
 
-            <div class="plans-placeholder">
 
-                <i data-lucide="gem"></i>
+            <!-- TRÊS CARDS -->
 
-                <h3>Encontre seu próximo nível.</h3>
+            <div class="subscription-grid">
+
+                <!-- START -->
+
+                <article class="subscription-card">
+
+                    <div class="subscription-icon start-icon">
+                        <i data-lucide="rocket"></i>
+                    </div>
+
+                    <span class="subscription-label">
+                        PARA COMEÇAR
+                    </span>
+
+                    <h3>Start</h3>
+
+                    <p class="subscription-description">
+                        O primeiro passo para organizar seu negócio
+                        e começar a evoluir com tecnologia.
+                    </p>
+
+                    <div class="subscription-divider"></div>
+
+                    <ul>
+                        <li>
+                            <i data-lucide="check"></i>
+                            Gestão simplificada
+                        </li>
+
+                        <li>
+                            <i data-lucide="check"></i>
+                            Organização do negócio
+                        </li>
+
+                        <li>
+                            <i data-lucide="check"></i>
+                            Ferramentas essenciais
+                        </li>
+                    </ul>
+
+                    <a href="#cadastro" class="subscription-button"
+                       data-plan="start">
+
+                        Escolher Start
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+
+                <!-- PRO -->
+
+                <article class="subscription-card subscription-featured">
+
+                    <div class="popular-badge">
+                        MAIS RECURSOS
+                    </div>
+
+                    <div class="subscription-icon pro-icon">
+                        <i data-lucide="zap"></i>
+                    </div>
+
+                    <span class="subscription-label">
+                        PARA CRESCER
+                    </span>
+
+                    <h3>Pro</h3>
+
+                    <p class="subscription-description">
+                        Mais recursos e possibilidades para empresas
+                        que desejam ampliar sua gestão.
+                    </p>
+
+                    <div class="subscription-divider"></div>
+
+                    <ul>
+                        <li>
+                            <i data-lucide="check"></i>
+                            Gestão ampliada
+                        </li>
+
+                        <li>
+                            <i data-lucide="check"></i>
+                            Mais ferramentas
+                        </li>
+
+                        <li>
+                            <i data-lucide="check"></i>
+                            Recursos adicionais
+                        </li>
+                    </ul>
+
+                    <a href="#cadastro" class="subscription-button"
+                       data-plan="pro">
+
+                        Escolher Pro
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+
+                <!-- ELITE -->
+
+                <article class="subscription-card">
+
+                    <div class="subscription-icon elite-icon">
+                        <i data-lucide="crown"></i>
+                    </div>
+
+                    <span class="subscription-label">
+                        PARA IR ALÉM
+                    </span>
+
+                    <h3>Elite</h3>
+
+                    <p class="subscription-description">
+                        Uma experiência completa para negócios
+                        que buscam mais possibilidades de gestão.
+                    </p>
+
+                    <div class="subscription-divider"></div>
+
+                    <ul>
+                        <li>
+                            <i data-lucide="check"></i>
+                            Gestão avançada
+                        </li>
+
+                        <li>
+                            <i data-lucide="check"></i>
+                            Recursos completos
+                        </li>
+
+                        <li>
+                            <i data-lucide="check"></i>
+                            Mais possibilidades
+                        </li>
+                    </ul>
+
+                    <a href="#cadastro" class="subscription-button"
+                       data-plan="elite">
+
+                        Escolher Elite
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+            </div>
+
+
+            <!-- BOTÃO COMPARAR -->
+
+            <div class="compare-area">
 
                 <p>
-                    Os planos e valores serão apresentados
-                    de acordo com a solução escolhida.
+                    Quer conhecer as diferenças entre os planos
+                    para cada tipo de negócio?
                 </p>
 
-                <a href="#solucoes" class="btn-primary">
-                    Escolher uma solução
-                    <i data-lucide="arrow-right"></i>
-                </a>
+                <button
+                    type="button"
+                    class="compare-button"
+                    id="compareSubscriptions"
+                    aria-expanded="false"
+                    aria-controls="comparisonPanel">
+
+                    <i data-lucide="columns-3"></i>
+
+                    Comparar assinaturas
+
+                    <i data-lucide="chevron-down"
+                       id="compareArrow"></i>
+
+                </button>
+
+
+                <!-- PAINEL DE COMPARAÇÃO -->
+
+                <div class="comparison-panel"
+                     id="comparisonPanel"
+                     hidden>
+
+                    <div class="comparison-heading">
+
+                        <span class="section-tag">
+                            ESCOLHA SEU SEGMENTO
+                        </span>
+
+                        <h3>
+                            Qual é o seu tipo de negócio?
+                        </h3>
+
+                        <p>
+                            Selecione uma categoria para preparar
+                            a comparação das assinaturas.
+                        </p>
+
+                    </div>
+
+
+                    <div class="business-options">
+
+                        <button type="button"
+                                class="business-option"
+                                data-segment="servicos"
+                                aria-pressed="false">
+
+                            <i data-lucide="briefcase-business"></i>
+
+                            <strong>Serviços</strong>
+
+                            <span>
+                                Empresas de serviços em geral
+                            </span>
+
+                        </button>
+
+
+                        <button type="button"
+                                class="business-option"
+                                data-segment="food"
+                                aria-pressed="false">
+
+                            <i data-lucide="utensils"></i>
+
+                            <strong>Food</strong>
+
+                            <span>
+                                Restaurantes e alimentação
+                            </span>
+
+                        </button>
+
+
+                        <button type="button"
+                                class="business-option"
+                                data-segment="salao"
+                                aria-pressed="false">
+
+                            <i data-lucide="scissors"></i>
+
+                            <strong>Salão de beleza</strong>
+
+                            <span>
+                                Beleza e estética
+                            </span>
+
+                        </button>
+
+
+                        <button type="button"
+                                class="business-option"
+                                data-segment="loja"
+                                aria-pressed="false">
+
+                            <i data-lucide="shopping-bag"></i>
+
+                            <strong>Loja de roupa</strong>
+
+                            <span>
+                                Moda e vestuário
+                            </span>
+
+                        </button>
+
+
+                        <button type="button"
+                                class="business-option"
+                                data-segment="buffet"
+                                aria-pressed="false">
+
+                            <i data-lucide="party-popper"></i>
+
+                            <strong>Buffet</strong>
+
+                            <span>
+                                Eventos e alimentação
+                            </span>
+
+                        </button>
+
+
+                        <button type="button"
+                                class="business-option"
+                                data-segment="outros"
+                                aria-pressed="false">
+
+                            <i data-lucide="layers"></i>
+
+                            <strong>Outros segmentos</strong>
+
+                            <span>
+                                Outros tipos de negócio
+                            </span>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- RETORNO DA SELEÇÃO -->
+
+                    <div class="comparison-result"
+                         id="comparisonResult"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                        <i data-lucide="check-circle-2"></i>
+
+                        <div>
+                            <strong id="selectedSegmentTitle">
+                                Segmento selecionado
+                            </strong>
+
+                            <p id="selectedSegmentDescription">
+                                Preparando comparação.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="comparison-note">
+
+                        <i data-lucide="info"></i>
+
+                        <span>
+                            As funcionalidades, valores e condições
+                            de cada segmento serão definidos e
+                            apresentados nesta área.
+                        </span>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- CTA FINAL -->
+        <!-- CHAMADA FINAL -->
 
         <section class="final-cta">
 
-            <span class="section-tag">SUA EMPRESA, SUA EVOLUÇÃO</span>
+            <span class="section-tag">
+                SUA EMPRESA, SUA EVOLUÇÃO
+            </span>
 
             <h2>
                 Está pronto para
@@ -413,7 +779,7 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- RODAPÉ -->
 
     <footer class="main-footer">
 
@@ -458,7 +824,10 @@
 
                 <h4>Suporte</h4>
 
-                <a href="mailto:suporte@neoflux.com.br">Contato</a>
+                <a href="mailto:suporte@neoflux.com.br">
+                    Contato
+                </a>
+
                 <a href="#termos">Termos de uso</a>
                 <a href="#privacidade">Privacidade</a>
 
@@ -484,11 +853,10 @@
 </div>
 
 
-<script type="module" src="neo.js"></script>
+<!-- JAVASCRIPT -->
 
-<script>
-    lucide.createIcons();
-</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script type="module" src="neo.js"></script>
 
 </body>
 </html>
