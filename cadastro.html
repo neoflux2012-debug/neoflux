@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090914">
+
+  <title>Criar conta | Neo Flux</title>
+
+  <link rel="stylesheet" href="cadastro.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="neo.html">
+    <span class="brand-mark">N</span>
+    NEO <b>FLUX</b>
+  </a>
+
+  <a class="login" href="login.html">
+    Já tenho uma conta? <b>Entrar</b>
+  </a>
+</header>
+
+<main class="layout">
+
+  <section class="intro">
+    <small>COMECE AGORA</small>
+
+    <h1>
+      Seu negócio em uma
+      <span>nova fase.</span>
+    </h1>
+
+    <p>
+      Crie seu acesso, escolha o segmento da sua empresa
+      e avance para a contratação do seu plano.
+    </p>
+
+    <div class="trust">
+      <i data-lucide="shield-check"></i>
+      Cadastro Neo Flux
+    </div>
+  </section>
+
+  <section class="card">
+
+    <div class="progress-labels">
+      <span data-label="1" class="on">Acesso</span>
+      <span data-label="2">Seu nicho</span>
+      <span data-label="3">Pagamento</span>
+    </div>
+
+    <div class="track">
+      <div id="progress"></div>
+    </div>
+
+    <form id="form" novalidate>
+
+      <!-- ETAPA 1: ACESSO -->
+      <section class="step active" data-step="1">
+
+        <small>ETAPA 01</small>
+
+        <h2>Crie seu acesso</h2>
+
+        <p class="muted">
+          Informe os dados que serão usados para entrar no Neo Flux.
+        </p>
+
+        <label for="email">E-mail</label>
+
+        <input
+          id="email"
+          type="email"
+          placeholder="voce@empresa.com.br"
+          autocomplete="email"
+        >
+
+        <label for="password">Senha</label>
+
+        <input
+          id="password"
+          type="password"
+          placeholder="Crie uma senha"
+          minlength="6"
+          autocomplete="new-password"
+        >
+
+        <p class="hint">
+          Use pelo menos 6 caracteres.
+        </p>
+
+        <label class="terms">
+          <input id="terms" type="checkbox">
+
+          <span>
+            Li e aceito os
+            <a
+              href="https://forms.gle/8U5vK2M8cPTBUA68A"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              termos de uso
+            </a>
+            do Neo Flux.
+          </span>
+        </label>
+
+        <button class="primary" type="button" id="next1">
+          Continuar
+          <i data-lucide="arrow-right"></i>
+        </button>
+
+        <p class="error" id="error1"></p>
+
+      </section>
+
+      <!-- ETAPA 2: ESCOLHA DO NICHO -->
+      <section class="step" data-step="2">
+
+        <small>ETAPA 02</small>
+
+        <h2>Qual é o seu nicho?</h2>
+
+        <p class="muted">
+          Escolha a categoria que melhor representa seu negócio.
+        </p>
+
+        <div class="niches">
+
+          <label class="niche">
+            <input type="radio" name="niche" value="Restaurante">
+
+            <span class="niche-icon">
+              <i data-lucide="utensils"></i>
+            </span>
+
+            <b>Restaurante</b>
+
+            <small>
+              Inclui lanchonete, pizzaria, hamburgueria e food truck.
+            </small>
+          </label>
+
+          <label class="niche">
+            <input type="radio" name="niche" value="Doceria e Confeitaria">
+
+            <span class="niche-icon">
+              <i data-lucide="cake-slice"></i>
+            </span>
+
+            <b>Doceria e Confeitaria</b>
+
+            <small>
+              Doces, bolos, tortas e confeitaria.
+            </small>
+          </label>
+
+          <label class="niche">
+            <input type="radio" name="niche" value="Festas e Eventos">
+
+            <span class="niche-icon">
+              <i data-lucide="party-popper"></i>
+            </span>
+
+            <b>Festas e Eventos</b>
+
+            <small>
+              Decoração, aluguel de peças e buffet.
+            </small>
+          </label>
+
+          <label class="niche">
+            <input type="radio" name="niche" value="Loja de Roupas">
+
+            <span class="niche-icon">
+              <i data-lucide="shirt"></i>
+            </span>
+
+            <b>Loja de Roupas</b>
+
+            <small>
+              Moda, vestuário e acessórios.
+            </small>
+          </label>
+
+          <label class="niche">
+            <input type="radio" name="niche" value="Prestação de Serviços">
+
+            <span class="niche-icon">
+              <i data-lucide="briefcase-business"></i>
+            </span>
+
+            <b>Prestação de Serviços</b>
+
+            <small>
+              Empresas e profissionais de serviços.
+            </small>
+          </label>
+
+          <label class="niche">
+            <input type="radio" name="niche" value="Oficina Mecânica">
+
+            <span class="niche-icon">
+              <i data-lucide="wrench"></i>
+            </span>
+
+            <b>Oficina Mecânica</b>
+
+            <small>
+              Manutenção e serviços automotivos.
+            </small>
+          </label>
+
+          <label class="niche">
+            <input type="radio" name="niche" value="Frete e Transporte">
+
+            <span class="niche-icon">
+              <i data-lucide="truck"></i>
+            </span>
+
+            <b>Frete e Transporte</b>
+
+            <small>
+              Freteadores e transportadoras.
+            </small>
+          </label>
+
+          <label class="niche">
+            <input type="radio" name="niche" value="Distribuidora">
+
+            <span class="niche-icon">
+              <i data-lucide="package"></i>
+            </span>
+
+            <b>Distribuidora</b>
+
+            <small>
+              Distribuição e revenda de produtos.
+            </small>
+          </label>
+
+          <label class="niche">
+            <input type="radio" name="niche" value="Outros Negócios">
+
+            <span class="niche-icon">
+              <i data-lucide="building-2"></i>
+            </span>
+
+            <b>Outros Negócios</b>
+
+            <small>
+              Atividade que não se encaixa nas opções.
+            </small>
+          </label>
+
+        </div>
+
+        <!-- AVISO E SUPORTE -->
+        <aside class="support">
+
+          <i data-lucide="info"></i>
+
+          <p>
+            <b>Escolheu o nicho errado?</b>
+            Lembre-se: se selecionar o nicho errado,
+            chame nosso suporte para solicitar a correção.
+          </p>
+
+          <button type="button" id="support">
+            <i data-lucide="headset"></i>
+            Suporte
+            <i data-lucide="external-link"></i>
+          </button>
+
+        </aside>
+
+        <div class="actions">
+
+          <button type="button" class="secondary" data-back="1">
+            <i data-lucide="arrow-left"></i>
+            Voltar
+          </button>
+
+          <button type="button" class="primary" id="next2">
+            Continuar
+            <i data-lucide="arrow-right"></i>
+          </button>
+
+        </div>
+
+        <p class="error" id="error2"></p>
+
+      </section>
+
+      <!-- ETAPA 3: PAGAMENTO -->
+      <section class="step" data-step="3">
+
+        <small>ETAPA 03</small>
+
+        <h2>Plano e pagamento</h2>
+
+        <p class="muted">
+          Confira seus dados. A escolha do plano e o pagamento
+          serão conectados nesta etapa.
+        </p>
+
+        <div class="coming">
+
+          <div>
+            <i data-lucide="sparkles"></i>
+          </div>
+
+          <h3>Próxima etapa: contratação</h3>
+
+          <p>
+            Vamos carregar os planos e valores do Firestore
+            e preparar o Pix. A conta só será ativada após
+            a confirmação do pagamento.
+          </p>
+
+        </div>
+
+        <div class="summary">
+
+          <p>
+            <span>E-mail</span>
+            <b id="summaryEmail">—</b>
+          </p>
+
+          <p>
+            <span>Nicho</span>
+            <b id="summaryNiche">—</b>
+          </p>
+
+        </div>
+
+        <div class="actions">
+
+          <button type="button" class="secondary" data-back="2">
+            <i data-lucide="arrow-left"></i>
+            Voltar
+          </button>
+
+          <button type="button" class="primary" disabled>
+            Pagamento em configuração
+          </button>
+
+        </div>
+
+      </section>
+
+    </form>
+
+    <p class="secure">
+      <i data-lucide="lock-keyhole"></i>
+      Seus dados serão tratados com segurança.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Neo Flux Technology.
+  Todos os direitos reservados.
+</footer>
+
+<script src="cadastro.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  });
+</script>
+
+</body>
+</html>
