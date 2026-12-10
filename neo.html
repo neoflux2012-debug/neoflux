@@ -749,7 +749,255 @@
 
         </section>
 
+        <!-- CADASTRO NEO FLUX -->
 
+        <section class="registration-section section-container" id="cadastro">
+
+            <div class="section-heading">
+
+                <span class="section-tag">COMECE AGORA</span>
+
+                <h2>
+                    Crie sua conta.
+                    <span>Escolha como evoluir.</span>
+                </h2>
+
+                <p>
+                    Informe os dados da sua empresa, escolha seu segmento
+                    e encontre o plano ideal para o seu negócio.
+                </p>
+
+            </div>
+
+            <div class="registration-card">
+
+                <form id="registrationForm">
+
+                    <!-- SEGMENTO -->
+
+                    <div class="registration-step">
+
+                        <span class="registration-step-number">01</span>
+
+                        <h3>Qual é o seu tipo de negócio?</h3>
+
+                        <p>Selecione o segmento da sua empresa.</p>
+
+                        <div class="form-group">
+
+                            <label for="segmento">Segmento</label>
+
+                            <select id="segmento" name="segmento" required>
+                                <option value="">Selecione seu segmento</option>
+                                <option value="servicos">Serviços</option>
+                                <option value="food">Restaurantes e alimentação</option>
+                                <option value="salao">Salão de beleza</option>
+                                <option value="loja">Loja de roupas</option>
+                                <option value="buffet">Buffet e eventos</option>
+                                <option value="outros">Outros segmentos</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PLANOS -->
+
+                    <div class="registration-step">
+
+                        <span class="registration-step-number">02</span>
+
+                        <h3>Escolha sua assinatura</h3>
+
+                        <p>Selecione o plano que deseja contratar.</p>
+
+                        <div class="registration-plans">
+
+                            <label class="registration-plan">
+
+                                <input type="radio" name="plano" value="start" required>
+
+                                <div class="registration-plan-content">
+
+                                    <i data-lucide="rocket"></i>
+
+                                    <span>PARA COMEÇAR</span>
+
+                                    <h4>Start</h4>
+
+                                    <p>
+                                        O primeiro passo para organizar
+                                        seu negócio.
+                                    </p>
+
+                                </div>
+
+                            </label>
+
+
+                            <label class="registration-plan featured">
+
+                                <input type="radio" name="plano" value="pro">
+
+                                <div class="registration-plan-content">
+
+                                    <i data-lucide="zap"></i>
+
+                                    <span>PARA CRESCER</span>
+
+                                    <h4>Pro</h4>
+
+                                    <p>
+                                        Mais recursos e possibilidades
+                                        para sua empresa.
+                                    </p>
+
+                                </div>
+
+                            </label>
+
+
+                            <label class="registration-plan">
+
+                                <input type="radio" name="plano" value="elite">
+
+                                <div class="registration-plan-content">
+
+                                    <i data-lucide="crown"></i>
+
+                                    <span>PARA IR ALÉM</span>
+
+                                    <h4>Elite</h4>
+
+                                    <p>
+                                        Uma experiência completa
+                                        de gestão.
+                                    </p>
+
+                                </div>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- COMPARAÇÃO -->
+
+                        <details class="registration-comparison">
+
+                            <summary>
+                                <i data-lucide="columns-3"></i>
+                                Comparar assinaturas
+                            </summary>
+
+                            <p>
+                                A comparação detalhada dos recursos
+                                será apresentada de acordo com o
+                                segmento selecionado.
+                            </p>
+
+                        </details>
+
+                    </div>
+
+
+                    <!-- DADOS DA CONTA -->
+
+                    <div class="registration-step">
+
+                        <span class="registration-step-number">03</span>
+
+                        <h3>Crie seus dados de acesso</h3>
+
+                        <p>
+                            Essas informações serão utilizadas
+                            para criar sua conta Neo Flux.
+                        </p>
+
+                        <div class="form-group">
+
+                            <label for="cadastroEmail">E-mail</label>
+
+                            <input
+                                type="email"
+                                id="cadastroEmail"
+                                name="email"
+                                placeholder="seuemail@exemplo.com"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="cadastroDocumento">CPF ou CNPJ</label>
+
+                            <input
+                                type="text"
+                                id="cadastroDocumento"
+                                name="documento"
+                                placeholder="Digite seu CPF ou CNPJ"
+                                autocomplete="off"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="cadastroSenha">Senha</label>
+
+                            <input
+                                type="password"
+                                id="cadastroSenha"
+                                name="senha"
+                                placeholder="Crie uma senha"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="confirmarSenha">Confirmar senha</label>
+
+                            <input
+                                type="password"
+                                id="confirmarSenha"
+                                name="confirmarSenha"
+                                placeholder="Digite novamente sua senha"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="registration-submit">
+
+                        <button type="submit" class="btn-primary">
+                            Continuar cadastro
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                        <p>
+                            Ao continuar, você concorda com os
+                            termos de uso e a política de privacidade.
+                        </p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
         <!-- CHAMADA FINAL -->
 
         <section class="final-cta">
