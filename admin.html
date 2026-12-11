@@ -1,626 +1,688 @@
+
 <!DOCTYPE html>
-<html lang="pt-br">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
-   Painel Admin | Neo Flux
-  </title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  <link href="./admin.css" rel="stylesheet"/>
-  <script src="https://unpkg.com/lucide@latest">
-  </script>
- <link rel="stylesheet" href="./theme-toggle.css?v=2">
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b14">
+  <title>Neo Flux | Admin Master</title>
+
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="neo.js" defer></script>
+  <script src="admin.js" defer></script>
 </head>
- <body>
-  <header>
-   <img alt="Neo Flux" class="logo" src="./logo.png"/>
-  </header>
-  <main>
-   <section class="tela ativa" id="tela-admin-login" style="max-width:400px;margin:0 auto">
-    <h2>
-     Acesso Restrito
-    </h2>
-    <form id="form-admin-login">
-     <label for="admin-email">
-      E-mail Admin:
-     </label>
-     <input id="admin-email" required="" type="email"/>
-     <label for="admin-senha">
-      Senha:
-     </label>
-     <input id="admin-senha" required="" type="password"/>
-     <button class="botao-principal" type="submit">
-      Entrar no Painel
-     </button>
-    </form>
-   </section>
-   <section class="tela" id="tela-admin-painel">
-    <div class="neo-admin-layout">
 
-  <aside class="neo-admin-sidebar">
-    <div class="neo-sidebar-marca">
-      <strong>NEO FLUX</strong>
-      <small>CENTRAL ADMINISTRATIVA</small>
-    </div>
+<body>
 
-    <nav class="neo-sidebar-nav" aria-label="Menu administrativo">
-      <button type="button" class="neo-nav-btn ativo" data-admin-aba="inicio">
-        🏠 Início
-      </button>
+  <!-- TELA DE LOGIN -->
+  <section id="adminLogin" class="admin-login">
+    <div class="login-card">
 
-      <button type="button" class="neo-nav-btn" data-admin-aba="planos">
-        💜 Planos e Promoções
-      </button>
+      <div class="login-logo">
+        <i data-lucide="shield-check"></i>
+      </div>
 
-      <button type="button" class="neo-nav-btn" data-admin-aba="clientes">
-        👥 Clientes
-      </button>
-      <button type="button" class="neo-nav-btn" data-admin-aba="restricoes">
-        🛡️ Restrições
-      </button>
-      <button type="button" class="neo-nav-btn" data-admin-aba="teste">
-  🎁 Teste Grátis
-</button>
-     <button type="button" class="neo-nav-btn" data-admin-aba="comunicados">
-  <i data-lucide="megaphone"></i>
-  Comunicados
-</button>
-      <button type="button" class="neo-nav-btn" data-admin-aba="wave">
-        🤖 Neo Wave
-      </button>
-
-      <button type="button" class="neo-nav-btn" data-admin-aba="marketplace">
-        🛍️ Marketplace
-      </button>
-      <button type="button" class="neo-nav-btn" data-admin-aba="food">
-        🍔 Food PDV
-      </button>
-      <a class="neo-nav-btn" href="./admin-suporte.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit">
-        🎧 Central de Suporte
-      </a>
-    </nav>
-
-    <div class="neo-sidebar-rodape">
-      Neo Flux Admin 2.0
-    </div>
-  </aside>
-
-  <div class="neo-admin-conteudo">
-
-<section id="neo-restricoes-admin" class="neo-restricoes-admin" data-admin-secao="restricoes">
-  <div class="neo-restricoes-topo"><div><h2>🛡️ Restrições de contas</h2><p>Aplique advertências, suspensões temporárias ou banimentos.</p></div></div>
-  <div class="neo-restricoes-form">
-    <label for="restricao-cliente">Cliente</label>
-    <select id="restricao-cliente"><option value="">Carregando clientes...</option></select>
-    <label for="restricao-tipo">Tipo de restrição</label>
-    <select id="restricao-tipo">
-      <option value="advertencia">Advertência — exige aceite para continuar</option>
-      <option value="market_temporario">Banimento temporário do Marketplace</option>
-      <option value="market_permanente">Banimento permanente do Marketplace</option>
-      <option value="site_temporario">Banimento temporário do site</option>
-      <option value="site_permanente">Banimento permanente do site</option>
-    </select>
-    <label for="restricao-dias">Duração em dias (somente banimentos temporários)</label>
-    <input id="restricao-dias" type="number" min="1" max="3650" value="7" />
-    <label for="restricao-motivo">Motivo / observação</label>
-    <textarea id="restricao-motivo" rows="4" placeholder="Descreva a violação ou o motivo da restrição..."></textarea>
-    <button type="button" class="botao-principal" id="restricao-aplicar">Aplicar restrição</button>
-    <p id="restricao-status" role="status"></p>
-  </div>
-  <div class="neo-restricoes-lista"><h3>Restrições registradas</h3><div id="restricoes-registros"><p>Selecione um cliente para consultar.</p></div></div>
-</section>
-
-   
-<section id="neo-teste-admin" class="admin-caixa-clientes" data-admin-secao="teste">
-
-  <div class="neo-teste-cabecalho">
-    <div>
-      <h2>🎁 Gestão de Testes Grátis</h2>
-      <p>Gerencie e acompanhe os testes gratuitos de 7 dias do Neo Flux.</p>
-    </div>
-  </div>
-
-  <div class="neo-teste-cards">
-
-    <div class="neo-teste-card">
-      <span>🟢 Em teste</span>
-      <strong id="neo-teste-ativos">0</strong>
-    </div>
-
-    <div class="neo-teste-card">
-      <span>⏳ Terminando em 3 dias</span>
-      <strong id="neo-teste-proximos">0</strong>
-    </div>
-
-    <div class="neo-teste-card">
-      <span>🔴 Encerrados</span>
-      <strong id="neo-teste-encerrados">0</strong>
-    </div>
-
-    <div class="neo-teste-card">
-      <span>💜 Convertidos</span>
-      <strong id="neo-teste-convertidos">0</strong>
-    </div>
-
-  </div>
-
-  <div class="admin-filtros">
-
-    <input
-      id="neo-teste-busca"
-      class="admin-input-busca"
-      type="search"
-      placeholder="Buscar empresa ou e-mail..."
-    >
-
-    <select id="neo-teste-filtro" class="admin-input-busca">
-      <option value="todos">Todos os testes</option>
-      <option value="ativo">Em teste</option>
-      <option value="proximo">Terminando</option>
-      <option value="encerrado">Encerrados</option>
-      <option value="suspenso">Suspensos</option>
-      <option value="convertido">Convertidos</option>
-    </select>
-
-  </div>
-
-  <div class="admin-tabela-wrapper">
-    <table class="tabela-admin">
-      <thead>
-        <tr>
-          <th>Empresa / Cliente</th>
-          <th>Plano</th>
-          <th>Início</th>
-          <th>Término</th>
-          <th>Dias restantes</th>
-          <th>Situação</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-
-      <tbody id="neo-teste-lista">
-        <tr>
-          <td colspan="7">Nenhum teste registrado.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p id="neo-teste-aviso" class="neo-teste-aviso">
-    Gerencie os testes ativos: suspenda, acrescente horas ou reduza o prazo. A ativação permanece bloqueada após o primeiro uso.
-  </p>
-
-</section>
-
-<section id="neo-comunicados-admin"
-         class="admin-caixa-clientes"
-         data-admin-secao="comunicados">
-
-  <h2><i data-lucide="megaphone"></i> Comunicados</h2>
-  <p>Publique atualizações e novidades para os clientes Neo Flux.</p>
-
-  <form id="neo-form-comunicado">
-    <label for="neo-comunicado-titulo">Título</label>
-    <input
-      id="neo-comunicado-titulo"
-      type="text"
-      maxlength="100"
-      placeholder="Ex.: Nova atualização disponível!"
-      required
-    >
-
-    <label for="neo-comunicado-mensagem">Mensagem</label>
-    <textarea
-      id="neo-comunicado-mensagem"
-      maxlength="2000"
-      rows="5"
-      placeholder="Descreva a novidade..."
-      required
-    ></textarea>
-
-    <button type="submit" class="botao-principal">
-      <i data-lucide="send"></i>
-      Publicar para todos
-    </button>
-  </form>
-
-  <p id="neo-comunicado-status" role="status"></p>
-</section>
-
-   <section class="neo-dashboard-inicio" data-admin-secao="inicio">
-  <div class="neo-boas-vindas">
-    <span>NEO FLUX ADMIN 2.0</span>
-    <h2>Visão Geral 🚀</h2>
-    <p>Bem-vindo à central de controle da Neo Flux.</p>
-  </div>
-
-  <div class="neo-dashboard-grid">
-    <article class="neo-dashboard-card">
-      <span>👥 Clientes cadastrados</span>
-      <strong id="neo-total-clientes">0</strong>
-    </article>
-
-    <article class="neo-dashboard-card">
-      <span>🟢 Assinaturas ativas</span>
-      <strong id="neo-clientes-ativos">0</strong>
-    </article>
-
-    <article class="neo-dashboard-card">
-      <span>📅 Vencem hoje</span>
-      <strong id="neo-vencem-hoje">0</strong>
-    </article>
-
-    <article class="neo-dashboard-card">
-      <span>⚠️ Assinaturas atrasadas</span>
-      <strong id="neo-atrasados">0</strong>
-    </article>
-  </div>
-
-  <div class="neo-dashboard-resumo">
-    <h3>⚡ Acesso rápido</h3>
-    <p>Gerencie sua plataforma sem sair do painel.</p>
-
-    <div class="neo-dashboard-atalhos">
-      <button type="button" data-admin-atalho="planos">💜 Planos e Promoções</button>
-      <button type="button" data-admin-atalho="clientes">👥 Clientes</button>
-      <button type="button" data-admin-atalho="wave">🤖 Neo Wave</button>
-      <button type="button" data-admin-atalho="marketplace">🛍️ Marketplace</button>
-    </div>
-  </div>
-</section>
-    <div class="admin-header">
-     <h1 class="admin-titulo">
-      <i data-lucide="shield-check">
-      </i>
-      Painel do Administrador
-     </h1>
-     <button class="botao-principal botao-admin-sair" id="btn-admin-sair">
-      Sair
-     </button>
-    </div>
-    <div class="admin-card-monitor">
-     <div class="admin-card-monitor-header">
-      <h3 class="admin-card-monitor-titulo">
-       <i data-lucide="bot">
-       </i>
-       Neo Wave Monitor
-      </h3>
-      <p class="admin-card-monitor-subtitulo">
-       Seu assistente de cobranças e renovações.
+      <h1>NEO FLUX</h1>
+      <p class="login-subtitle">ADMIN MASTER</p>
+      <p class="login-description">
+        Acesso exclusivo à administração da plataforma.
       </p>
-     </div>
-     <div class="admin-monitor-grid">
-      <div class="admin-monitor-stat">
-       <p class="admin-monitor-stat-label">
-        Vencem Hoje
-       </p>
-       <h3 class="admin-monitor-stat-valor admin-stat-laranja" id="monitor-vencem-hoje">
-        0
-       </h3>
+
+      <form id="adminLoginForm">
+
+        <div class="form-group">
+          <label for="adminEmail">E-mail</label>
+          <div class="input-icon">
+            <i data-lucide="mail"></i>
+            <input
+              type="email"
+              id="adminEmail"
+              placeholder="Digite seu e-mail"
+              autocomplete="username"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword">Senha</label>
+          <div class="input-icon">
+            <i data-lucide="lock"></i>
+            <input
+              type="password"
+              id="adminPassword"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              id="toggleAdminPassword"
+              class="password-toggle"
+              aria-label="Mostrar senha"
+            >
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <p id="adminLoginError" class="login-error" hidden></p>
+
+        <button type="submit" id="adminLoginButton" class="login-button">
+          <i data-lucide="log-in"></i>
+          <span>Entrar no painel</span>
+        </button>
+
+      </form>
+
+      <div class="login-security">
+        <i data-lucide="shield-check"></i>
+        <span>Ambiente administrativo protegido</span>
       </div>
-      <div class="admin-monitor-stat">
-       <p class="admin-monitor-stat-label">
-        Vencem em 7 dias
-       </p>
-       <h3 class="admin-monitor-stat-valor admin-stat-azul" id="monitor-vencem-7">
-        0
-       </h3>
-      </div>
-      <div class="admin-monitor-stat">
-       <p class="admin-monitor-stat-label">
-        Atrasados
-       </p>
-       <h3 class="admin-monitor-stat-valor admin-stat-vermelho" id="monitor-atrasados">
-        0
-       </h3>
-      </div>
-     </div>
-     <button class="botao-principal botao-admin-whatsapp" id="btn-monitor-whatsapp">
-      Copiar Lista de Cobrança (WhatsApp)
-     </button>
+
     </div>
-    <div class="admin-card-autopilot">
-     <div class="admin-autopilot-header">
-      <div>
-       <h4 class="admin-autopilot-titulo">
-        <i data-lucide="zap">
-        </i>
-        Neo Wave Autopilot
-       </h4>
-       <p class="admin-autopilot-subtitulo">
-        Ações sugeridas para cobranças.
-       </p>
+  </section>
+
+
+  <!-- PAINEL ADMINISTRATIVO -->
+  <!-- Permanece oculto até a autenticação ser validada -->
+  <div id="adminPanel" class="admin-layout" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i data-lucide="layers"></i>
+        </div>
+        <div>
+          <strong>NEO FLUX</strong>
+          <span>ADMIN MASTER</span>
+        </div>
       </div>
-      <button class="admin-btn-ausente" id="btn-toggle-ausente">
-       Ativar Modo Ausente
-      </button>
-     </div>
-     <div class="admin-painel-despacho" id="painel-despacho">
-      <h5 class="admin-despacho-titulo">
-       Ações Sugeridas pelo Neo Wave
-      </h5>
-      <div class="admin-lista-despacho" id="lista-despacho">
+
+      <div class="admin-profile">
+        <div class="profile-avatar">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <div>
+          <strong>Administrador</strong>
+          <span>Admin Master</span>
+        </div>
       </div>
-      <h5 class="admin-tabela-titulo">
-       Tabela de Vencimentos
-      </h5>
-      <div class="admin-tabela-wrapper">
-       <table class="tabela-admin">
-        <thead>
-         <tr>
-          <th>
-           Cliente
-          </th>
-          <th>
-           Plano
-          </th>
-          <th>
-           Vencimento
-          </th>
-          <th>
-           Situação
-          </th>
-         </tr>
-        </thead>
-        <tbody id="tabela-vencimentos-corpo">
-        </tbody>
-       </table>
+
+      <nav class="admin-navigation">
+
+        <p class="nav-heading">GERENCIAMENTO</p>
+
+        <button class="nav-item active" data-page="overview">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Visão geral</span>
+        </button>
+
+        <button class="nav-item" data-page="accounts">
+          <i data-lucide="users"></i>
+          <span>Contas</span>
+        </button>
+
+        <button class="nav-item" data-page="support">
+          <i data-lucide="messages-square"></i>
+          <span>Suporte</span>
+        </button>
+
+        <button class="nav-item" data-page="bans">
+          <i data-lucide="ban"></i>
+          <span>Banimentos</span>
+        </button>
+
+        <button class="nav-item" data-page="marketplace">
+          <i data-lucide="store"></i>
+          <span>Marketplace</span>
+        </button>
+
+        <p class="nav-heading">COMERCIAL</p>
+
+        <button class="nav-item" data-page="plans">
+          <i data-lucide="gem"></i>
+          <span>Planos</span>
+        </button>
+
+        <button class="nav-item" data-page="promotions">
+          <i data-lucide="ticket-percent"></i>
+          <span>Promoções</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">
+          <i data-lucide="log-out"></i>
+          <span>Sair do painel</span>
+        </button>
       </div>
-     </div>
-    </div>
-    <div class="caixa-termos admin-caixa-clientes">
-     <h3 class="admin-clientes-titulo">
-      <i data-lucide="users">
-      </i>
-      Gerenciar Clientes
-     </h3>
-     <div class="admin-filtros">
-      <input class="admin-input-busca" id="admin-busca-cliente" placeholder="Buscar por nome ou e-mail..."/>
-     </div>
-     <div class="admin-tabela-wrapper">
-      <table class="tabela-admin">
-       <thead>
-        <tr>
-         <th>
-          Cliente
-         </th>
-         <th>
-          Plano
-         </th>
-         <th>
-          Vencimento
-         </th>
-         <th>
-          Status
-         </th>
-         <th>
-          Ações
-         </th>
-        </tr>
-       </thead>
-       <tbody id="lista-admin-clientes">
-       </tbody>
-      </table>
-     </div>
-    </div>
-    <div class="caixa-termos admin-caixa-clientes">
-     <h3 class="admin-clientes-titulo">
-      <i data-lucide="trending-up">
-      </i>
-      Solicitações de Upgrade
-     </h3>
-     <div class="admin-tabela-wrapper">
-      <table class="tabela-admin">
-       <thead>
-        <tr>
-         <th>
-          Cliente
-         </th>
-         <th>
-          Plano Solicitado
-         </th>
-         <th>
-          Ação
-         </th>
-        </tr>
-       </thead>
-       <tbody id="lista-upgrades">
-       </tbody>
-      </table>
-     </div>
-    </div>
 
-    <section id="admin-food-painel" class="admin-marketplace" data-admin-secao="food">
-      <div class="admin-marketplace-title"><div><h2>🍔 Administração do Food PDV</h2><p>Libere, altere ou revogue o acesso ao Food PDV. Não existe contratação pública.</p></div></div>
-      <div class="admin-market-section">
-        <h3>Conceder ou atualizar acesso</h3>
-        <label for="food-admin-uid">UID do usuário (Firebase Authentication)</label>
-        <input id="food-admin-uid" class="admin-input-busca" placeholder="Cole o UID exato do usuário">
-        <label for="food-admin-plan">Plano concedido</label>
-        <select id="food-admin-plan" class="admin-input-busca">
-    <option value="food_start">Food Start</option>
-    <option value="food_pro">Food Pro</option>
-    <option value="food_elite">Food Elite</option>
-</select>
-        <label for="food-admin-restaurant">Nome do restaurante</label>
-        <input id="food-admin-restaurant" class="admin-input-busca" placeholder="Nome do estabelecimento">
-        <label><input type="checkbox" id="food-admin-active" checked> Acesso ativo</label>
-        <button type="button" class="botao-principal" id="food-admin-save">Salvar liberação</button>
-        <p id="food-admin-status" role="status"></p>
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="admin-main">
+
+      <header class="admin-topbar">
+        <button id="menuToggle" class="menu-toggle" aria-label="Abrir menu">
+          <i data-lucide="menu"></i>
+        </button>
+
+        <div class="topbar-title">
+          <h1 id="pageTitle">Visão geral</h1>
+          <p>Painel de controle Neo Flux</p>
+        </div>
+
+        <div class="topbar-status">
+          <span class="status-dot"></span>
+          Administração
+        </div>
+      </header>
+
+
+      <div class="admin-content">
+
+        <!-- VISÃO GERAL -->
+        <section class="admin-page active" id="page-overview">
+
+          <div class="page-intro">
+            <h2>Visão geral</h2>
+            <p>Acompanhe os principais indicadores da plataforma.</p>
+          </div>
+
+          <div class="stats-grid">
+
+            <article class="stat-card">
+              <div class="stat-icon purple">
+                <i data-lucide="users"></i>
+              </div>
+              <span>Total de contas</span>
+              <strong id="totalAccounts">--</strong>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon blue">
+                <i data-lucide="activity"></i>
+              </div>
+              <span>Contas conectadas</span>
+              <strong id="onlineAccounts">--</strong>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon orange">
+                <i data-lucide="messages-square"></i>
+              </div>
+              <span>Chamados abertos</span>
+              <strong id="openTickets">--</strong>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon red">
+                <i data-lucide="user-x"></i>
+              </div>
+              <span>Contas suspensas</span>
+              <strong id="suspendedAccounts">--</strong>
+            </article>
+
+          </div>
+
+          <div class="dashboard-grid">
+
+            <article class="admin-card">
+              <div class="card-header">
+                <h3>Últimas contas cadastradas</h3>
+                <i data-lucide="users"></i>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Conta</th>
+                      <th>Plano</th>
+                      <th>Cadastro</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentAccounts">
+                    <tr>
+                      <td colspan="3">Aguardando conexão...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="admin-card">
+              <div class="card-header">
+                <h3>Atividades recentes</h3>
+                <i data-lucide="clock"></i>
+              </div>
+              <div id="recentActivity" class="activity-list">
+                <p>Aguardando conexão...</p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+
+        <!-- CONTAS -->
+        <section class="admin-page" id="page-accounts">
+
+          <div class="page-intro">
+            <h2>Contas</h2>
+            <p>Gerencie os usuários cadastrados no Neo Flux.</p>
+          </div>
+
+          <div class="admin-card">
+
+            <div class="toolbar">
+              <div class="input-icon search-field">
+                <i data-lucide="search"></i>
+                <input
+                  type="search"
+                  id="accountSearch"
+                  placeholder="Buscar por nome ou e-mail"
+                >
+              </div>
+
+              <select id="accountFilter">
+                <option value="all">Todas as contas</option>
+                <option value="active">Ativas</option>
+                <option value="suspended">Suspensas</option>
+              </select>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Usuário</th>
+                    <th>E-mail</th>
+                    <th>Plano</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsTable">
+                  <tr>
+                    <td colspan="5">Nenhuma conta carregada.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- SUPORTE -->
+        <section class="admin-page" id="page-support">
+
+          <div class="page-intro">
+            <h2>Suporte</h2>
+            <p>Atenda e acompanhe os chamados dos usuários.</p>
+          </div>
+
+          <div class="support-layout">
+
+            <div class="admin-card tickets-panel">
+              <div class="card-header">
+                <h3>Chamados recebidos</h3>
+                <i data-lucide="inbox"></i>
+              </div>
+              <div id="ticketsList" class="tickets-list">
+                <p>Nenhum chamado carregado.</p>
+              </div>
+            </div>
+
+            <div class="admin-card chat-panel">
+
+              <div class="chat-header">
+                <div>
+                  <h3 id="chatUserName">Selecione um chamado</h3>
+                  <p id="chatUserEmail">Conversa de suporte</p>
+                </div>
+
+                <button id="confirmTicketButton" disabled>
+                  <i data-lucide="check-circle"></i>
+                  Confirmar chamado
+                </button>
+              </div>
+
+              <div id="chatMessages" class="chat-messages">
+                <p class="empty-chat">
+                  Selecione um chamado para visualizar a conversa.
+                </p>
+              </div>
+
+              <form id="chatForm" class="chat-form">
+                <input
+                  type="text"
+                  id="chatMessage"
+                  placeholder="Digite sua mensagem..."
+                  disabled
+                >
+                <button type="submit" id="sendMessageButton" disabled>
+                  <i data-lucide="send"></i>
+                </button>
+              </form>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- BANIMENTOS -->
+        <section class="admin-page" id="page-bans">
+
+          <div class="page-intro">
+            <h2>Banimentos e suspensões</h2>
+            <p>Consulte contas bloqueadas e os motivos registrados.</p>
+          </div>
+
+          <div class="admin-card">
+            <div class="card-header">
+              <h3>Contas suspensas</h3>
+              <i data-lucide="shield-ban"></i>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>E-mail</th>
+                    <th>Motivo</th>
+                    <th>Descrição</th>
+                    <th>Duração</th>
+                    <th>Data</th>
+                  </tr>
+                </thead>
+                <tbody id="bansTable">
+                  <tr>
+                    <td colspan="5">Nenhum registro carregado.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- MARKETPLACE -->
+        <section class="admin-page" id="page-marketplace">
+
+          <div class="page-intro">
+            <h2>Marketplace</h2>
+            <p>Gerencie os anúncios e recursos do marketplace Neo Flux.</p>
+          </div>
+
+          <div class="admin-card placeholder-card">
+            <i data-lucide="store"></i>
+            <h3>Marketplace</h3>
+            <p>Área reservada para o gerenciamento do marketplace.</p>
+          </div>
+
+        </section>
+
+
+        <!-- PLANOS -->
+        <section class="admin-page" id="page-plans">
+
+          <div class="page-intro page-heading-row">
+            <div>
+              <h2>Planos</h2>
+              <p>Crie e gerencie os planos de assinatura.</p>
+            </div>
+
+            <button id="createPlanButton" class="primary-button">
+              <i data-lucide="plus"></i>
+              Criar plano
+            </button>
+          </div>
+
+          <div id="plansContainer" class="plans-grid">
+            <p>Os planos serão carregados aqui.</p>
+          </div>
+
+        </section>
+
+
+        <!-- PROMOÇÕES -->
+        <section class="admin-page" id="page-promotions">
+
+          <div class="page-intro page-heading-row">
+            <div>
+              <h2>Promoções</h2>
+              <p>Crie cupons e campanhas promocionais.</p>
+            </div>
+
+            <button id="createPromotionButton" class="primary-button">
+              <i data-lucide="plus"></i>
+              Criar promoção
+            </button>
+          </div>
+
+          <div class="promotion-stats">
+            <article class="stat-card">
+              <span>Promoções cadastradas</span>
+              <strong id="totalPromotions">--</strong>
+            </article>
+
+            <article class="stat-card">
+              <span>Promoções ativas</span>
+              <strong id="activePromotions">--</strong>
+            </article>
+          </div>
+
+          <div class="admin-card">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Promoção</th>
+                    <th>Código</th>
+                    <th>Desconto</th>
+                    <th>Validade</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="promotionsTable">
+                  <tr>
+                    <td colspan="6">Nenhuma promoção carregada.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
       </div>
-      <div class="admin-market-section"><h3>Contas com Food PDV</h3><button type="button" class="admin-market-btn" id="food-admin-refresh">Atualizar lista</button><div id="food-admin-list">Carregando...</div></div>
-    </section>
-
-    <section class="admin-marketplace" id="admin-precos-painel">
-      <div class="admin-marketplace-title"><div><h2>💜 Preços e promoções</h2><p>Configure preços e campanhas para planos e anúncios da vitrine.</p></div></div>
-      <p id="precos-status" role="status">Carregando configurações...</p>
-      <div class="admin-market-section">
-        <h3>Planos Neo Flux e FVM</h3>
-        <p>Preencha os preços em reais. Promoções só valem no intervalo de datas definido, incluindo o último dia.</p>
-       <div class="neo-editor-layout">
-
-  <aside class="neo-editor-menu">
-    <h4>Família de planos</h4>
-
-    <div class="neo-editor-familias">
-      <button type="button" class="neo-familia-btn ativo" data-familia="neo">
-        Neo Flux
-      </button>
-
-      <button type="button" class="neo-familia-btn" data-familia="fvm">
-        FVM
-      </button>
-    </div>
-   
-   <button type="button" class="neo-familia-btn" data-familia="food">
-    🍔 Neo Flux Food
-</button>
-
-    <h4>Selecionar plano</h4>
-
-    <div id="neo-editor-lista" class="neo-editor-lista"></div>
-  </aside>
-
-  <div class="neo-editor-principal">
-    <div class="neo-editor-cabecalho">
-      <div>
-        <small>EDITANDO PLANO</small>
-        <h3 id="neo-editor-titulo">Start</h3>
-      </div>
-      <span class="neo-editor-indicador">Editor de preços</span>
-    </div>
-
-    <div id="precos-planos-grid" class="admin-precos-grid"></div>
+    </main>
   </div>
 
-</div>
+
+  <!-- MODAL: SUSPENDER CONTA -->
+  <div class="modal" id="suspendModal" hidden>
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h3>Suspender conta</h3>
+        <button type="button" data-close-modal="suspendModal">
+          <i data-lucide="x"></i>
+        </button>
       </div>
-      <div class="admin-market-section"><h3>🚀 Anúncios Booster da vitrine</h3><div id="precos-booster-grid" class="admin-precos-grid"></div></div>
-      <p class="admin-precos-aviso">Atenção: estas configurações são salvas no Firebase, mas as páginas públicas atuais ainda usam valores fixos. Elas não mudam a cobrança nem a oferta exibida até integrar o leitor de preços na área pública.</p>
-      <button class="botao-principal" type="button" id="btn-salvar-precos">Salvar configurações</button>
-    </section>
-    <section class="admin-marketplace">
-     <div class="admin-marketplace-title">
-      <div>
-       <h2>
-        <i data-lucide="store">
-        </i>
-        Administração do Marketplace
-       </h2>
-       <p>
-        Booster, denúncias e vitrines suspensas
-       </p>
-      </div>
-      <button class="admin-market-btn" id="market-admin-atualizar" type="button">
-       Atualizar
-      </button>
-     </div>
-     <p id="market-admin-status" role="status">
-     </p>
-     <div class="admin-market-stats">
-      <div>
-       <small>
-        Booster pendente
-       </small>
-       <strong id="market-total-pedidos">
-        0
-       </strong>
-      </div>
-      <div>
-       <small>
-        Denúncias pendentes
-       </small>
-       <strong id="market-total-denuncias">
-        0
-       </strong>
-      </div>
-      <div>
-       <small>
-        Vitrines suspensas
-       </small>
-       <strong id="market-total-suspensoes">
-        0
-       </strong>
-      </div>
-     </div>
-     <div class="admin-market-section">
-      <h3>
-       🚀 Solicitações de Booster
-      </h3>
-      <div class="admin-market-list" id="market-admin-pedidos">
-      </div>
-     </div>
-     <div class="admin-market-section">
-      <h3>
-       🛡️ Denúncias
-      </h3>
-      <div class="admin-market-list" id="market-admin-denuncias">
-      </div>
-     </div>
-     <div class="admin-market-section">
-      <h3>
-       🔒 Vitrines suspensas
-      </h3>
-      <div class="admin-market-list" id="market-admin-suspensoes">
-      </div>
-     </div>
-    </section>
+
+      <form id="suspendForm">
+
+        <input type="hidden" id="suspendEmail">
+
+        <div class="form-group">
+          <label for="suspendReason">Motivo da suspensão</label>
+          <input
+            type="text"
+            id="suspendReason"
+            required
+            placeholder="Informe o motivo"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="suspendDescription">Descrição</label>
+          <textarea
+            id="suspendDescription"
+            required
+            placeholder="Descreva o motivo da suspensão"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="suspendDuration">Duração</label>
+          <select id="suspendDuration" required>
+            <option value="24h">24 horas</option>
+            <option value="7d">7 dias</option>
+            <option value="15d">15 dias</option>
+            <option value="30d">30 dias</option>
+            <option value="permanent">Permanente</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" data-close-modal="suspendModal">
+            Cancelar
+          </button>
+          <button type="submit" class="danger-button">
+            Confirmar suspensão
+          </button>
+        </div>
+
+      </form>
     </div>
+  </div>
+
+
+  <!-- MODAL: CRIAR PLANO -->
+  <div class="modal" id="planModal" hidden>
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h3>Criar plano</h3>
+        <button type="button" data-close-modal="planModal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="planForm">
+
+        <div class="form-group">
+          <label for="planName">Nome do plano</label>
+          <input type="text" id="planName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="planPrice">Preço mensal (R$)</label>
+          <input type="number" id="planPrice" min="0" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="planDescription">Descrição e recursos</label>
+          <textarea id="planDescription" required></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" data-close-modal="planModal">
+            Cancelar
+          </button>
+          <button type="submit" class="primary-button">
+            Salvar plano
+          </button>
+        </div>
+
+      </form>
     </div>
-  </section>
-  </main>
+  </div>
+
+
+  <!-- MODAL: CRIAR PROMOÇÃO -->
+  <div class="modal" id="promotionModal" hidden>
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h3>Criar promoção</h3>
+        <button type="button" data-close-modal="promotionModal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form id="promotionForm">
+
+        <div class="form-group">
+          <label for="promotionName">Nome da promoção</label>
+          <input type="text" id="promotionName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="promotionCode">Código do cupom</label>
+          <input type="text" id="promotionCode" required>
+        </div>
+
+        <div class="form-group">
+          <label for="promotionType">Tipo de desconto</label>
+          <select id="promotionType" required>
+            <option value="percent">Porcentagem (%)</option>
+            <option value="fixed">Valor fixo (R$)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="promotionValue">Valor do desconto</label>
+          <input type="number" id="promotionValue" min="0" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="promotionStart">Início</label>
+          <input type="date" id="promotionStart" required>
+        </div>
+
+        <div class="form-group">
+          <label for="promotionEnd">Encerramento</label>
+          <input type="date" id="promotionEnd" required>
+        </div>
+
+        <div class="form-group">
+          <label for="promotionLimit">Limite de utilizações</label>
+          <input type="number" id="promotionLimit" min="1">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" data-close-modal="promotionModal">
+            Cancelar
+          </button>
+          <button type="submit" class="primary-button">
+            Salvar promoção
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
   <script>
-   lucide.createIcons()
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
   </script>
- 
 
-  <section id="admin-pix-config" hidden style="max-width:1200px;margin:24px auto;padding:22px;background:#11131a;border:1px solid #303543;border-radius:14px;color:#fff">
-    <h2 style="color:#00d2ff">Configuração de recebimento Pix</h2>
-    <p style="color:#aab2c2">Defina a chave, o nome e o banco que serão usados para gerar o QR Code e o código Pix copia e cola dos pagamentos de planos.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-      <label>Chave Pix
-        <input id="pix-admin-chave" type="text" maxlength="120" autocomplete="off" placeholder="CPF, CNPJ, telefone, e-mail ou chave aleatória" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:8px;background:#090b10;color:#fff;border:1px solid #454957">
-      </label>
-      <label>Nome completo de quem vai receber
-        <input id="pix-admin-nome" type="text" maxlength="120" autocomplete="name" placeholder="Nome completo do titular" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:8px;background:#090b10;color:#fff;border:1px solid #454957">
-      </label>
-      <label>Banco do destinatário
-        <input id="pix-admin-banco" type="text" maxlength="100" placeholder="Nome do banco" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:8px;background:#090b10;color:#fff;border:1px solid #454957">
-      </label>
-    </div>
-    <div style="margin-top:18px;padding:16px;border:1px solid #34343d;border-radius:10px">
-      <h3 style="margin:0 0 8px;color:#b78aff">Proteção por código de 6 dígitos</h3>
-      <p id="pix-admin-pin-instrucao" style="color:#aab2c2">Na primeira alteração, cadastre um código de 6 dígitos. Nas próximas alterações, informe o mesmo código.</p>
-      <label>Código de 6 dígitos
-        <input id="pix-admin-pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" style="display:block;width:180px;max-width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:8px;background:#090b10;color:#fff;border:1px solid #454957">
-      </label>
-      <label id="pix-admin-pin-confirm-wrap" style="display:none;margin-top:12px">Confirme o código de 6 dígitos
-        <input id="pix-admin-pin-confirm" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" style="display:block;width:180px;max-width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:8px;background:#090b10;color:#fff;border:1px solid #454957">
-      </label>
-    </div>
-    <button type="button" id="pix-admin-salvar" class="botao-principal" style="margin-top:16px">Salvar dados de recebimento Pix</button>
-    <p id="pix-admin-status" role="status" style="color:#aab2c2"></p>
-  </section>
-
-  <section id="admin-neoflux-store" style="max-width:1200px;margin:24px auto;padding:22px;background:#11131a;border:1px solid #555;border-radius:14px;color:#fff">
-    <h2 style="color:#fff">NeoFlux Store — gestão de sites</h2>
-    <p style="color:#aab2c2">Gerencie os clientes, pagamentos, vencimentos e bloqueios permanentes dos sites contratados.</p>
-    <button type="button" id="neo-store-admin-atualizar" class="botao-principal">Atualizar gestão</button>
-    <div id="neo-store-admin-lista" style="margin-top:14px"></div>
-  </section>
-
-  <section id="admin-pagamentos-planos" style="max-width:1200px;margin:24px auto;padding:22px;background:#11131a;border:1px solid #303543;border-radius:14px;color:#fff">
-    <h2 style="color:#00d2ff">Pagamentos de planos — aprovação</h2>
-    <p style="color:#aab2c2">Confirmações Pix enviadas pelos clientes. Confira o pagamento no banco antes de aprovar.</p>
-    <button type="button" id="neo-admin-atualizar-pagamentos" class="botao-principal">Atualizar pagamentos</button>
-    <p id="neo-admin-pagamentos-status" role="status" style="color:#aab2c2"></p>
-    <div id="neo-admin-pagamentos-lista"></div>
-  </section>
-  <script src="./admin.js?v=pix-config-20261203-1" type="module">
-  </script>
- <script src="./theme-toggle.js?v=2"></script>
 </body>
 </html>
