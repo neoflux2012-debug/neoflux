@@ -1,0 +1,533 @@
+
+/* ==========================================
+   NEO WAVE
+   SUPORTE INTELIGENTE NEO FLUX
+   ========================================== */
+
+(() => {
+  "use strict";
+
+  // ELEMENTOS DA TELA
+
+  const elements = {
+    form: document.getElementById("message-form"),
+    input: document.getElementById("message-input"),
+    sendButton: document.getElementById("send-button"),
+
+    welcome: document.getElementById("welcome-screen"),
+    messagesContainer: document.getElementById("messages-container"),
+    messagesList: document.getElementById("messages-list"),
+
+    newConversation: document.getElementById("new-conversation"),
+
+    openSettings: document.getElementById("open-settings"),
+    closeSettings: document.getElementById("close-settings"),
+    settingsPanel: document.getElementById("settings-panel"),
+
+    personality: document.getElementById("wave-personality")
+  };
+
+  // ESTADO DO NEO WAVE
+
+  const state = {
+    conversation: [],
+    personality: "alegre",
+    isProcessing: false
+  };
+
+  // PERSONALIDADES
+
+  const personalities = {
+    alegre: {
+      greeting: "Olá! 😊 Que bom ter você por aqui!",
+      tone: "alegre"
+    },
+
+    profissional: {
+      greeting: "Olá! Seja bem-vindo ao suporte Neo Flux.",
+      tone: "profissional"
+    },
+
+    direto: {
+      greeting: "Olá! Como posso ajudar?",
+      tone: "direto"
+    },
+
+    acolhedor: {
+      greeting: "Olá! ❤️ Estou aqui para ajudar você.",
+      tone: "acolhedor"
+    }
+  };
+
+  // NORMALIZAÇÃO DE TEXTO
+
+  function normalizeText(text) {
+    return String(text || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  // CRIAÇÃO DE MENSAGENS
+
+  function addMessage(type, content) {
+    const message = document.createElement("div");
+
+    message.className = `message ${type}`;
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+
+    const avatarIcon = document.createElement("i");
+    avatarIcon.setAttribute(
+      "data-lucide",
+      type === "user" ? "user-round" : "waves"
+    );
+
+    avatar.appendChild(avatarIcon);
+
+    const messageContent = document.createElement("div");
+    messageContent.className = "message-content";
+
+    const name = document.createElement("span");
+    name.className = "message-name";
+    name.textContent = type === "user" ? "Você" : "Neo Wave";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+
+    // textContent evita interpretar mensagens como HTML.
+    bubble.textContent = content;
+
+    messageContent.appendChild(name);
+    messageContent.appendChild(bubble);
+
+    message.appendChild(avatar);
+    message.appendChild(messageContent);
+
+    elements.messagesList.appendChild(message);
+
+    if (window.lucide) {
+      window.lucide.createIcons({
+        root: message
+      });
+    }
+
+    elements.messagesContainer.scrollTop =
+      elements.messagesContainer.scrollHeight;
+
+    return message;
+  }
+
+  // MOSTRAR ÁREA DE CONVERSA
+
+  function showConversation() {
+    elements.welcome.hidden = true;
+    elements.messagesContainer.hidden = false;
+  }
+
+  // INDICADOR DE RESPOSTA
+
+  function showTyping() {
+    const typing = document.createElement("div");
+
+    typing.className = "message assistant";
+    typing.id = "wave-typing";
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+
+    const icon = document.createElement("i");
+    icon.setAttribute("data-lucide", "waves");
+
+    avatar.appendChild(icon);
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const name = document.createElement("span");
+    name.className = "message-name";
+    name.textContent = "Neo Wave";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+    bubble.textContent = "Estou analisando sua mensagem...";
+
+    content.appendChild(name);
+    content.appendChild(bubble);
+
+    typing.appendChild(avatar);
+    typing.appendChild(content);
+
+    elements.messagesList.appendChild(typing);
+
+    if (window.lucide) {
+      window.lucide.createIcons({
+        root: typing
+      });
+    }
+
+    elements.messagesContainer.scrollTop =
+      elements.messagesContainer.scrollHeight;
+  }
+
+  function removeTyping() {
+    const typing = document.getElementById("wave-typing");
+
+    if (typing) {
+      typing.remove();
+    }
+  }
+
+  // IDENTIFICAR ASSUNTO DA MENSAGEM
+
+  function identifyIntent(message) {
+    const text = normalizeText(message);
+
+    if (
+      /^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa)\b/.test(text)
+    ) {
+      return "greeting";
+    }
+
+    if (
+      text.includes("venda") ||
+      text.includes("faturamento") ||
+      text.includes("financeiro") ||
+      text.includes("lucro")
+    ) {
+      return "sales";
+    }
+
+    if (
+      text.includes("estoque") ||
+      text.includes("produto") ||
+      text.includes("mercadoria")
+    ) {
+      return "stock";
+    }
+
+    if (
+      text.includes("cadastro") ||
+      text.includes("cadastrar")
+    ) {
+      return "registration";
+    }
+
+    if (
+      text.includes("erro") ||
+      text.includes("problema") ||
+      text.includes("nao funciona") ||
+      text.includes("dificuldade") ||
+      text.includes("travou")
+    ) {
+      return "problem";
+    }
+
+    if (
+      text.includes("ajuda") ||
+      text.includes("como usar") ||
+      text.includes("duvida")
+    ) {
+      return "help";
+    }
+
+    if (
+      text.includes("obrigado") ||
+      text.includes("obrigada") ||
+      text.includes("valeu")
+    ) {
+      return "thanks";
+    }
+
+    return "unknown";
+  }
+
+  // RESPOSTAS INICIAIS
+
+  function generateResponse(message) {
+    const intent = identifyIntent(message);
+    const personality = state.personality;
+
+    const responses = {
+
+      greeting: {
+        alegre:
+          "Oie! 😊 Como posso ajudar você hoje no Neo Flux?",
+
+        profissional:
+          "Olá! Como posso auxiliar você com o Neo Flux?",
+
+        direto:
+          "Olá! O que você precisa?",
+
+        acolhedor:
+          "Olá! ❤️ Pode me contar o que você precisa. Vamos resolver juntos."
+      },
+
+      sales: {
+        alegre:
+          "Vamos cuidar das vendas! 📊 Você quer ajuda para consultar seu faturamento, analisar resultados ou entender seus números?",
+
+        profissional:
+          "Posso orientar você sobre faturamento, vendas e indicadores financeiros. Qual informação deseja consultar?",
+
+        direto:
+          "Você quer consultar faturamento, vendas ou resultados?",
+
+        acolhedor:
+          "Vamos analisar isso com calma! ❤️ Me conte o que você deseja descobrir sobre suas vendas."
+      },
+
+      stock: {
+        alegre:
+          "Vamos cuidar do estoque! 📦 Você precisa de ajuda com cadastro, entrada, saída ou controle de produtos?",
+
+        profissional:
+          "Posso orientar sobre cadastro e movimentação de estoque. Qual operação deseja realizar?",
+
+        direto:
+          "É sobre cadastro, entrada, saída ou controle de estoque?",
+
+        acolhedor:
+          "Claro! Vamos organizar seu estoque. O que está acontecendo?"
+      },
+
+      registration: {
+        alegre:
+          "Vamos cadastrar! 😊 Qual item você deseja adicionar ao sistema?",
+
+        profissional:
+          "Posso orientar você no processo de cadastro. Qual informação deseja cadastrar?",
+
+        direto:
+          "O que você deseja cadastrar?",
+
+        acolhedor:
+          "Vamos fazer isso juntos! Me diga o que você precisa cadastrar."
+      },
+
+      problem: {
+        alegre:
+          "Calma, vamos resolver! 💜 Me conte o que aconteceu e qual tela você estava utilizando.",
+
+        profissional:
+          "Vamos investigar a situação. Descreva o erro apresentado e em qual módulo ele ocorreu.",
+
+        direto:
+          "Qual erro apareceu? Em qual tela?",
+
+        acolhedor:
+          "Não se preocupe, vamos por partes. ❤️ Me explique o que aconteceu."
+      },
+
+      help: {
+        alegre:
+          "Claro que sim! 😊 Me conte qual função do Neo Flux você quer aprender a utilizar.",
+
+        profissional:
+          "Estou à disposição para orientar você sobre as funcionalidades do Neo Flux. Qual módulo deseja conhecer?",
+
+        direto:
+          "Qual função você precisa de ajuda para utilizar?",
+
+        acolhedor:
+          "Pode perguntar! Estou aqui para ajudar você a entender o sistema."
+      },
+
+      thanks: {
+        alegre:
+          "Por nada! 😄 Sempre que precisar, pode chamar!",
+
+        profissional:
+          "Disponha! O suporte Neo Flux permanece à disposição.",
+
+        direto:
+          "Por nada! Estou à disposição.",
+
+        acolhedor:
+          "Imagina! ❤️ Conte comigo sempre que precisar."
+      },
+
+      unknown: {
+        alegre:
+          "Entendi! 😊 Me conte um pouquinho mais para que eu consiga ajudar você.",
+
+        profissional:
+          "Poderia fornecer mais detalhes sobre sua solicitação para que eu possa orientar corretamente?",
+
+        direto:
+          "Pode explicar melhor o que você precisa?",
+
+        acolhedor:
+          "Quero entender direitinho para ajudar você. Pode me explicar um pouco mais?"
+      }
+    };
+
+    const selected = responses[intent] || responses.unknown;
+
+    return selected[personality] || selected.alegre;
+  }
+
+  // PROCESSAR MENSAGEM
+
+  async function processMessage(message) {
+    if (state.isProcessing) return;
+
+    const cleanMessage = message.trim();
+
+    if (!cleanMessage) return;
+
+    state.isProcessing = true;
+    elements.sendButton.disabled = true;
+
+    showConversation();
+
+    addMessage("user", cleanMessage);
+
+    state.conversation.push({
+      role: "user",
+      content: cleanMessage,
+      timestamp: new Date().toISOString()
+    });
+
+    elements.input.value = "";
+    elements.input.style.height = "auto";
+
+    showTyping();
+
+    // Resposta temporária local.
+    // Futuramente será substituída pelo motor inteligente.
+
+    await new Promise(resolve => setTimeout(resolve, 650));
+
+    removeTyping();
+
+    const response = generateResponse(cleanMessage);
+
+    addMessage("assistant", response);
+
+    state.conversation.push({
+      role: "assistant",
+      content: response,
+      timestamp: new Date().toISOString()
+    });
+
+    state.isProcessing = false;
+    elements.sendButton.disabled = false;
+
+    elements.input.focus();
+  }
+
+  // ENVIAR MENSAGEM
+
+  elements.form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    processMessage(elements.input.value);
+  });
+
+  // SUGESTÕES INICIAIS
+
+  document.querySelectorAll(".suggestion").forEach(button => {
+    button.addEventListener("click", () => {
+      const message = button.dataset.message;
+
+      processMessage(message);
+    });
+  });
+
+  // NOVA CONVERSA
+
+  elements.newConversation.addEventListener("click", () => {
+    if (state.isProcessing) return;
+
+    state.conversation = [];
+
+    elements.messagesList.innerHTML = "";
+
+    elements.messagesContainer.hidden = true;
+    elements.welcome.hidden = false;
+
+    elements.input.value = "";
+    elements.input.focus();
+  });
+
+  // ABRIR CONFIGURAÇÕES
+
+  elements.openSettings.addEventListener("click", () => {
+    elements.settingsPanel.hidden = false;
+  });
+
+  // FECHAR CONFIGURAÇÕES
+
+  elements.closeSettings.addEventListener("click", () => {
+    elements.settingsPanel.hidden = true;
+  });
+
+  // ALTERAR PERSONALIDADE
+
+  elements.personality.addEventListener("change", event => {
+    state.personality = event.target.value;
+  });
+
+  // AJUSTAR ALTURA DO CAMPO DE TEXTO
+
+  elements.input.addEventListener("input", () => {
+    elements.input.style.height = "auto";
+
+    elements.input.style.height =
+      Math.min(elements.input.scrollHeight, 150) + "px";
+  });
+
+  // ENTER ENVIA / SHIFT + ENTER QUEBRA LINHA
+
+  elements.input.addEventListener("keydown", event => {
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey &&
+      !event.isComposing
+    ) {
+      event.preventDefault();
+
+      elements.form.requestSubmit();
+    }
+  });
+
+  // INICIALIZAÇÃO
+
+  function initialize() {
+    elements.settingsPanel.hidden = true;
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    console.log("Neo Wave iniciado com sucesso.");
+  }
+
+  initialize();
+
+  // INTERFACE PÚBLICA
+
+  window.NeoWave = {
+    processarMensagem: processMessage,
+
+    identificarIntencao: identifyIntent,
+
+    novaConversa: () => {
+      elements.newConversation.click();
+    },
+
+    getHistorico: () => {
+      return [...state.conversation];
+    },
+
+    getEstado: () => ({
+      personality: state.personality,
+      isProcessing: state.isProcessing
+    })
+  };
+
+})();
