@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b14">
+  <title>Neo Wave | Suporte Inteligente</title>
+
+  <link rel="stylesheet" href="neowave.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <div class="wave-app">
+
+    <header class="wave-header">
+      <div class="wave-brand">
+        <div class="wave-logo">
+          <i data-lucide="waves"></i>
+        </div>
+
+        <div class="wave-brand-info">
+          <h1>Neo Wave</h1>
+          <span>Suporte inteligente Neo Flux</span>
+        </div>
+      </div>
+
+      <div class="wave-header-right">
+        <div class="wave-status">
+          <span class="status-dot"></span>
+          Assistente disponível
+        </div>
+
+        <button class="icon-button" id="new-conversation" title="Nova conversa">
+          <i data-lucide="plus"></i>
+        </button>
+
+        <button class="icon-button" id="open-settings" title="Configurações">
+          <i data-lucide="settings-2"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="wave-main">
+
+      <section class="conversation-area">
+
+        <div class="welcome-screen" id="welcome-screen">
+
+          <div class="welcome-icon">
+            <i data-lucide="waves"></i>
+          </div>
+
+          <span class="welcome-label">SEU ASSISTENTE NEO FLUX</span>
+
+          <h2>Olá! Como posso<br>ajudar você hoje?</h2>
+
+          <p>
+            Estou aqui para ajudar você a utilizar o Neo Flux,
+            esclarecer dúvidas e encontrar soluções para seu negócio.
+          </p>
+
+          <div class="suggestions">
+            <button class="suggestion" data-message="Como utilizar o sistema?">
+              <i data-lucide="book-open"></i>
+              Como utilizar o sistema?
+            </button>
+
+            <button class="suggestion" data-message="Preciso de ajuda com minhas vendas.">
+              <i data-lucide="chart-no-axes-combined"></i>
+              Ajuda com minhas vendas
+            </button>
+
+            <button class="suggestion" data-message="Como cadastrar um produto?">
+              <i data-lucide="package"></i>
+              Como cadastrar um produto?
+            </button>
+
+            <button class="suggestion" data-message="Quero falar sobre uma dificuldade no sistema.">
+              <i data-lucide="message-circle"></i>
+              Relatar uma dificuldade
+            </button>
+          </div>
+        </div>
+
+        <div class="messages-container" id="messages-container" hidden>
+          <div class="messages-list" id="messages-list"></div>
+        </div>
+
+      </section>
+
+      <footer class="wave-footer">
+
+        <form class="message-form" id="message-form">
+
+          <textarea
+            id="message-input"
+            placeholder="Escreva sua mensagem para o Neo Wave..."
+            rows="1"
+            maxlength="3000"
+            required
+          ></textarea>
+
+          <button type="submit" class="send-button" id="send-button" title="Enviar mensagem">
+            <i data-lucide="arrow-up"></i>
+          </button>
+
+        </form>
+
+        <div class="footer-caption">
+          <i data-lucide="shield-check"></i>
+          Neo Wave • Suporte inteligente do ecossistema Neo Flux
+        </div>
+
+      </footer>
+
+    </main>
+
+    <aside class="settings-panel" id="settings-panel" hidden>
+      <div class="settings-header">
+        <h3>Configurações</h3>
+
+        <button class="icon-button" id="close-settings">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="settings-content">
+        <p>Personalize sua experiência com o Neo Wave.</p>
+
+        <label for="wave-personality">Personalidade do assistente</label>
+
+        <select id="wave-personality">
+          <option value="alegre">Alegre</option>
+          <option value="profissional">Profissional</option>
+          <option value="direto">Direto</option>
+          <option value="acolhedor">Acolhedor</option>
+        </select>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="neowave.js"></script>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>
