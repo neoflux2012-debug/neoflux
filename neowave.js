@@ -4,6 +4,25 @@
    SUPORTE INTELIGENTE NEO FLUX
    ========================================== */
 
+/* ==========================================
+   CONEXÃO COM FIREBASE
+========================================== */
+
+import {
+  auth,
+  db,
+  firebaseReady
+} from "./firebase.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 (() => {
   "use strict";
 
@@ -29,10 +48,16 @@
 
   // ESTADO DO NEO WAVE
 
-  const state = {
+  const state = 
+  
     conversation: [],
     personality: "alegre",
     isProcessing: false
+    user: null,
+    userData: null,
+    companyId: null,
+    companyData: null,
+    authenticated: false
   };
 
   // PERSONALIDADES
@@ -373,6 +398,7 @@
   // PROCESSAR MENSAGEM
 
   async function processMessage(message) {
+     if (!state.authenticated) return;
     if (state.isProcessing) return;
 
     const cleanMessage = message.trim();
@@ -497,37 +523,144 @@
 
   // INICIALIZAÇÃO
 
-  function initialize() {
-    elements.settingsPanel.hidden = true;
+/* ==========================================
+   IDENTIFICAR USUÁRIO E EMPRESA
+========================================== */
 
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
+async function authenticateNeoWave() {
 
-    console.log("Neo Wave iniciado com sucesso.");
+  await firebaseReady;
+
+  return new Promise((resolve, reject) => {
+
+    let firstCheck = true;
+
+    const unsubscribe = onAuthStateChanged(
+      auth,
+      async user => {
+
+        if (!firstCheck) return;
+        firstCheck = false;
+
+        if (!user) {
+
+          state.authenticated = false;
+
+          elements.input.disabled = true;
+          elements.sendButton.disabled = true;
+
+          elements.input.placeholder =
+            "Entre no Neo Flux para utilizar o Neo Wave.";
+
+          unsubscribe();
+          resolve(false);
+          return;
+        }
+
+        try {
+
+          // Buscar perfil do usuário
+
+          const userRef = doc(db, "usuarios", user.uid);
+          const userSnapshot = await getDoc(userRef);
+
+          if (!userSnapshot.exists()) {
+            throw new Error("Perfil do usuário não encontrado.");
+          }
+
+          const userData = userSnapshot.data();
+
+          if (!userData.empresaId) {
+            throw new Error("Este usuário não possui uma empresa vinculada.");
+          }
+
+          // Buscar empresa vinculada
+
+          const companyRef = doc(
+            db,
+            "empresas",
+            userData.empresaId
+          );
+
+          const companySnapshot = await getDoc(companyRef);
+
+          if (!companySnapshot.exists()) {
+            throw new Error("Empresa vinculada não encontrada.");
+          }
+
+          // Guardar contexto autenticado
+
+          state.user = user;
+          state.userData = userData;
+          state.companyId = userData.empresaId;
+          state.companyData = companySnapshot.data();
+          state.authenticated = true;
+
+          elements.input.disabled = false;
+          elements.sendButton.disabled = false;
+
+          elements.input.placeholder =
+            "Escreva sua mensagem para o Neo Wave...";
+
+          console.info("Neo Wave autenticado:", {
+            uid: user.uid,
+            empresaId: state.companyId,
+            segmento: state.companyData.segmento
+          });
+
+          unsubscribe();
+          resolve(true);
+
+        } catch (error) {
+
+          console.error("Erro ao identificar usuário:", error);
+
+          elements.input.disabled = true;
+          elements.sendButton.disabled = true;
+
+          unsubscribe();
+          reject(error);
+
+        }
+
+      },
+
+      error => {
+        unsubscribe();
+        reject(error);
+      }
+
+    );
+
+  });
+}
+
+async function initialize() {
+
+  elements.settingsPanel.hidden = true;
+
+  elements.input.disabled = true;
+  elements.sendButton.disabled = true;
+
+  if (window.lucide) {
+    window.lucide.createIcons();
   }
 
-  initialize();
+  try {
 
-  // INTERFACE PÚBLICA
+    const authenticated = await authenticateNeoWave();
 
-  window.NeoWave = {
-    processarMensagem: processMessage,
+    if (authenticated) {
+      console.log("Neo Wave pronto para atendimento.");
+    }
 
-    identificarIntencao: identifyIntent,
+  } catch (error) {
 
-    novaConversa: () => {
-      elements.newConversation.click();
-    },
+    console.error("Falha ao iniciar o Neo Wave:", error);
 
-    getHistorico: () => {
-      return [...state.conversation];
-    },
+  }
 
-    getEstado: () => ({
-      personality: state.personality,
-      isProcessing: state.isProcessing
-    })
-  };
+}
 
-})();
+initialize();
+
