@@ -48,17 +48,25 @@ import {
 
   // ESTADO DO NEO WAVE
 
-  const state = 
-  
-    conversation: [],
-    personality: "alegre",
-    isProcessing: false
-    user: null,
-    userData: null,
-    companyId: null,
-    companyData: null,
-    authenticated: false
-  };
+ 
+const state = {
+  conversation: [],
+  personality: "alegre",
+  isProcessing: false,
+
+  user: null,
+  userData: null,
+  companyId: null,
+  companyData: null,
+  authenticated: false,
+
+  plan: "start",
+  capabilities: null,
+
+  lastIntent: null,
+  pendingQuestion: null
+};
+
 
   // PERSONALIDADES
 
