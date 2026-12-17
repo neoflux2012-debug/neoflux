@@ -67,11 +67,12 @@ const state = {
   plan: "start",
   capabilities: null,
 
+  segment: null,
+  subsite: null,
+
   lastIntent: null,
   pendingQuestion: null
 };
-
-
   // PERSONALIDADES
 
   const personalities = {
@@ -616,7 +617,22 @@ async function authenticateNeoWave() {
           state.userData = userData;
           state.companyId = userData.empresaId;
          state.companyData = companySnapshot.data();
+           
+// IDENTIFICAR AUTOMATICAMENTE O SUBSITE
 
+const segmentosNeoWave = {
+  servicos: "Neo Serviços",
+  food: "Neo Food",
+  outros: "Outros segmentos"
+};
+
+state.segment = String(
+  state.companyData.segmento || "outros"
+).toLowerCase();
+
+state.subsite = segmentosNeoWave[state.segment] || "Outros segmentos";
+
+console.info("Subsite identificado:", state.subsite);
 // Identificar plano contratado
 
 state.plan = String(
@@ -694,6 +710,6 @@ async function initialize() {
 
 }
 
-initialize
+initialize9();
    })();
 
