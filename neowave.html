@@ -20,6 +20,7 @@
 
   <div class="wave-app">
 
+    <!-- CABEÇALHO -->
     <header class="wave-header">
 
       <div class="wave-brand">
@@ -35,32 +36,84 @@
 
       <div class="wave-header-right">
 
-        <div class="wave-status">
+        <!-- STATUS DA AUTENTICAÇÃO -->
+        <div class="wave-status" id="wave-auth-status" data-status="loading">
           <span class="status-dot"></span>
-          Assistente disponível
+          Verificando acesso...
         </div>
 
         <!-- VOLTAR PARA A CENTRAL -->
-        <a href="index.html" class="back-central-button" title="Voltar para a central">
+        <a href="index.html"
+           class="back-central-button"
+           title="Voltar para a central">
+
           <i data-lucide="arrow-left"></i>
           <span>Voltar para a central</span>
+
         </a>
 
-        <button class="icon-button" id="new-conversation" type="button" title="Nova conversa">
+        <button
+          class="icon-button"
+          id="new-conversation"
+          type="button"
+          title="Nova conversa">
+
           <i data-lucide="plus"></i>
         </button>
 
-        <button class="icon-button" id="open-settings" type="button" title="Configurações">
+        <button
+          class="icon-button"
+          id="open-settings"
+          type="button"
+          title="Configurações">
+
           <i data-lucide="settings-2"></i>
         </button>
 
       </div>
     </header>
 
+    <!-- IDENTIFICAÇÃO DA CONTA -->
+    <section class="wave-account" id="wave-account">
+
+      <div class="wave-account-user">
+        <div class="wave-account-avatar">
+          <i data-lucide="user-round"></i>
+        </div>
+
+        <div>
+          <span>Usuário conectado</span>
+          <strong id="wave-user-name">Aguardando identificação...</strong>
+        </div>
+      </div>
+
+      <div class="wave-account-details">
+
+        <div>
+          <span>Empresa</span>
+          <strong id="wave-company-name">---</strong>
+        </div>
+
+        <div>
+          <span>Plano</span>
+          <strong id="wave-plan">---</strong>
+        </div>
+
+        <div>
+          <span>Subsite</span>
+          <strong id="wave-subsite">---</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="wave-main">
 
       <section class="conversation-area">
 
+        <!-- TELA INICIAL -->
         <div class="welcome-screen" id="welcome-screen">
 
           <div class="welcome-icon">
@@ -78,22 +131,38 @@
 
           <div class="suggestions">
 
-            <button class="suggestion" type="button" data-message="Como utilizar o sistema?">
+            <button
+              class="suggestion"
+              type="button"
+              data-message="Como utilizar o sistema?">
+
               <i data-lucide="book-open"></i>
               Como utilizar o sistema?
             </button>
 
-            <button class="suggestion" type="button" data-message="Preciso de ajuda com minhas vendas.">
+            <button
+              class="suggestion"
+              type="button"
+              data-message="Preciso de ajuda com minhas vendas.">
+
               <i data-lucide="chart-no-axes-combined"></i>
               Ajuda com minhas vendas
             </button>
 
-            <button class="suggestion" type="button" data-message="Como cadastrar um produto?">
+            <button
+              class="suggestion"
+              type="button"
+              data-message="Como cadastrar um produto?">
+
               <i data-lucide="package"></i>
               Como cadastrar um produto?
             </button>
 
-            <button class="suggestion" type="button" data-message="Quero falar sobre uma dificuldade no sistema.">
+            <button
+              class="suggestion"
+              type="button"
+              data-message="Quero falar sobre uma dificuldade no sistema.">
+
               <i data-lucide="message-circle"></i>
               Relatar uma dificuldade
             </button>
@@ -101,25 +170,34 @@
           </div>
         </div>
 
+        <!-- MENSAGENS -->
         <div class="messages-container" id="messages-container" hidden>
           <div class="messages-list" id="messages-list"></div>
         </div>
 
       </section>
 
+      <!-- CAMPO DE MENSAGEM -->
       <footer class="wave-footer">
 
         <form class="message-form" id="message-form">
 
           <textarea
             id="message-input"
-            placeholder="Escreva sua mensagem para o Neo Wave..."
+            placeholder="Aguardando autenticação..."
             rows="1"
             maxlength="3000"
             required
+            disabled
           ></textarea>
 
-          <button type="submit" class="send-button" id="send-button" title="Enviar mensagem">
+          <button
+            type="submit"
+            class="send-button"
+            id="send-button"
+            title="Enviar mensagem"
+            disabled>
+
             <i data-lucide="arrow-up"></i>
           </button>
 
@@ -134,20 +212,28 @@
 
     </main>
 
+    <!-- CONFIGURAÇÕES -->
     <aside class="settings-panel" id="settings-panel" hidden>
 
       <div class="settings-header">
         <h3>Configurações</h3>
 
-        <button class="icon-button" id="close-settings" type="button">
+        <button
+          class="icon-button"
+          id="close-settings"
+          type="button">
+
           <i data-lucide="x"></i>
         </button>
       </div>
 
       <div class="settings-content">
+
         <p>Personalize sua experiência com o Neo Wave.</p>
 
-        <label for="wave-personality">Personalidade do assistente</label>
+        <label for="wave-personality">
+          Personalidade do assistente
+        </label>
 
         <select id="wave-personality">
           <option value="alegre">Alegre</option>
@@ -155,12 +241,38 @@
           <option value="direto">Direto</option>
           <option value="acolhedor">Acolhedor</option>
         </select>
+
+        <div class="wave-settings-account">
+          <h4>Conta atual</h4>
+
+          <p>
+            <strong>Usuário:</strong>
+            <span id="settings-user-name">---</span>
+          </p>
+
+          <p>
+            <strong>Empresa:</strong>
+            <span id="settings-company-name">---</span>
+          </p>
+
+          <p>
+            <strong>Plano:</strong>
+            <span id="settings-plan">---</span>
+          </p>
+
+          <p>
+            <strong>Subsite:</strong>
+            <span id="settings-subsite">---</span>
+          </p>
+        </div>
+
       </div>
 
     </aside>
 
   </div>
 
+  <!-- SISTEMA DO NEO WAVE -->
   <script type="module" src="neowave.js"></script>
 
   <script>
