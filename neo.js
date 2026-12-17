@@ -1,4 +1,43 @@
 
+/* =========================================================
+   NEO FLUX TECHNOLOGY
+   neo.js
+========================================================= */
+
+// CONEXÃO CENTRAL DO FIREBASE
+import {
+    app,
+    auth,
+    db,
+    firebaseReady
+} from "./firebase.js";
+
+// AUTENTICAÇÃO
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged,
+    sendPasswordResetEmail,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+// FIRESTORE
+import {
+    doc,
+    getDoc,
+    collection,
+    serverTimestamp,
+    writeBatch
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// Aguarda a persistência do Firebase antes de usar autenticação
+await firebaseReady;
+
+console.info(
+    "Neo Flux conectada ao Firebase:",
+    app.options.projectId
+);
 
 
 /* =========================================================
