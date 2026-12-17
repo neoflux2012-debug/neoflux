@@ -1,905 +1,1172 @@
 
-/* ==========================================
-   NEO FLUX - CADASTRO
-   Visual Premium Dark
-========================================== */
-
-:root {
-  --bg: #090914;
-  --surface: #131327;
-  --surface-light: #191932;
-  --surface-hover: #211b3b;
-
-  --primary: #8b5cf6;
-  --primary-light: #a78bfa;
-  --blue: #4f8cff;
-
-  --text: #f5f3ff;
-  --muted: #a7a3bd;
-
-  --border: rgba(160, 145, 255, 0.18);
-  --success: #45d6a0;
-  --danger: #ff758f;
-
-  --radius: 14px;
-}
-
-/* RESET */
+/* =========================================================
+   NEO FLUX — CADASTRO
+   IDENTIDADE VISUAL
+========================================================= */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+    --bg: #090914;
+    --card: #131327;
+    --card-light: #19182f;
+    --text: #f5f3ff;
+    --muted: #a7a3bd;
+    --purple: #8b5cf6;
+    --purple-light: #b69cff;
+    --blue: #4f8cff;
+    --border: #34314e;
+    --green: #48d6a0;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 body {
-  min-height: 100vh;
-  color: var(--text);
-  font-family: Inter, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  background:
-    radial-gradient(
-      ellipse at 12% 5%,
-      rgba(105, 65, 220, 0.22),
-      transparent 36%
-    ),
-    radial-gradient(
-      ellipse at 92% 18%,
-      rgba(43, 112, 235, 0.16),
-      transparent 34%
-    ),
-    var(--bg);
-}
-
-button,
-input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
+    background:
+        radial-gradient(ellipse at 12% 5%, #6941dc38, transparent 36%),
+        radial-gradient(ellipse at 92% 18%, #2b70eb29, transparent 34%),
+        var(--bg);
 }
 
 a {
-  color: inherit;
+    color: inherit;
 }
 
-/* ==========================================
+
+/* =========================================================
    CABEÇALHO
-========================================== */
+========================================================= */
 
 .topbar {
-  width: min(1160px, calc(100% - 40px));
-  height: 78px;
-  margin: auto;
+    width: min(1160px, calc(100% - 40px));
+    height: 78px;
+    margin: auto;
 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
 
-  color: var(--text);
-  text-decoration: none;
-
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: 2px;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
 .brand b {
-  color: var(--primary-light);
+    color: var(--purple-light);
 }
 
 .brand-mark {
-  width: 35px;
-  height: 35px;
+    display: grid;
+    place-items: center;
 
-  display: grid;
-  place-items: center;
+    width: 35px;
+    height: 35px;
 
-  border-radius: 11px;
+    border-radius: 11px;
 
-  background: linear-gradient(
-    135deg,
-    var(--primary),
-    var(--blue)
-  );
+    background: linear-gradient(
+        135deg,
+        var(--purple),
+        var(--blue)
+    );
 
-  box-shadow: 0 7px 25px rgba(112, 71, 214, 0.35);
-
-  font-size: 20px;
+    font-size: 20px;
 }
 
 .login {
-  color: var(--muted);
-  font-size: 12px;
-  text-decoration: none;
-
-  transition: color 0.2s;
-}
-
-.login:hover {
-  color: var(--text);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
 }
 
 .login b {
-  color: #c4b5fd;
-  margin-left: 5px;
+    color: #c4b5fd;
+    margin-left: 5px;
 }
 
-/* ==========================================
-   LAYOUT PRINCIPAL
-========================================== */
+
+/* =========================================================
+   ESTRUTURA PRINCIPAL
+========================================================= */
 
 .layout {
-  width: min(1160px, calc(100% - 40px));
-  margin: 48px auto 64px;
+    width: min(1160px, calc(100% - 40px));
 
-  display: grid;
-  grid-template-columns: 0.82fr 1.18fr;
+    margin: 48px auto 64px;
 
-  gap: 64px;
-  align-items: center;
+    display: grid;
+    grid-template-columns: .82fr 1.18fr;
+
+    gap: 64px;
+    align-items: center;
 }
-
-/* ==========================================
-   APRESENTAÇÃO
-========================================== */
 
 .intro small,
 .step > small {
-  color: var(--primary-light);
+    color: var(--purple-light);
 
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 .intro h1 {
-  margin: 18px 0;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.06;
+    letter-spacing: -2px;
 
-  font-size: clamp(38px, 5vw, 58px);
-  line-height: 1.06;
-  letter-spacing: -2px;
+    margin: 18px 0;
 }
 
 .intro h1 span {
-  background: linear-gradient(
-    90deg,
-    #b69cff,
-    #66a5ff
-  );
+    background: linear-gradient(
+        90deg,
+        #b69cff,
+        #66a5ff
+    );
 
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+    background-clip: text;
+    color: transparent;
 }
 
 .intro p {
-  max-width: 390px;
+    max-width: 390px;
 
-  color: var(--muted);
+    color: var(--muted);
 
-  font-size: 15px;
-  line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.8;
 }
 
 .trust {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+    margin-top: 32px;
 
-  margin-top: 32px;
-
-  color: #c7c3d8;
-  font-size: 12px;
+    font-size: 12px;
+    color: #c7c3d8;
 }
 
 .trust i {
-  width: 17px;
-  height: 17px;
+    display: inline-block;
 
-  color: var(--success);
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+
+    margin-right: 8px;
 }
 
-/* ==========================================
-   CARD DE CADASTRO
-========================================== */
+
+/* =========================================================
+   CARD PRINCIPAL
+========================================================= */
 
 .card {
-  padding: 30px;
+    background: #131327ed;
 
-  background: rgba(19, 19, 39, 0.93);
+    border: 1px solid #a091ff2e;
+    border-radius: 23px;
 
-  border: 1px solid var(--border);
-  border-radius: 23px;
+    padding: 30px;
 
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
-
-  backdrop-filter: blur(18px);
+    box-shadow: 0 24px 80px #0008;
 }
 
-/* ==========================================
+
+/* =========================================================
    PROGRESSO
-========================================== */
+========================================================= */
 
 .progress-labels {
-  display: flex;
-  justify-content: space-between;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
 
-  margin-bottom: 10px;
+    color: #77738e;
 
-  color: #77738e;
+    font-size: 11px;
+    font-weight: 700;
 
-  font-size: 11px;
-  font-weight: 700;
+    margin-bottom: 10px;
 }
 
 .progress-labels span {
-  transition: color 0.2s;
+    transition: color .25s ease;
 }
 
 .progress-labels .on {
-  color: #c4b5fd;
+    color: #c4b5fd;
 }
 
 .track {
-  height: 4px;
+    height: 4px;
 
-  overflow: hidden;
+    background: #292640;
 
-  background: #292640;
-  border-radius: 9px;
+    border-radius: 9px;
+    overflow: hidden;
 
-  margin-bottom: 30px;
+    margin-bottom: 30px;
 }
 
 .track div {
-  height: 100%;
-  width: 33.333%;
+    height: 100%;
+    width: 20%;
 
-  background: linear-gradient(
-    90deg,
-    var(--primary),
-    var(--blue)
-  );
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--blue)
+    );
 
-  border-radius: 9px;
+    border-radius: 9px;
 
-  transition: width 0.3s ease;
+    transition: width .35s ease;
 }
 
-/* ==========================================
+
+/* =========================================================
    ETAPAS
-========================================== */
+========================================================= */
 
 .step {
-  display: none;
+    display: none;
+    animation: aparecer .3s ease;
 }
 
 .step.active {
-  display: block;
-
-  animation: fadeIn 0.25s ease;
+    display: block;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(7px);
-  }
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .step h2 {
-  margin: 9px 0 7px;
+    font-size: 26px;
+    letter-spacing: -.7px;
 
-  font-size: 26px;
-  letter-spacing: -0.7px;
+    margin: 9px 0 7px;
 }
 
 .muted {
-  margin: 0 0 22px;
+    color: var(--muted);
 
-  color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
 
-  font-size: 13px;
-  line-height: 1.6;
+    margin: 0 0 22px;
 }
 
-/* ==========================================
-   CAMPOS
-========================================== */
+
+/* =========================================================
+   PLANOS
+========================================================= */
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.plan-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 205px;
+
+    padding: 15px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    background: #111122;
+
+    cursor: pointer;
+
+    transition:
+        border-color .25s ease,
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-4px);
+    border-color: #7961c5;
+}
+
+.plan-card:has(input:checked) {
+    border-color: #9875ff;
+
+    background: linear-gradient(
+        145deg,
+        #241a43,
+        #151b36
+    );
+
+    box-shadow: 0 0 0 2px #8b5cf622;
+}
+
+.plan-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.plan-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+}
+
+.plan-icon {
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+
+    border-radius: 12px;
+
+    color: #c4b5fd;
+
+    background: #332354;
+}
+
+.plan-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.plan-check {
+    display: grid;
+    place-items: center;
+
+    width: 19px;
+    height: 19px;
+
+    border: 1px solid #514b6d;
+    border-radius: 50%;
+
+    color: transparent;
+}
+
+.plan-check svg {
+    width: 12px;
+    height: 12px;
+}
+
+.plan-card:has(input:checked) .plan-check {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+}
+
+.plan-card h3 {
+    font-size: 17px;
+    letter-spacing: 1px;
+
+    margin: 0 0 8px;
+}
+
+.plan-card p {
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    margin: 0 0 16px;
+}
+
+.plan-select {
+    display: block;
+
+    margin-top: auto;
+
+    padding: 9px 5px;
+
+    border: 1px solid #403958;
+    border-radius: 8px;
+
+    color: #c9c0e6;
+
+    text-align: center;
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.plan-card:has(input:checked) .plan-select {
+    color: white;
+
+    border-color: transparent;
+
+    background: linear-gradient(
+        100deg,
+        var(--purple),
+        var(--blue)
+    );
+}
+
+.plan-card.featured {
+    border-color: #7655c9;
+    background: linear-gradient(145deg, #211839, #151b35);
+}
+
+.recommended {
+    position: absolute;
+
+    top: -10px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    white-space: nowrap;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    color: white;
+
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--blue)
+    );
+
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .6px;
+}
+
+
+/* =========================================================
+   CAMPOS DO FORMULÁRIO
+========================================================= */
 
 .step > label:not(.terms) {
-  display: block;
+    display: block;
 
-  margin: 17px 0 8px;
+    margin: 17px 0 8px;
 
-  color: #dedbed;
+    font-size: 12px;
+    font-weight: 700;
 
-  font-size: 12px;
-  font-weight: 700;
+    color: #dedbed;
 }
 
 input[type="email"],
-input[type="password"] {
-  width: 100%;
+input[type="password"],
+input[type="text"],
+input[type="tel"] {
+    width: 100%;
 
-  padding: 14px 15px;
+    padding: 14px 15px;
 
-  border: 1px solid #34314e;
-  border-radius: 11px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
 
-  outline: none;
+    outline: none;
 
-  background: #101020;
-  color: var(--text);
+    background: #101020;
+    color: var(--text);
 
-  font-size: 13px;
+    font: inherit;
+    font-size: 13px;
 
-  transition:
-    border 0.2s,
-    box-shadow 0.2s;
+    transition: .2s ease;
 }
 
-input[type="email"]:focus,
-input[type="password"]:focus {
-  border-color: #9270f4;
+input:focus {
+    border-color: #9270f4;
 
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.13);
+    box-shadow: 0 0 0 3px #8b5cf622;
 }
 
 input::placeholder {
-  color: #69657e;
+    color: #68647d;
 }
 
 .hint {
-  margin-top: 7px;
+    font-size: 11px;
+    color: #77738e;
 
-  color: #77738e;
-  font-size: 11px;
+    margin: 7px 0 0;
 }
 
-/* ==========================================
-   ACEITE DOS TERMOS
-========================================== */
-
 .terms {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+    display: flex;
+    align-items: flex-start;
 
-  margin: 22px 0 24px;
+    gap: 10px;
 
-  color: #b8b3cb;
+    margin: 22px 0 24px;
 
-  font-size: 12px;
-  line-height: 1.6;
+    color: #b8b3cb;
 
-  cursor: pointer;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 .terms input {
-  width: 16px;
-  height: 16px;
-
-  margin-top: 2px;
-
-  flex-shrink: 0;
-
-  accent-color: var(--primary);
+    accent-color: var(--purple);
+    margin-top: 2px;
 }
 
 .terms a {
-  color: #b69cff;
+    color: var(--purple-light);
 
-  font-weight: 700;
-
-  text-underline-offset: 3px;
+    font-weight: 700;
+    text-underline-offset: 3px;
 }
 
-.terms a:hover {
-  color: #d2c4ff;
+
+/* =========================================================
+   SISTEMAS — NEO FOOD E NEO SERVIÇOS
+========================================================= */
+
+.systems-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 13px;
+
+    margin-top: 25px;
 }
 
-/* ==========================================
-   BOTÕES
-========================================== */
+.system-card {
+    position: relative;
 
-.primary,
-.secondary,
-#support {
-  min-height: 44px;
+    display: flex;
+    flex-direction: column;
 
-  padding: 0 17px;
+    min-height: 220px;
 
-  border: none;
-  border-radius: 11px;
+    padding: 19px 15px;
 
-  font-size: 12px;
-  font-weight: 800;
+    border: 1px solid var(--border);
+    border-radius: 16px;
 
-  transition:
-    transform 0.2s,
-    filter 0.2s,
-    box-shadow 0.2s;
+    background: #111122;
+
+    cursor: pointer;
+
+    transition: .25s ease;
 }
 
-.primary {
-  width: 100%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-
-  color: white;
-
-  background: linear-gradient(
-    100deg,
-    #8055ed,
-    #477ff1
-  );
-
-  box-shadow: 0 8px 24px rgba(112, 71, 214, 0.2);
+.system-card:hover {
+    transform: translateY(-4px);
+    border-color: #8065d1;
 }
 
-.primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  filter: brightness(1.12);
+.system-card:has(input:checked) {
+    border-color: #9875ff;
 
-  box-shadow: 0 10px 28px rgba(112, 71, 214, 0.35);
+    background: linear-gradient(
+        145deg,
+        #241a43,
+        #151b36
+    );
+
+    box-shadow: 0 0 0 2px #8b5cf622;
 }
 
-.primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.system-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
 }
 
-.primary i,
-.secondary i,
-#support i {
-  width: 16px;
-  height: 16px;
+.system-icon {
+    display: grid;
+    place-items: center;
+
+    width: 47px;
+    height: 47px;
+
+    border-radius: 14px;
+
+    margin-bottom: 18px;
 }
 
-.secondary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-
-  color: #d5d0e8;
-
-  background: #25233a;
-
-  border: 1px solid #3a3655;
+.system-icon svg {
+    width: 23px;
+    height: 23px;
 }
 
-.secondary:hover {
-  background: #302c49;
+.food-icon {
+    color: #ffbd83;
+    background: #4a2c2b;
 }
 
-.actions {
-  display: flex;
-  gap: 10px;
-
-  margin-top: 20px;
+.services-icon {
+    color: #b9a2ff;
+    background: #332354;
 }
 
-.actions .primary {
-  flex: 1;
+.system-card h3 {
+    font-size: 17px;
+    margin: 0 0 8px;
 }
 
-/* ==========================================
-   MENSAGENS DE ERRO
-========================================== */
+.system-card p {
+    color: var(--muted);
 
-.error {
-  min-height: 15px;
+    font-size: 10px;
+    line-height: 1.6;
 
-  margin: 9px 0 0;
-
-  color: var(--danger);
-  font-size: 11px;
+    margin: 0 0 17px;
 }
 
-/* ==========================================
-   SELEÇÃO DOS NICHOS
-========================================== */
+.system-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-.niches {
-  display: grid;
+    margin-top: auto;
 
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+    color: #c4b5fd;
 
-  gap: 9px;
+    font-size: 10px;
+    font-weight: 800;
 }
 
-.niche {
-  position: relative;
-
-  display: grid;
-
-  grid-template-columns: 29px 1fr;
-  column-gap: 8px;
-
-  align-items: center;
-
-  min-height: 79px;
-
-  padding: 10px;
-
-  border: 1px solid #34314e;
-  border-radius: 12px;
-
-  background: #111122;
-
-  cursor: pointer;
-
-  transition:
-    border 0.2s,
-    background 0.2s,
-    transform 0.2s;
+.system-link svg {
+    width: 15px;
+    height: 15px;
 }
 
-.niche:hover {
-  border-color: #7861bb;
-  transform: translateY(-2px);
+
+/* =========================================================
+   CARD INFORMATIVO FLUTUANTE
+========================================================= */
+
+.system-info {
+    position: relative;
+
+    margin-top: 17px;
+    padding: 17px;
+
+    border: 1px solid #6f56b4;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #251b42,
+        #17213c
+    );
+
+    box-shadow: 0 12px 35px #0004;
+
+    animation: aparecer .3s ease;
 }
 
-.niche:has(input:checked) {
-  border-color: #9875ff;
-
-  background: #201a39;
-
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.13);
+.info-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.niche input {
-  position: absolute;
+.info-heading > span {
+    display: grid;
+    place-items: center;
 
-  opacity: 0;
-  pointer-events: none;
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        var(--purple),
+        var(--blue)
+    );
 }
 
-/* ÍCONES LUCIDE DOS NICHOS */
-
-.niche-icon {
-  grid-row: span 2;
-
-  width: 29px;
-  height: 29px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 9px;
-
-  background: #292344;
-
-  color: #b69cff;
-
-  transition:
-    background 0.2s,
-    color 0.2s;
+.info-heading svg {
+    width: 20px;
+    height: 20px;
 }
 
-.niche-icon i {
-  width: 17px;
-  height: 17px;
+.info-heading strong {
+    display: block;
 
-  stroke-width: 1.8;
+    font-size: 13px;
 }
 
-.niche:has(input:checked) .niche-icon {
-  background: linear-gradient(
-    135deg,
-    var(--primary),
-    var(--blue)
-  );
+.info-heading small {
+    display: block;
 
-  color: white;
+    margin-top: 4px;
+
+    color: #aaa4c0;
+
+    font-size: 10px;
 }
 
-.niche b {
-  color: #f0edfa;
-  font-size: 11px;
-  font-weight: 800;
+.system-info > p {
+    color: #c4bfd6;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    margin: 16px 0 10px;
 }
 
-.niche small {
-  color: #9691aa;
+.system-info ul {
+    display: grid;
+    gap: 9px;
 
-  font-size: 9px;
-  line-height: 1.35;
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
 }
 
-/* ==========================================
-   AVISO DE SUPORTE
-========================================== */
+.system-info li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
 
-.support {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+    color: #e0dbee;
 
-  margin-top: 15px;
-  padding: 12px;
-
-  border: 1px solid #3b315c;
-  border-radius: 12px;
-
-  background: #19152b;
+    font-size: 11px;
 }
 
-.support > i {
-  width: 19px;
-  height: 19px;
+.system-info li svg {
+    width: 15px;
+    height: 15px;
 
-  flex-shrink: 0;
-
-  color: var(--primary-light);
+    color: var(--green);
 }
 
-.support p {
-  flex: 1;
+.support-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
 
-  margin: 0;
+    margin-top: 17px;
+    padding: 12px;
 
-  color: #aaa4c0;
+    border: 1px solid #514477;
+    border-radius: 11px;
 
-  font-size: 10px;
-  line-height: 1.5;
+    background: #11112280;
 }
 
-.support p b {
-  display: block;
+.support-note > svg {
+    width: 19px;
+    height: 19px;
 
-  color: #e2dcf5;
+    flex-shrink: 0;
 
-  font-size: 11px;
+    color: #b69cff;
 }
 
-#support {
-  min-height: 34px;
+.support-note p {
+    margin: 0;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+    color: #aaa4c0;
 
-  padding: 0 12px;
-
-  color: #d8ccff;
-
-  background: #30234e;
-
-  font-size: 10px;
-  white-space: nowrap;
+    font-size: 10px;
+    line-height: 1.6;
 }
 
-#support:hover {
-  background: #423064;
+.support-note strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #e7e0fa;
+
+    font-size: 11px;
 }
 
-#support i {
-  width: 13px;
-  height: 13px;
+
+/* =========================================================
+   RESUMO DA EMPRESA
+========================================================= */
+
+.company-summary {
+    margin-top: 17px;
 }
 
-/* ==========================================
-   ETAPA DE PAGAMENTO
-========================================== */
+
+/* =========================================================
+   PAGAMENTO E RESUMO
+========================================================= */
 
 .coming {
-  padding: 27px 18px;
+    text-align: center;
 
-  text-align: center;
+    padding: 27px 18px;
 
-  border: 1px dashed #514477;
-  border-radius: 15px;
+    border: 1px dashed #514477;
+    border-radius: 15px;
 
-  background: linear-gradient(
-    145deg,
-    rgba(33, 24, 58, 0.4),
-    rgba(24, 35, 59, 0.4)
-  );
+    background: linear-gradient(
+        145deg,
+        #21183a66,
+        #18233b66
+    );
+
+    margin-top: 17px;
 }
 
 .coming > div {
-  width: 44px;
-  height: 44px;
+    display: grid;
+    place-items: center;
 
-  display: grid;
-  place-items: center;
+    width: 44px;
+    height: 44px;
 
-  margin: 0 auto 12px;
+    margin: 0 auto 12px;
 
-  border-radius: 14px;
+    border-radius: 14px;
 
-  background: linear-gradient(
-    135deg,
-    #8055ed,
-    #477ff1
-  );
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #8055ed,
+        #477ff1
+    );
+
+    font-size: 23px;
 }
 
-.coming > div i {
-  width: 22px;
-  height: 22px;
-
-  color: white;
+.coming svg {
+    width: 22px;
+    height: 22px;
 }
 
 .coming h3 {
-  margin: 0 0 8px;
-
-  font-size: 15px;
+    font-size: 15px;
+    margin: 0 0 8px;
 }
 
 .coming p {
-  max-width: 390px;
+    max-width: 390px;
 
-  margin: auto;
+    margin: auto;
 
-  color: var(--muted);
+    color: var(--muted);
 
-  font-size: 11px;
-  line-height: 1.7;
+    font-size: 11px;
+    line-height: 1.7;
 }
 
-/* ==========================================
-   RESUMO DO CADASTRO
-========================================== */
-
 .summary {
-  margin-top: 14px;
-  padding: 12px 14px;
+    margin-top: 14px;
 
-  border: 1px solid #34314e;
-  border-radius: 11px;
+    padding: 12px 14px;
 
-  background: #111122;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: #111122;
 }
 
 .summary p {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
 
-  margin: 6px 0;
+    font-size: 11px;
 
-  font-size: 11px;
+    margin: 8px 0;
 }
 
 .summary span {
-  color: #8f8aa5;
+    color: #8f8aa5;
 }
 
 .summary b {
-  color: #e5e0f4;
-
-  text-align: right;
-  overflow-wrap: anywhere;
+    text-align: right;
+    overflow-wrap: anywhere;
 }
 
-/* ==========================================
-   RODAPÉ DO CARD
-========================================== */
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.primary,
+.secondary {
+    min-height: 44px;
+
+    border: 0;
+    border-radius: 11px;
+
+    padding: 0 17px;
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.primary {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    color: white;
+
+    background: linear-gradient(
+        100deg,
+        #8055ed,
+        #477ff1
+    );
+
+    box-shadow: 0 8px 24px #7047d633;
+}
+
+.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.primary svg {
+    width: 17px;
+    height: 17px;
+}
+
+.primary:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.secondary {
+    color: #d5d0e8;
+
+    background: #25233a;
+
+    border: 1px solid #3a3655;
+}
+
+.secondary:hover {
+    background: #302c49;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.actions .primary {
+    flex: 1;
+}
+
+
+/* =========================================================
+   MENSAGENS DE ERRO
+========================================================= */
+
+.error {
+    min-height: 15px;
+
+    color: #ff9aaf;
+
+    font-size: 11px;
+
+    margin: 9px 0;
+}
+
+
+/* =========================================================
+   SEGURANÇA E RODAPÉ
+========================================================= */
 
 .secure {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  margin: 22px 0 0;
+    gap: 8px;
 
-  color: #77738e;
+    text-align: center;
 
-  font-size: 10px;
+    color: #77738e;
+
+    font-size: 10px;
+
+    margin: 22px 0 0;
 }
 
-.secure i {
-  width: 14px;
-  height: 14px;
-
-  color: var(--primary-light);
+.secure svg {
+    width: 17px;
+    height: 17px;
 }
-
-/* ==========================================
-   RODAPÉ DA PÁGINA
-========================================== */
 
 footer {
-  padding: 0 20px 24px;
+    text-align: center;
 
-  text-align: center;
+    color: #69657e;
 
-  color: #69657e;
+    font-size: 10px;
 
-  font-size: 10px;
+    padding: 0 20px 24px;
 }
 
-/* ==========================================
+
+/* =========================================================
    RESPONSIVIDADE
-========================================== */
+========================================================= */
 
 @media (max-width: 850px) {
-  .layout {
-    grid-template-columns: 1fr;
-    gap: 25px;
 
-    margin-top: 24px;
-  }
+    .layout {
+        grid-template-columns: 1fr;
 
-  .intro {
-    text-align: center;
-  }
+        gap: 25px;
 
-  .intro p {
-    margin: 0 auto;
-  }
+        margin-top: 24px;
+    }
 
-  .trust {
-    justify-content: center;
-    margin-top: 17px;
-  }
+    .intro {
+        text-align: center;
+    }
 
-  .intro h1 {
-    font-size: 42px;
-  }
+    .intro p {
+        margin: 0 auto;
+    }
+
+    .trust {
+        margin-top: 17px;
+    }
+
+    .intro h1 {
+        font-size: 42px;
+    }
+
 }
 
-@media (max-width: 520px) {
-  .topbar {
-    width: calc(100% - 28px);
-    height: 68px;
-  }
 
-  .layout {
-    width: calc(100% - 24px);
-    margin: 18px auto 40px;
-  }
+@media (max-width: 600px) {
 
-  .card {
-    padding: 20px 16px;
-  }
+    .topbar {
+        width: calc(100% - 28px);
+        height: 68px;
+    }
 
-  .niches {
-    grid-template-columns: 1fr;
-  }
+    .layout {
+        width: calc(100% - 24px);
 
-  .niche {
-    min-height: 70px;
-  }
+        margin: 18px auto 40px;
+    }
 
-  .progress-labels {
-    font-size: 9px;
-  }
+    .card {
+        padding: 20px 16px;
+    }
 
-  .support {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
+    .plans-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
 
-  .support p {
-    min-width: 100%;
-  }
+    .plan-card {
+        min-height: 155px;
+        padding: 15px;
+    }
+
+    .plan-top {
+        margin-bottom: 10px;
+    }
+
+    .plan-card p {
+        font-size: 11px;
+    }
+
+    .systems-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .system-card {
+        min-height: 190px;
+    }
+
+    .progress-labels {
+        font-size: 9px;
+        gap: 4px;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+
+    .actions .secondary {
+        min-width: 90px;
+    }
+
+    .actions .primary {
+        flex: 1;
+    }
+
+    .intro h1 {
+        font-size: 38px;
+    }
+
+}
+
+
+@media (max-width: 360px) {
+
+    .progress-labels {
+        font-size: 8px;
+    }
+
+    .card {
+        padding: 18px 12px;
+    }
+
 }
