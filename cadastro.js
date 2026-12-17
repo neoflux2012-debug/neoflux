@@ -1,208 +1,338 @@
 
 (() => {
-  "use strict";
+    "use strict";
 
-  // ==========================================
-  // NEO FLUX - CADASTRO
-  // ==========================================
+    /* =====================================================
+       ELEMENTOS
+    ===================================================== */
 
-  const steps = [...document.querySelectorAll(".step")];
-  const progress = document.getElementById("progress");
-  const progressLabels = [...document.querySelectorAll("[data-label]")];
+    const steps = [...document.querySelectorAll(".step")];
 
-  const emailInput = document.getElementById("email");
-  const passwordInput = document.getElementById("password");
-  const termsCheckbox = document.getElementById("terms");
+    const labels = [...document.querySelectorAll("[data-label]")];
 
-  const nextButton1 = document.getElementById("next1");
-  const nextButton2 = document.getElementById("next2");
+    const progress = document.getElementById("progress");
 
-  const error1 = document.getElementById("error1");
-  const error2 = document.getElementById("error2");
+    const data = {
+        plan: "",
+        name: "",
+        email: "",
+        phone: "",
+        password: "",
+        system: "",
+        company: "",
+        terms: false
+    };
 
-  // Dados temporários do cadastro.
-  // Ainda não são enviados ao Firebase.
-  const cadastro = {
-    email: "",
-    senha: "",
-    nicho: "",
-    termosAceitos: false
-  };
 
-  let etapaAtual = 1;
+    /* =====================================================
+       ELEMENTOS AUXILIARES
+    ===================================================== */
 
-  // ==========================================
-  // NAVEGAÇÃO ENTRE ETAPAS
-  // ==========================================
+    const getValue = id =>
+        document.getElementById(id)?.value.trim() || "";
 
-  function mostrarEtapa(numero) {
-    etapaAtual = numero;
+    const showError = (id, message) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = message;
+    };
 
-    steps.forEach((step) => {
-      const etapa = Number(step.dataset.step);
+    const clearError = id => showError(id, "");
 
-      step.classList.toggle("active", etapa === numero);
+
+    /* =====================================================
+       NAVEGAÇÃO ENTRE ETAPAS
+    ===================================================== */
+
+    function showStep(number) {
+
+        steps.forEach(step => {
+            step.classList.toggle(
+                "active",
+                Number(step.dataset.step) === number
+            );
+        });
+
+        labels.forEach(label => {
+            label.classList.toggle(
+                "on",
+                Number(label.dataset.label) <= number
+            );
+        });
+
+        if (progress) {
+            progress.style.width = `${number * 20}%`;
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        initializeIcons();
+    }
+
+
+    /* =====================================================
+       ETAPA 1 — SELEÇÃO DO PLANO
+    ===================================================== */
+
+    document.getElementById("next1").addEventListener("click", () => {
+
+        clearError("error1");
+
+        const selected = document.querySelector(
+            'input[name="plan"]:checked'
+        );
+
+        if (!selected) {
+            showError(
+                "error1",
+                "Selecione um plano para continuar."
+            );
+            return;
+        }
+
+        data.plan = selected.value;
+
+        showStep(2);
+
     });
 
-    progressLabels.forEach((label) => {
-      const etapa = Number(label.dataset.label);
 
-      label.classList.toggle("on", etapa <= numero);
+    /* =====================================================
+       ETAPA 2 — CRIAÇÃO DO ACESSO
+    ===================================================== */
+
+    document.getElementById("next2").addEventListener("click", () => {
+
+        clearError("error2");
+
+        const name = getValue("name");
+        const email = getValue("email");
+        const phone = getValue("phone");
+        const password = document.getElementById("password").value;
+
+        const terms = document.getElementById("terms").checked;
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!name) {
+            showError("error2", "Informe seu nome completo.");
+            document.getElementById("name").focus();
+            return;
+        }
+
+        if (!emailValid) {
+            showError("error2", "Digite um e-mail válido.");
+            document.getElementById("email").focus();
+            return;
+        }
+
+        if (!phone) {
+            showError("error2", "Informe seu telefone ou WhatsApp.");
+            document.getElementById("phone").focus();
+            return;
+        }
+
+        if (password.length < 6) {
+            showError(
+                "error2",
+                "A senha precisa ter pelo menos 6 caracteres."
+            );
+            document.getElementById("password").focus();
+            return;
+        }
+
+        if (!terms) {
+            showError(
+                "error2",
+                "Você precisa aceitar os termos de uso."
+            );
+            return;
+        }
+
+        data.name = name;
+        data.email = email;
+        data.phone = phone;
+        data.password = password;
+        data.terms = true;
+
+        showStep(3);
+
     });
 
-    if (progress) {
-      progress.style.width = `${(numero / 3) * 100}%`;
-    }
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+    /* =====================================================
+       ETAPA 3 — ESCOLHA DO SISTEMA
+    ===================================================== */
+
+    const servicesInfo = document.getElementById("servicesInfo");
+
+    document.querySelectorAll('input[name="system"]').forEach(input => {
+
+        input.addEventListener("change", () => {
+
+            data.system = input.value;
+
+            if (servicesInfo) {
+                servicesInfo.hidden = input.value !== "servicos";
+            }
+
+            clearError("error3");
+
+            initializeIcons();
+
+        });
+
     });
-  }
 
-  // ==========================================
-  // ETAPA 1 - VALIDAR ACESSO
-  // ==========================================
 
-  function validarAcesso() {
-    error1.textContent = "";
+    document.getElementById("next3").addEventListener("click", () => {
 
-    const email = emailInput.value.trim();
-    const senha = passwordInput.value;
+        clearError("error3");
 
-    if (!email) {
-      error1.textContent = "Informe seu e-mail.";
-      emailInput.focus();
-      return false;
-    }
+        const selected = document.querySelector(
+            'input[name="system"]:checked'
+        );
 
-    if (!emailInput.checkValidity()) {
-      error1.textContent = "Digite um endereço de e-mail válido.";
-      emailInput.focus();
-      return false;
-    }
+        if (!selected) {
+            showError(
+                "error3",
+                "Escolha entre Neo Food e Neo Serviços."
+            );
+            return;
+        }
 
-    if (!senha) {
-      error1.textContent = "Informe uma senha.";
-      passwordInput.focus();
-      return false;
-    }
+        data.system = selected.value;
 
-    if (senha.length < 6) {
-      error1.textContent = "A senha precisa ter pelo menos 6 caracteres.";
-      passwordInput.focus();
-      return false;
-    }
+        showStep(4);
 
-    if (!termsCheckbox.checked) {
-      error1.textContent = "Você precisa aceitar os termos de uso para continuar.";
-      termsCheckbox.focus();
-      return false;
-    }
-
-    cadastro.email = email;
-    cadastro.senha = senha;
-    cadastro.termosAceitos = true;
-
-    return true;
-  }
-
-  nextButton1.addEventListener("click", () => {
-    if (!validarAcesso()) return;
-
-    mostrarEtapa(2);
-  });
-
-  // ==========================================
-  // ETAPA 2 - SELECIONAR NICHO
-  // ==========================================
-
-  function obterNichoSelecionado() {
-    return document.querySelector(
-      'input[name="niche"]:checked'
-    );
-  }
-
-  nextButton2.addEventListener("click", () => {
-    error2.textContent = "";
-
-    const nichoSelecionado = obterNichoSelecionado();
-
-    if (!nichoSelecionado) {
-      error2.textContent = "Selecione o nicho do seu negócio para continuar.";
-      return;
-    }
-
-    cadastro.nicho = nichoSelecionado.value;
-
-    document.getElementById("summaryEmail").textContent =
-      cadastro.email;
-
-    document.getElementById("summaryNiche").textContent =
-      cadastro.nicho;
-
-    mostrarEtapa(3);
-  });
-
-  // ==========================================
-  // BOTÕES VOLTAR
-  // ==========================================
-
-  document.querySelectorAll("[data-back]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const destino = Number(button.dataset.back);
-
-      if (destino >= 1 && destino <= 3) {
-        mostrarEtapa(destino);
-      }
     });
-  });
 
-  // ==========================================
-  // SUPORTE
-  // ==========================================
 
-  const supportButton = document.getElementById("support");
+    /* =====================================================
+       ETAPA 4 — DADOS DA EMPRESA
+    ===================================================== */
 
-  supportButton.addEventListener("click", () => {
-    alert(
-      "Nosso canal de suporte será disponibilizado em breve. " +
-      "Por enquanto, selecione o nicho mais próximo da atividade do seu negócio."
-    );
-  });
+    document.getElementById("next4").addEventListener("click", () => {
 
-  // ==========================================
-  // ANO DO RODAPÉ
-  // ==========================================
+        clearError("error4");
 
-  const yearElement = document.getElementById("year");
+        const company = getValue("company");
 
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
+        if (!company) {
+            showError(
+                "error4",
+                "Informe o nome da sua empresa."
+            );
+            document.getElementById("company").focus();
+            return;
+        }
 
-  // ==========================================
-  // DISPONIBILIZAR DADOS DO CADASTRO
-  // ==========================================
+        data.company = company;
 
-  // Não expõe a senha.
-  // A integração com Firebase e o pagamento Pix
-  // serão implementados na próxima etapa.
+        updateSummary();
 
-  window.NeoFluxCadastro = {
-    obterDados: () => ({
-      email: cadastro.email,
-      nicho: cadastro.nicho,
-      termosAceitos: cadastro.termosAceitos
-    }),
+        showStep(5);
 
-    obterEtapaAtual: () => etapaAtual
-  };
+    });
 
-  // ==========================================
-  // INICIALIZAÇÃO
-  // ==========================================
 
-  mostrarEtapa(1);
+    /* =====================================================
+       ETAPA 5 — RESUMO
+    ===================================================== */
+
+    function updateSummary() {
+
+        const planNames = {
+            start: "START",
+            pro: "PRO",
+            elite: "ELITE"
+        };
+
+        const systemNames = {
+            food: "Neo Food",
+            servicos: "Neo Serviços"
+        };
+
+        document.getElementById("summaryPlan").textContent =
+            planNames[data.plan] || "—";
+
+        document.getElementById("summarySystem").textContent =
+            systemNames[data.system] || "—";
+
+        document.getElementById("summaryCompany").textContent =
+            data.company || "—";
+
+        document.getElementById("summaryEmail").textContent =
+            data.email || "—";
+
+    }
+
+
+    /* =====================================================
+       VOLTAR ETAPAS
+    ===================================================== */
+
+    document.querySelectorAll("[data-back]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const destination = Number(button.dataset.back);
+
+            showStep(destination);
+
+        });
+
+    });
+
+
+    /* =====================================================
+       RESUMO DAS ESCOLHAS PARA INTEGRAÇÃO FUTURA
+    ===================================================== */
+
+    window.NeoFluxCadastro = {
+
+        getDados: () => ({
+            ...data,
+            password: undefined
+        }),
+
+        getPlano: () => data.plan,
+
+        getSistema: () => data.system,
+
+        getEmpresa: () => data.company
+
+    };
+
+
+    /* =====================================================
+       ANO DO RODAPÉ
+    ===================================================== */
+
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+
+    /* =====================================================
+       ÍCONES
+    ===================================================== */
+
+    function initializeIcons() {
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
+    }
+
+    initializeIcons();
+
+
+    console.info("Neo Flux Cadastro inicializado.");
 
 })();
