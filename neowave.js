@@ -438,7 +438,17 @@ const state = {
 
     removeTyping();
 
-    const response = generateResponse(cleanMessage);
+  const result = processIntelligence({
+  message: cleanMessage,
+  plan: state.plan,
+  segment: state.companyData?.segmento || "outros",
+  history: state.conversation,
+  personality: state.personality
+});
+
+state.lastIntent = result.intent;
+
+const response = result.response;
 
     addMessage("assistant", response);
 
@@ -601,9 +611,19 @@ async function authenticateNeoWave() {
           state.user = user;
           state.userData = userData;
           state.companyId = userData.empresaId;
-          state.companyData = companySnapshot.data();
-          state.authenticated = true;
+         state.companyData = companySnapshot.data();
 
+// Identificar plano contratado
+
+state.plan = String(
+  state.companyData.plano || "start"
+).toLowerCase();
+
+state.capabilities = getPlanCapabilities(state.plan);
+
+state.authenticated = true;
+
+console.info("Plano Neo Wave:", state.plan);
           elements.input.disabled = false;
           elements.sendButton.disabled = false;
 
