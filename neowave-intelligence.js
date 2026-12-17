@@ -129,72 +129,8 @@ export function analyzeIntent(message) {
       ]
     },
 
-    {
-      intent: "create_product",
-      patterns: [
-        /cadastrar produto/,
-        /adicionar produto/,
-        /criar produto/,
-        /incluir produto/,
-        /quero cadastrar um produto/
-      ]
-    },
-
-    {
-      intent: "edit_product",
-      patterns: [
-        /editar produto/,
-        /alterar produto/,
-        /mudar preco/,
-        /atualizar preco/,
-        /modificar produto/
-      ]
-    },
-
-    {
-      intent: "stock",
-      patterns: [
-        /estoque/,
-        /mercadoria/,
-        /repor produto/,
-        /falta produto/,
-        /quantidade disponivel/
-      ]
-    },
-
-    {
-      intent: "sales",
-      patterns: [
-        /vendas/,
-        /vendeu/,
-        /faturamento/,
-        /receita/,
-        /lucro/,
-        /resultado financeiro/
-      ]
-    },
-
-    {
-      intent: "customer",
-      patterns: [
-        /cadastrar cliente/,
-        /adicionar cliente/,
-        /editar cliente/,
-        /dados do cliente/,
-        /clientes/
-      ]
-    },
-
-    {
-      intent: "employee",
-      patterns: [
-        /funcionario/,
-        /colaborador/,
-        /cadastrar funcionario/,
-        /adicionar funcionario/,
-        /equipe/
-      ]
-    },
+    // DÚVIDAS E ORIENTAÇÕES:
+    // Disponíveis em todos os planos.
 
     {
       intent: "how_to",
@@ -207,9 +143,49 @@ export function analyzeIntent(message) {
         /onde encontro/,
         /me ensina/,
         /me explica/,
-        /como cadastrar/
+        /como cadastrar/,
+        /como adicionar/,
+        /como consultar/,
+        /como visualizar/,
+        /como acompanhar/,
+        /como acessar/,
+        /como editar/,
+        /como alterar/,
+        /quero aprender/,
+        /me mostra/
       ]
     },
+
+    // CADASTROS E ALTERAÇÕES REAIS:
+
+    {
+      intent: "create_product",
+      patterns: [
+        /quero cadastrar produto/,
+        /quero adicionar produto/,
+        /quero criar produto/,
+        /cadastrar produto/,
+        /adicionar produto/,
+        /criar produto/,
+        /incluir produto/,
+        /cadastre produto/
+      ]
+    },
+
+    {
+      intent: "edit_product",
+      patterns: [
+        /editar produto/,
+        /alterar produto/,
+        /mudar preco/,
+        /atualizar preco/,
+        /modificar produto/,
+        /quero editar/,
+        /quero alterar/
+      ]
+    },
+
+    // ANÁLISES AVANÇADAS:
 
     {
       intent: "analysis",
@@ -221,7 +197,9 @@ export function analyzeIntent(message) {
         /melhorar minhas vendas/,
         /oportunidades/,
         /estrategia/,
-        /desempenho/
+        /desempenho/,
+        /como melhorar meu negocio/,
+        /quais produtos vendem mais/
       ]
     },
 
@@ -233,6 +211,63 @@ export function analyzeIntent(message) {
         /definir meta/,
         /acompanhar meta/,
         /meta de vendas/
+      ]
+    },
+
+    // CONSULTAS REAIS DE ESTOQUE:
+
+    {
+      intent: "stock",
+      patterns: [
+        /consultar estoque/,
+        /ver meu estoque/,
+        /quantos produtos/,
+        /quantidade disponivel/,
+        /estoque baixo/,
+        /produtos em falta/,
+        /repor produto/,
+        /quanto tenho no estoque/,
+        /situacao do estoque/
+      ]
+    },
+
+    // CONSULTAS REAIS DE VENDAS:
+
+    {
+      intent: "sales",
+      patterns: [
+        /consultar vendas/,
+        /quanto vendi/,
+        /quanto vendeu/,
+        /meu faturamento/,
+        /faturamento do mes/,
+        /minhas vendas/,
+        /resultado financeiro/,
+        /quanto faturei/,
+        /lucro do mes/
+      ]
+    },
+
+    {
+      intent: "customer",
+      patterns: [
+        /cadastrar cliente/,
+        /adicionar cliente/,
+        /editar cliente/,
+        /dados do cliente/,
+        /quero cadastrar cliente/
+      ]
+    },
+
+    {
+      intent: "employee",
+      patterns: [
+        /cadastrar funcionario/,
+        /adicionar funcionario/,
+        /editar funcionario/,
+        /novo funcionario/,
+        /cadastrar colaborador/,
+        /adicionar colaborador/
       ]
     },
 
@@ -314,7 +349,7 @@ const responses = {
     "Vamos cuidar dessa alteração. Qual produto você deseja modificar e qual informação precisa ser atualizada?",
 
   stock:
-    "Posso ajudar a entender o controle de estoque. Você quer consultar quantidades, entradas, saídas ou reposição?",
+    "Posso ajudar a consultar seu estoque. Você quer verificar quantidades, entradas, saídas ou produtos que precisam de reposição?",
 
   sales:
     "Vamos olhar para suas vendas. Você quer consultar o faturamento, entender os resultados ou comparar períodos?",
@@ -323,19 +358,23 @@ const responses = {
     "Vamos cuidar dos clientes. Você deseja cadastrar um novo cliente ou atualizar um cadastro existente?",
 
   employee:
-    "Vamos falar da equipe. Você quer cadastrar um funcionário ou consultar informações de alguém já cadastrado?",
+    "Vamos falar da equipe. Você quer cadastrar um funcionário ou atualizar informações de alguém já cadastrado?",
 
   how_to:
-    "Claro! Me diga qual função você está tentando utilizar e em qual parte do Neo Flux está. Vou orientar você passo a passo.",
+    "Claro! 😊 Me diga qual função você está tentando utilizar e em qual parte do Neo Flux está. Vou orientar você passo a passo.",
 
   analysis:
-    "Vamos analisar seu negócio. Podemos estudar resultados, identificar oportunidades e encontrar pontos que merecem atenção. Qual é sua principal dúvida?",
+    "Vamos analisar seu negócio! Podemos estudar resultados, identificar oportunidades e encontrar pontos que merecem atenção. Qual é sua principal dúvida?",
 
   goal:
     "Vamos trabalhar com metas! Você quer criar uma nova meta ou acompanhar o progresso de uma meta existente?",
 
   help:
-    "Pode me explicar o que você precisa? Vou identificar a melhor maneira de ajudar."
+    "Pode me explicar o que você precisa? Vou identificar a melhor maneira de ajudar.",
+
+  unknown:
+    "Quero entender melhor o que você precisa. Pode me explicar um pouco mais? Assim consigo orientar você da melhor maneira."
+
 };
 
 
@@ -345,11 +384,15 @@ const responses = {
 
 function getPreviousContext(history = []) {
 
-  const lastUserMessage = [...history]
-    .reverse()
-    .find(item => item.role === "user");
+  const userMessages = history.filter(
+    item => item.role === "user"
+  );
 
-  return lastUserMessage?.content || null;
+  if (userMessages.length < 2) {
+    return null;
+  }
+
+  return userMessages[userMessages.length - 2]?.content || null;
 
 }
 
@@ -359,11 +402,13 @@ function getPreviousContext(history = []) {
 ===================================================== */
 
 export function processIntelligence({
+
   message,
   plan = "start",
   segment = "outros",
   history = [],
   personality = "alegre"
+
 }) {
 
   const intent = analyzeIntent(message);
@@ -374,7 +419,8 @@ export function processIntelligence({
 
   const previousContext = getPreviousContext(history);
 
-  // Verificar permissão do plano
+
+  // VERIFICAR PERMISSÃO DO PLANO
 
   if (!capabilities[required]) {
 
@@ -406,30 +452,45 @@ export function processIntelligence({
 
   }
 
-  let response = responses[intent] || 
-    "Quero entender melhor o que você precisa. Pode me explicar um pouco mais?";
 
-  // Personalidade profissional
+  // RESPOSTA INICIAL
+
+  let response = responses[intent] || responses.unknown;
+
+
+  // PERSONALIDADE PROFISSIONAL
 
   if (personality === "profissional") {
 
-    response = response
-      .replace(/😊|💜/g, "");
+    response = response.replace(/😊|💜/g, "");
 
   }
 
-  // Acrescentar contexto quando necessário
 
-  if (
-    intent === "unknown" &&
-    previousContext
-  ) {
+  // PERSONALIDADE DIRETA
+
+  if (personality === "direto") {
+
+    response = response
+      .replace(/😊|💜/g, "")
+      .replace(/Claro!/g, "Certo.")
+      .replace(/Vamos /g, "");
+
+  }
+
+
+  // CONTEXTO DA CONVERSA
+
+  if (intent === "unknown" && previousContext) {
 
     response =
       "Vamos continuar de onde paramos. " +
-      "Pode me dar mais detalhes sobre essa questão?";
+      "Você estava falando sobre: " +
+      previousContext +
+      ". Pode me dar mais detalhes?";
 
   }
+
 
   return {
 
