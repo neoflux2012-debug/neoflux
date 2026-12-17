@@ -2,385 +2,641 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090914">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090914">
 
-  <title>Criar conta | Neo Flux</title>
+    <title>Criar conta | Neo Flux</title>
 
-  <link rel="stylesheet" href="cadastro.css">
+    <link rel="stylesheet" href="cadastro.css">
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
 
 <header class="topbar">
-  <a class="brand" href="neo.html">
-    <span class="brand-mark">N</span>
-    NEO <b>FLUX</b>
-  </a>
 
-  <a class="login" href="login.html">
-    Já tenho uma conta? <b>Entrar</b>
-  </a>
+    <a class="brand" href="neo.html">
+        <span class="brand-mark">N</span>
+        NEO <b>FLUX</b>
+    </a>
+
+    <a class="login" href="login.html">
+        Já tenho uma conta? <b>Entrar</b>
+    </a>
+
 </header>
+
 
 <main class="layout">
 
-  <section class="intro">
-    <small>COMECE AGORA</small>
+    <section class="intro">
 
-    <h1>
-      Seu negócio em uma
-      <span>nova fase.</span>
-    </h1>
+        <small>NEO FLUX TECHNOLOGY</small>
 
-    <p>
-      Crie seu acesso, escolha o segmento da sua empresa
-      e avance para a contratação do seu plano.
-    </p>
+        <h1>
+            A tecnologia certa
+            para <span>evoluir.</span>
+        </h1>
 
-    <div class="trust">
-      <i data-lucide="shield-check"></i>
-      Cadastro Neo Flux
-    </div>
-  </section>
-
-  <section class="card">
-
-    <div class="progress-labels">
-      <span data-label="1" class="on">Acesso</span>
-      <span data-label="2">Seu nicho</span>
-      <span data-label="3">Pagamento</span>
-    </div>
-
-    <div class="track">
-      <div id="progress"></div>
-    </div>
-
-    <form id="form" novalidate>
-
-      <!-- ETAPA 1: ACESSO -->
-      <section class="step active" data-step="1">
-
-        <small>ETAPA 01</small>
-
-        <h2>Crie seu acesso</h2>
-
-        <p class="muted">
-          Informe os dados que serão usados para entrar no Neo Flux.
+        <p>
+            Escolha seu plano, configure seu sistema
+            e tenha mais controle sobre o seu negócio.
         </p>
 
-        <label for="email">E-mail</label>
+        <div class="trust">
+            <i></i>
+            Uma nova experiência de gestão começa aqui.
+        </div>
 
-        <input
-          id="email"
-          type="email"
-          placeholder="voce@empresa.com.br"
-          autocomplete="email"
-        >
+    </section>
 
-        <label for="password">Senha</label>
 
-        <input
-          id="password"
-          type="password"
-          placeholder="Crie uma senha"
-          minlength="6"
-          autocomplete="new-password"
-        >
+    <section class="card">
 
-        <p class="hint">
-          Use pelo menos 6 caracteres.
+        <div class="progress-labels">
+
+            <span data-label="1" class="on">Plano</span>
+
+            <span data-label="2">Acesso</span>
+
+            <span data-label="3">Sistema</span>
+
+            <span data-label="4">Empresa</span>
+
+            <span data-label="5">Pagamento</span>
+
+        </div>
+
+        <div class="track">
+            <div id="progress"></div>
+        </div>
+
+
+        <form id="form" novalidate>
+
+
+            <!-- ETAPA 1: PLANOS -->
+
+            <section class="step active" data-step="1">
+
+                <small>ETAPA 01</small>
+
+                <h2>Escolha seu plano</h2>
+
+                <p class="muted">
+                    Comece escolhendo o plano ideal para
+                    acompanhar o crescimento do seu negócio.
+                </p>
+
+
+                <div class="plans-grid">
+
+                    <label class="plan-card">
+
+                        <input
+                            type="radio"
+                            name="plan"
+                            value="start"
+                        >
+
+                        <div class="plan-top">
+                            <span class="plan-icon">
+                                <i data-lucide="rocket"></i>
+                            </span>
+                            <span class="plan-check">
+                                <i data-lucide="check"></i>
+                            </span>
+                        </div>
+
+                        <h3>START</h3>
+
+                        <p>
+                            O essencial para organizar
+                            e começar a crescer.
+                        </p>
+
+                        <span class="plan-select">
+                            Selecionar plano
+                        </span>
+
+                    </label>
+
+
+                    <label class="plan-card featured">
+
+                        <input
+                            type="radio"
+                            name="plan"
+                            value="pro"
+                        >
+
+                        <span class="recommended">
+                            MAIS ESCOLHIDO
+                        </span>
+
+                        <div class="plan-top">
+                            <span class="plan-icon">
+                                <i data-lucide="zap"></i>
+                            </span>
+                            <span class="plan-check">
+                                <i data-lucide="check"></i>
+                            </span>
+                        </div>
+
+                        <h3>PRO</h3>
+
+                        <p>
+                            Mais recursos para administrar
+                            e desenvolver sua operação.
+                        </p>
+
+                        <span class="plan-select">
+                            Selecionar plano
+                        </span>
+
+                    </label>
+
+
+                    <label class="plan-card">
+
+                        <input
+                            type="radio"
+                            name="plan"
+                            value="elite"
+                        >
+
+                        <div class="plan-top">
+                            <span class="plan-icon">
+                                <i data-lucide="crown"></i>
+                            </span>
+                            <span class="plan-check">
+                                <i data-lucide="check"></i>
+                            </span>
+                        </div>
+
+                        <h3>ELITE</h3>
+
+                        <p>
+                            Uma experiência mais completa
+                            para sua gestão.
+                        </p>
+
+                        <span class="plan-select">
+                            Selecionar plano
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <p class="error" id="error1"></p>
+
+                <button
+                    class="primary"
+                    type="button"
+                    id="next1"
+                >
+                    Continuar
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+            </section>
+
+
+            <!-- ETAPA 2: ACESSO -->
+
+            <section class="step" data-step="2">
+
+                <small>ETAPA 02</small>
+
+                <h2>Crie seu acesso</h2>
+
+                <p class="muted">
+                    Esses dados serão utilizados para entrar
+                    na plataforma Neo Flux.
+                </p>
+
+
+                <label for="name">Nome do responsável</label>
+
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Seu nome completo"
+                    autocomplete="name"
+                >
+
+
+                <label for="email">E-mail</label>
+
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="voce@empresa.com.br"
+                    autocomplete="email"
+                >
+
+
+                <label for="phone">Telefone / WhatsApp</label>
+
+                <input
+                    id="phone"
+                    type="tel"
+                    placeholder="(00) 00000-0000"
+                    autocomplete="tel"
+                >
+
+
+                <label for="password">Senha</label>
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Crie uma senha"
+                    minlength="6"
+                    autocomplete="new-password"
+                >
+
+                <p class="hint">
+                    Utilize pelo menos 6 caracteres.
+                </p>
+
+
+                <label class="terms">
+
+                    <input id="terms" type="checkbox">
+
+                    <span>
+                        Li e aceito os
+                        <a
+                            href="https://forms.gle/8U5vK2M8cPTBUA68A"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            termos de uso
+                        </a>
+                        do Neo Flux.
+                    </span>
+
+                </label>
+
+
+                <p class="error" id="error2"></p>
+
+
+                <div class="actions">
+
+                    <button
+                        type="button"
+                        class="secondary"
+                        data-back="1"
+                    >
+                        Voltar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="primary"
+                        id="next2"
+                    >
+                        Continuar
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ETAPA 3: ESCOLHA DO SISTEMA -->
+
+            <section class="step" data-step="3">
+
+                <small>ETAPA 03</small>
+
+                <h2>Qual sistema combina com seu negócio?</h2>
+
+                <p class="muted">
+                    Escolha a solução que melhor atende
+                    à atividade da sua empresa.
+                </p>
+
+
+                <div class="systems-grid">
+
+
+                    <label class="system-card">
+
+                        <input
+                            type="radio"
+                            name="system"
+                            value="food"
+                        >
+
+                        <div class="system-icon food-icon">
+                            <i data-lucide="utensils"></i>
+                        </div>
+
+                        <h3>Neo Food</h3>
+
+                        <p>
+                            Tecnologia e gestão para negócios
+                            do segmento de alimentação.
+                        </p>
+
+                        <span class="system-link">
+                            Escolher Neo Food
+                            <i data-lucide="arrow-right"></i>
+                        </span>
+
+                    </label>
+
+
+                    <label class="system-card">
+
+                        <input
+                            type="radio"
+                            name="system"
+                            value="servicos"
+                        >
+
+                        <div class="system-icon services-icon">
+                            <i data-lucide="briefcase-business"></i>
+                        </div>
+
+                        <h3>Neo Serviços</h3>
+
+                        <p>
+                            Gestão inteligente para empresas
+                            e profissionais de serviços.
+                        </p>
+
+                        <span class="system-link">
+                            Escolher Neo Serviços
+                            <i data-lucide="arrow-right"></i>
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- CARD INFORMATIVO -->
+
+                <div
+                    class="system-info"
+                    id="servicesInfo"
+                    hidden
+                >
+
+                    <div class="info-heading">
+
+                        <span>
+                            <i data-lucide="sparkles"></i>
+                        </span>
+
+                        <div>
+                            <strong>Conheça o Neo Serviços</strong>
+                            <small>Uma solução para diferentes negócios</small>
+                        </div>
+
+                    </div>
+
+
+                    <p>
+                        O Neo Serviços reúne ferramentas de gestão
+                        para diferentes atividades:
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <i data-lucide="check-circle"></i>
+                            Prestadores de serviços
+                        </li>
+
+                        <li>
+                            <i data-lucide="check-circle"></i>
+                            Salões de beleza
+                        </li>
+
+                        <li>
+                            <i data-lucide="check-circle"></i>
+                            Buffets
+                        </li>
+
+                    </ul>
+
+
+                    <div class="support-note">
+
+                        <i data-lucide="headset"></i>
+
+                        <p>
+                            <strong>Selecionou o sistema errado?</strong>
+
+                            Não se preocupe! Entre em contato com
+                            nosso suporte para solicitar a troca
+                            do sistema.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <p class="error" id="error3"></p>
+
+
+                <div class="actions">
+
+                    <button
+                        type="button"
+                        class="secondary"
+                        data-back="2"
+                    >
+                        Voltar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="primary"
+                        id="next3"
+                    >
+                        Continuar
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ETAPA 4: EMPRESA -->
+
+            <section class="step" data-step="4">
+
+                <small>ETAPA 04</small>
+
+                <h2>Conte um pouco sobre sua empresa</h2>
+
+                <p class="muted">
+                    Vamos utilizar essas informações para
+                    configurar seu ambiente de gestão.
+                </p>
+
+
+                <label for="company">
+                    Nome da empresa
+                </label>
+
+                <input
+                    id="company"
+                    type="text"
+                    placeholder="Nome do seu negócio"
+                    autocomplete="organization"
+                >
+
+
+                <div
+                    class="company-summary"
+                    id="companySummary"
+                >
+                </div>
+
+
+                <p class="error" id="error4"></p>
+
+
+                <div class="actions">
+
+                    <button
+                        type="button"
+                        class="secondary"
+                        data-back="3"
+                    >
+                        Voltar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="primary"
+                        id="next4"
+                    >
+                        Continuar
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ETAPA 5: PAGAMENTO -->
+
+            <section class="step" data-step="5">
+
+                <small>ETAPA 05</small>
+
+                <h2>Finalize sua contratação</h2>
+
+                <p class="muted">
+                    Confira suas escolhas antes de avançar.
+                </p>
+
+
+                <div class="summary">
+
+                    <p>
+                        <span>Plano</span>
+                        <b id="summaryPlan">—</b>
+                    </p>
+
+                    <p>
+                        <span>Sistema</span>
+                        <b id="summarySystem">—</b>
+                    </p>
+
+                    <p>
+                        <span>Empresa</span>
+                        <b id="summaryCompany">—</b>
+                    </p>
+
+                    <p>
+                        <span>E-mail</span>
+                        <b id="summaryEmail">—</b>
+                    </p>
+
+                </div>
+
+
+                <div class="coming">
+
+                    <div>
+                        <i data-lucide="credit-card"></i>
+                    </div>
+
+                    <h3>Pagamento</h3>
+
+                    <p>
+                        A próxima etapa será conectar
+                        a contratação ao sistema de pagamento.
+                    </p>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <button
+                        type="button"
+                        class="secondary"
+                        data-back="4"
+                    >
+                        Voltar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="primary"
+                        id="finishRegistration"
+                        disabled
+                    >
+                        Pagamento em configuração
+                    </button>
+
+                </div>
+
+            </section>
+
+        </form>
+
+
+        <p class="secure">
+            <i data-lucide="lock-keyhole"></i>
+            Seus dados serão tratados com segurança.
         </p>
 
-        <label class="terms">
-          <input id="terms" type="checkbox">
-
-          <span>
-            Li e aceito os
-            <a
-              href="https://forms.gle/8U5vK2M8cPTBUA68A"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              termos de uso
-            </a>
-            do Neo Flux.
-          </span>
-        </label>
-
-        <button class="primary" type="button" id="next1">
-          Continuar
-          <i data-lucide="arrow-right"></i>
-        </button>
-
-        <p class="error" id="error1"></p>
-
-      </section>
-
-      <!-- ETAPA 2: ESCOLHA DO NICHO -->
-      <section class="step" data-step="2">
-
-        <small>ETAPA 02</small>
-
-        <h2>Qual é o seu nicho?</h2>
-
-        <p class="muted">
-          Escolha a categoria que melhor representa seu negócio.
-        </p>
-
-        <div class="niches">
-
-          <label class="niche">
-            <input type="radio" name="niche" value="Restaurante">
-
-            <span class="niche-icon">
-              <i data-lucide="utensils"></i>
-            </span>
-
-            <b>Restaurante</b>
-
-            <small>
-              Inclui lanchonete, pizzaria, hamburgueria e food truck.
-            </small>
-          </label>
-
-          <label class="niche">
-            <input type="radio" name="niche" value="Doceria e Confeitaria">
-
-            <span class="niche-icon">
-              <i data-lucide="cake-slice"></i>
-            </span>
-
-            <b>Doceria e Confeitaria</b>
-
-            <small>
-              Doces, bolos, tortas e confeitaria.
-            </small>
-          </label>
-
-          <label class="niche">
-            <input type="radio" name="niche" value="Festas e Eventos">
-
-            <span class="niche-icon">
-              <i data-lucide="party-popper"></i>
-            </span>
-
-            <b>Festas e Eventos</b>
-
-            <small>
-              Decoração, aluguel de peças e buffet.
-            </small>
-          </label>
-
-          <label class="niche">
-            <input type="radio" name="niche" value="Loja de Roupas">
-
-            <span class="niche-icon">
-              <i data-lucide="shirt"></i>
-            </span>
-
-            <b>Loja de Roupas</b>
-
-            <small>
-              Moda, vestuário e acessórios.
-            </small>
-          </label>
-
-          <label class="niche">
-            <input type="radio" name="niche" value="Prestação de Serviços">
-
-            <span class="niche-icon">
-              <i data-lucide="briefcase-business"></i>
-            </span>
-
-            <b>Prestação de Serviços</b>
-
-            <small>
-              Empresas e profissionais de serviços.
-            </small>
-          </label>
-
-          <label class="niche">
-            <input type="radio" name="niche" value="Oficina Mecânica">
-
-            <span class="niche-icon">
-              <i data-lucide="wrench"></i>
-            </span>
-
-            <b>Oficina Mecânica</b>
-
-            <small>
-              Manutenção e serviços automotivos.
-            </small>
-          </label>
-
-          <label class="niche">
-            <input type="radio" name="niche" value="Frete e Transporte">
-
-            <span class="niche-icon">
-              <i data-lucide="truck"></i>
-            </span>
-
-            <b>Frete e Transporte</b>
-
-            <small>
-              Freteadores e transportadoras.
-            </small>
-          </label>
-
-          <label class="niche">
-            <input type="radio" name="niche" value="Distribuidora">
-
-            <span class="niche-icon">
-              <i data-lucide="package"></i>
-            </span>
-
-            <b>Distribuidora</b>
-
-            <small>
-              Distribuição e revenda de produtos.
-            </small>
-          </label>
-
-          <label class="niche">
-            <input type="radio" name="niche" value="Outros Negócios">
-
-            <span class="niche-icon">
-              <i data-lucide="building-2"></i>
-            </span>
-
-            <b>Outros Negócios</b>
-
-            <small>
-              Atividade que não se encaixa nas opções.
-            </small>
-          </label>
-
-        </div>
-
-        <!-- AVISO E SUPORTE -->
-        <aside class="support">
-
-          <i data-lucide="info"></i>
-
-          <p>
-            <b>Escolheu o nicho errado?</b>
-            Lembre-se: se selecionar o nicho errado,
-            chame nosso suporte para solicitar a correção.
-          </p>
-
-          <button type="button" id="support">
-            <i data-lucide="headset"></i>
-            Suporte
-            <i data-lucide="external-link"></i>
-          </button>
-
-        </aside>
-
-        <div class="actions">
-
-          <button type="button" class="secondary" data-back="1">
-            <i data-lucide="arrow-left"></i>
-            Voltar
-          </button>
-
-          <button type="button" class="primary" id="next2">
-            Continuar
-            <i data-lucide="arrow-right"></i>
-          </button>
-
-        </div>
-
-        <p class="error" id="error2"></p>
-
-      </section>
-
-      <!-- ETAPA 3: PAGAMENTO -->
-      <section class="step" data-step="3">
-
-        <small>ETAPA 03</small>
-
-        <h2>Plano e pagamento</h2>
-
-        <p class="muted">
-          Confira seus dados. A escolha do plano e o pagamento
-          serão conectados nesta etapa.
-        </p>
-
-        <div class="coming">
-
-          <div>
-            <i data-lucide="sparkles"></i>
-          </div>
-
-          <h3>Próxima etapa: contratação</h3>
-
-          <p>
-            Vamos carregar os planos e valores do Firestore
-            e preparar o Pix. A conta só será ativada após
-            a confirmação do pagamento.
-          </p>
-
-        </div>
-
-        <div class="summary">
-
-          <p>
-            <span>E-mail</span>
-            <b id="summaryEmail">—</b>
-          </p>
-
-          <p>
-            <span>Nicho</span>
-            <b id="summaryNiche">—</b>
-          </p>
-
-        </div>
-
-        <div class="actions">
-
-          <button type="button" class="secondary" data-back="2">
-            <i data-lucide="arrow-left"></i>
-            Voltar
-          </button>
-
-          <button type="button" class="primary" disabled>
-            Pagamento em configuração
-          </button>
-
-        </div>
-
-      </section>
-
-    </form>
-
-    <p class="secure">
-      <i data-lucide="lock-keyhole"></i>
-      Seus dados serão tratados com segurança.
-    </p>
-
-  </section>
+    </section>
 
 </main>
 
+
 <footer>
-  © <span id="year"></span> Neo Flux Technology.
-  Todos os direitos reservados.
+    © <span id="year"></span>
+    Neo Flux Technology. Todos os direitos reservados.
 </footer>
 
-<script src="cadastro.js"></script>
 
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    if (window.lucide) {
-      lucide.createIcons();
-    }
-  });
-</script>
+<script src="cadastro.js"></script>
 
 </body>
 </html>
