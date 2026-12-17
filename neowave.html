@@ -21,6 +21,7 @@
   <div class="wave-app">
 
     <header class="wave-header">
+
       <div class="wave-brand">
         <div class="wave-logo">
           <i data-lucide="waves"></i>
@@ -33,18 +34,26 @@
       </div>
 
       <div class="wave-header-right">
+
         <div class="wave-status">
           <span class="status-dot"></span>
           Assistente disponível
         </div>
 
-        <button class="icon-button" id="new-conversation" title="Nova conversa">
+        <!-- VOLTAR PARA A CENTRAL -->
+        <a href="index.html" class="back-central-button" title="Voltar para a central">
+          <i data-lucide="arrow-left"></i>
+          <span>Voltar para a central</span>
+        </a>
+
+        <button class="icon-button" id="new-conversation" type="button" title="Nova conversa">
           <i data-lucide="plus"></i>
         </button>
 
-        <button class="icon-button" id="open-settings" title="Configurações">
+        <button class="icon-button" id="open-settings" type="button" title="Configurações">
           <i data-lucide="settings-2"></i>
         </button>
+
       </div>
     </header>
 
@@ -68,25 +77,27 @@
           </p>
 
           <div class="suggestions">
-            <button class="suggestion" data-message="Como utilizar o sistema?">
+
+            <button class="suggestion" type="button" data-message="Como utilizar o sistema?">
               <i data-lucide="book-open"></i>
               Como utilizar o sistema?
             </button>
 
-            <button class="suggestion" data-message="Preciso de ajuda com minhas vendas.">
+            <button class="suggestion" type="button" data-message="Preciso de ajuda com minhas vendas.">
               <i data-lucide="chart-no-axes-combined"></i>
               Ajuda com minhas vendas
             </button>
 
-            <button class="suggestion" data-message="Como cadastrar um produto?">
+            <button class="suggestion" type="button" data-message="Como cadastrar um produto?">
               <i data-lucide="package"></i>
               Como cadastrar um produto?
             </button>
 
-            <button class="suggestion" data-message="Quero falar sobre uma dificuldade no sistema.">
+            <button class="suggestion" type="button" data-message="Quero falar sobre uma dificuldade no sistema.">
               <i data-lucide="message-circle"></i>
               Relatar uma dificuldade
             </button>
+
           </div>
         </div>
 
@@ -124,10 +135,11 @@
     </main>
 
     <aside class="settings-panel" id="settings-panel" hidden>
+
       <div class="settings-header">
         <h3>Configurações</h3>
 
-        <button class="icon-button" id="close-settings">
+        <button class="icon-button" id="close-settings" type="button">
           <i data-lucide="x"></i>
         </button>
       </div>
@@ -144,11 +156,12 @@
           <option value="acolhedor">Acolhedor</option>
         </select>
       </div>
+
     </aside>
 
   </div>
 
-<script type="module" src="neowave.js"></script>
+  <script type="module" src="neowave.js"></script>
 
   <script>
     lucide.createIcons();
