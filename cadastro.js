@@ -1,10 +1,26 @@
 
-(() => {
+import { db, firebaseReady } from "./firebase.js";
+
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+
+(async () => {
     "use strict";
 
+    await firebaseReady;
+
     /* =====================================================
-       ELEMENTOS
+       CONFIGURAÇÕES
     ===================================================== */
+
+    const PRECOS_DOC = doc(
+        db,
+        "config_admin",
+        "precos_promocoes"
+    );
 
     const steps = [...document.querySelectorAll(".step")];
 
@@ -14,6 +30,8 @@
 
     const data = {
         plan: "",
+        planPrice: null,
+        planPriceType: "",
         name: "",
         email: "",
         phone: "",
@@ -22,6 +40,8 @@
         company: "",
         terms: false
     };
+
+    let pricesLoaded = false;
 
 
     /* =====================================================
@@ -33,10 +53,199 @@
 
     const showError = (id, message) => {
         const element = document.getElementById(id);
-        if (element) element.textContent = message;
+
+        if (element) {
+            element.textContent = message;
+        }
     };
 
     const clearError = id => showError(id, "");
+
+    const moeda = valor =>
+        Number(valor).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+
+    /* =====================================================
+       PREÇOS — ADMIN MASTER / FIREBASE
+    ===================================================== */
+
+    function promocaoValida(config) {
+
+        if (!config || config.ativo !== true) {
+            return false;
+        }
+
+        if (
+            config.promocional === null ||
+            config.promocional === undefined ||
+            config.promocional === ""
+        ) {
+            return false;
+        }
+
+        const normal = Number(config.normal);
+        const promocional = Number(config.promocional);
+
+        if (
+            !Number.isFinite(normal) ||
+            !Number.isFinite(promocional) ||
+            normal <= 0 ||
+            promocional <= 0 ||
+            promocional >= normal
+        ) {
+            return false;
+        }
+
+        if (!config.inicio || !config.fim) {
+            return false;
+        }
+
+        // Data local no formato AAAA-MM-DD
+        const hoje = [
+            new Date().getFullYear(),
+            String(new Date().getMonth() + 1).padStart(2, "0"),
+            String(new Date().getDate()).padStart(2, "0")
+        ].join("-");
+
+        return hoje >= config.inicio && hoje <= config.fim;
+    }
+
+
+    function obterPrecoAtual(config) {
+
+        if (!config) return null;
+
+        const normal = Number(config.normal);
+
+        if (!Number.isFinite(normal) || normal <= 0) {
+            return null;
+        }
+
+        if (promocaoValida(config)) {
+
+            return {
+                valor: Number(config.promocional),
+                normal,
+                promocional: true,
+                aplicacao: config.aplicacao || "primeira_mensalidade"
+            };
+
+        }
+
+        return {
+            valor: normal,
+            normal,
+            promocional: false,
+            aplicacao: "recorrente"
+        };
+
+    }
+
+
+    function exibirPreco(id, config) {
+
+        const elemento = document.getElementById(`price-${id}`);
+
+        if (!elemento) return;
+
+        const preco = obterPrecoAtual(config);
+
+        if (!preco) {
+
+            elemento.textContent = "Preço indisponível";
+
+            return;
+
+        }
+
+        const periodo = preco.promocional
+            ? preco.aplicacao === "recorrente"
+                ? "por mês"
+                : "na primeira mensalidade"
+            : "por mês";
+
+        if (preco.promocional) {
+
+            elemento.innerHTML = `
+                <del>${moeda(preco.normal)}</del>
+                <strong>${moeda(preco.valor)}</strong>
+                <small>${periodo}</small>
+            `;
+
+        } else {
+
+            elemento.innerHTML = `
+                <strong>${moeda(preco.valor)}</strong>
+                <small>${periodo}</small>
+            `;
+
+        }
+
+    }
+
+
+    async function carregarPrecos() {
+
+        const ids = ["start", "pro", "elite"];
+
+        try {
+
+            const snapshot = await getDoc(PRECOS_DOC);
+
+            if (!snapshot.exists()) {
+
+                throw new Error(
+                    "As configurações de preços ainda não foram cadastradas no Admin Master."
+                );
+
+            }
+
+            const configuracao = snapshot.data();
+
+            ids.forEach(id => {
+
+                const preco = configuracao.planos?.[id];
+
+                exibirPreco(id, preco);
+
+            });
+
+            pricesLoaded = ids.every(id => {
+
+                const preco = obterPrecoAtual(
+                    configuracao.planos?.[id]
+                );
+
+                return preco !== null;
+
+            });
+
+            console.info(
+                "Preços do Neo Flux carregados do Admin Master."
+            );
+
+        } catch (error) {
+
+            console.error("Erro ao carregar preços:", error);
+
+            ids.forEach(id => {
+
+                const elemento = document.getElementById(`price-${id}`);
+
+                if (elemento) {
+                    elemento.textContent = "Consulte nossos preços";
+                }
+
+            });
+
+            pricesLoaded = false;
+
+        }
+
+    }
 
 
     /* =====================================================
@@ -46,21 +255,27 @@
     function showStep(number) {
 
         steps.forEach(step => {
+
             step.classList.toggle(
                 "active",
                 Number(step.dataset.step) === number
             );
+
         });
 
         labels.forEach(label => {
+
             label.classList.toggle(
                 "on",
                 Number(label.dataset.label) <= number
             );
+
         });
 
         if (progress) {
+
             progress.style.width = `${number * 20}%`;
+
         }
 
         window.scrollTo({
@@ -69,6 +284,7 @@
         });
 
         initializeIcons();
+
     }
 
 
@@ -76,86 +292,172 @@
        ETAPA 1 — SELEÇÃO DO PLANO
     ===================================================== */
 
-    document.getElementById("next1").addEventListener("click", () => {
+    document.getElementById("next1")?.addEventListener("click", () => {
 
         clearError("error1");
+
+        if (!pricesLoaded) {
+
+            showError(
+                "error1",
+                "Não foi possível carregar os preços. Tente novamente em instantes."
+            );
+
+            carregarPrecos();
+
+            return;
+
+        }
 
         const selected = document.querySelector(
             'input[name="plan"]:checked'
         );
 
         if (!selected) {
+
             showError(
                 "error1",
                 "Selecione um plano para continuar."
             );
+
             return;
+
+        }
+
+        const planConfig = obterConfiguracaoPlano(selected.value);
+
+        const preco = obterPrecoAtual(planConfig);
+
+        if (!preco) {
+
+            showError(
+                "error1",
+                "O preço deste plano não está disponível."
+            );
+
+            return;
+
         }
 
         data.plan = selected.value;
+
+        data.planPrice = preco.valor;
+
+        data.planPriceType = preco.promocional
+            ? preco.aplicacao
+            : "recorrente";
 
         showStep(2);
 
     });
 
 
+    let configuracaoPrecos = {};
+
+
+    function obterConfiguracaoPlano(id) {
+
+        return configuracaoPrecos.planos?.[id] || null;
+
+    }
+
+
     /* =====================================================
        ETAPA 2 — CRIAÇÃO DO ACESSO
     ===================================================== */
 
-    document.getElementById("next2").addEventListener("click", () => {
+    document.getElementById("next2")?.addEventListener("click", () => {
 
         clearError("error2");
 
         const name = getValue("name");
+
         const email = getValue("email");
+
         const phone = getValue("phone");
-        const password = document.getElementById("password").value;
 
-        const terms = document.getElementById("terms").checked;
+        const password =
+            document.getElementById("password")?.value || "";
 
-        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const terms =
+            document.getElementById("terms")?.checked || false;
+
+        const emailValid =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
 
         if (!name) {
+
             showError("error2", "Informe seu nome completo.");
-            document.getElementById("name").focus();
+
+            document.getElementById("name")?.focus();
+
             return;
+
         }
+
 
         if (!emailValid) {
+
             showError("error2", "Digite um e-mail válido.");
-            document.getElementById("email").focus();
+
+            document.getElementById("email")?.focus();
+
             return;
+
         }
+
 
         if (!phone) {
-            showError("error2", "Informe seu telefone ou WhatsApp.");
-            document.getElementById("phone").focus();
+
+            showError(
+                "error2",
+                "Informe seu telefone ou WhatsApp."
+            );
+
+            document.getElementById("phone")?.focus();
+
             return;
+
         }
 
+
         if (password.length < 6) {
+
             showError(
                 "error2",
                 "A senha precisa ter pelo menos 6 caracteres."
             );
-            document.getElementById("password").focus();
+
+            document.getElementById("password")?.focus();
+
             return;
+
         }
 
+
         if (!terms) {
+
             showError(
                 "error2",
                 "Você precisa aceitar os termos de uso."
             );
+
             return;
+
         }
 
+
         data.name = name;
+
         data.email = email;
+
         data.phone = phone;
+
         data.password = password;
+
         data.terms = true;
+
 
         showStep(3);
 
@@ -166,7 +468,9 @@
        ETAPA 3 — ESCOLHA DO SISTEMA
     ===================================================== */
 
-    const servicesInfo = document.getElementById("servicesInfo");
+    const servicesInfo =
+        document.getElementById("servicesInfo");
+
 
     document.querySelectorAll('input[name="system"]').forEach(input => {
 
@@ -175,7 +479,10 @@
             data.system = input.value;
 
             if (servicesInfo) {
-                servicesInfo.hidden = input.value !== "servicos";
+
+                servicesInfo.hidden =
+                    input.value !== "servicos";
+
             }
 
             clearError("error3");
@@ -187,7 +494,7 @@
     });
 
 
-    document.getElementById("next3").addEventListener("click", () => {
+    document.getElementById("next3")?.addEventListener("click", () => {
 
         clearError("error3");
 
@@ -195,13 +502,18 @@
             'input[name="system"]:checked'
         );
 
+
         if (!selected) {
+
             showError(
                 "error3",
                 "Escolha entre Neo Food e Neo Serviços."
             );
+
             return;
+
         }
+
 
         data.system = selected.value;
 
@@ -214,20 +526,26 @@
        ETAPA 4 — DADOS DA EMPRESA
     ===================================================== */
 
-    document.getElementById("next4").addEventListener("click", () => {
+    document.getElementById("next4")?.addEventListener("click", () => {
 
         clearError("error4");
 
         const company = getValue("company");
 
+
         if (!company) {
+
             showError(
                 "error4",
                 "Informe o nome da sua empresa."
             );
-            document.getElementById("company").focus();
+
+            document.getElementById("company")?.focus();
+
             return;
+
         }
+
 
         data.company = company;
 
@@ -255,17 +573,34 @@
             servicos: "Neo Serviços"
         };
 
+
         document.getElementById("summaryPlan").textContent =
             planNames[data.plan] || "—";
+
 
         document.getElementById("summarySystem").textContent =
             systemNames[data.system] || "—";
 
+
         document.getElementById("summaryCompany").textContent =
             data.company || "—";
 
+
         document.getElementById("summaryEmail").textContent =
             data.email || "—";
+
+
+        const summaryPrice =
+            document.getElementById("summaryPrice");
+
+        if (summaryPrice) {
+
+            summaryPrice.textContent =
+                data.planPrice !== null
+                    ? moeda(data.planPrice)
+                    : "—";
+
+        }
 
     }
 
@@ -278,7 +613,8 @@
 
         button.addEventListener("click", () => {
 
-            const destination = Number(button.dataset.back);
+            const destination =
+                Number(button.dataset.back);
 
             showStep(destination);
 
@@ -288,17 +624,36 @@
 
 
     /* =====================================================
-       RESUMO DAS ESCOLHAS PARA INTEGRAÇÃO FUTURA
+       RESUMO DAS ESCOLHAS
     ===================================================== */
 
     window.NeoFluxCadastro = {
 
         getDados: () => ({
-            ...data,
-            password: undefined
+
+            plan: data.plan,
+
+            planPrice: data.planPrice,
+
+            planPriceType: data.planPriceType,
+
+            name: data.name,
+
+            email: data.email,
+
+            phone: data.phone,
+
+            system: data.system,
+
+            company: data.company,
+
+            terms: data.terms
+
         }),
 
         getPlano: () => data.plan,
+
+        getPreco: () => data.planPrice,
 
         getSistema: () => data.system,
 
@@ -314,7 +669,9 @@
     const year = document.getElementById("year");
 
     if (year) {
+
         year.textContent = new Date().getFullYear();
+
     }
 
 
@@ -325,10 +682,35 @@
     function initializeIcons() {
 
         if (window.lucide) {
+
             window.lucide.createIcons();
+
         }
 
     }
+
+
+    /* =====================================================
+       INICIALIZAÇÃO
+    ===================================================== */
+
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+
+    // Busca os preços atuais no Firebase
+    const snapshot = await getDoc(PRECOS_DOC);
+
+    if (snapshot.exists()) {
+
+        configuracaoPrecos = snapshot.data();
+
+    }
+
+    await carregarPrecos();
 
     initializeIcons();
 
