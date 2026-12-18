@@ -199,19 +199,35 @@ function mostrarPainel() {
 
 /* =====================================================
    VERIFICAÇÃO DE ADMIN MASTER
+   Autorização pelo e-mail verificado
    ===================================================== */
 
 async function verificarAdministrador(usuario) {
   if (!usuario) return false;
 
-  if (usuario.email?.toLowerCase() !== ADMIN_EMAIL) {
+  try {
+    // Atualiza os dados do usuário no Firebase.
+    await usuario.reload();
+
+    // Confere o e-mail autorizado.
+    const emailCorreto =
+      usuario.email?.toLowerCase() === ADMIN_EMAIL;
+
+    // Exige que o e-mail esteja verificado.
+    const emailVerificado = usuario.emailVerified === true;
+
+    return emailCorreto && emailVerificado;
+
+  } catch (erro) {
+    console.error(
+      "Erro ao verificar Admin Master:",
+      erro
+    );
+
     return false;
   }
-
-  const tokenResult = await usuario.getIdTokenResult(true);
-
-  return tokenResult.claims.admin === true;
 }
+
 
 
 /* =====================================================
