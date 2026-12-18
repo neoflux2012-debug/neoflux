@@ -26,7 +26,7 @@ import { auth, db, firebaseReady } from "./firebase.js";
    CONFIGURAÇÕES
    ===================================================== */
 
-const ADMIN_EMAIL = "neoflux2012@gmail.com";
+const ADMIN_UID = "r7xwJ14uVThMEKOpyIc6I1lbF0r1";
 
 const PRECOS_DOC = doc(
   db,
@@ -197,38 +197,30 @@ function mostrarPainel() {
 }
 
 
+
 /* =====================================================
    VERIFICAÇÃO DE ADMIN MASTER
-   Autorização pelo e-mail verificado
+   Autorização pelo UID exclusivo
    ===================================================== */
 
 async function verificarAdministrador(usuario) {
   if (!usuario) return false;
 
   try {
-    // Atualiza os dados do usuário no Firebase.
-    await usuario.reload();
+    const autorizado = usuario.uid === ADMIN_UID;
 
-    // Confere o e-mail autorizado.
-    const emailCorreto =
-      usuario.email?.toLowerCase() === ADMIN_EMAIL;
+    console.log("=== VERIFICAÇÃO ADMIN MASTER ===");
+    console.log("UID recebido:", usuario.uid);
+    console.log("UID autorizado:", ADMIN_UID);
+    console.log("Acesso autorizado:", autorizado);
 
-    // Exige que o e-mail esteja verificado.
-    const emailVerificado = usuario.emailVerified === true;
-
-    return emailCorreto && emailVerificado;
+    return autorizado;
 
   } catch (erro) {
-    console.error(
-      "Erro ao verificar Admin Master:",
-      erro
-    );
-
+    console.error("Erro ao verificar Admin Master:", erro);
     return false;
   }
 }
-
-
 
 /* =====================================================
    ENVIO DO LOGIN
