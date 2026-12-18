@@ -566,53 +566,18 @@
             </section>
 
 
-            <!-- ETAPA 5: PAGAMENTO -->
+           
+<!-- ETAPA 5: PAGAMENTO -->
+<section class="step" data-step="5">
 
-<!-- ETAPA 5: NEO PAY -->
+    <small>ETAPA 05</small>
 
-<div class="payment-panel" id="pixPanel">
-    <h3>Pagamento via PIX</h3>
+    <h2>Finalize sua contratação</h2>
 
-    <p>
-        Escaneie o QR Code ou copie o código Pix para pagar
-        o valor exibido no resumo da contratação.
+    <p class="muted">
+        Confira os dados do seu plano e escolha a forma de pagamento.
     </p>
 
-    <div class="pix-demo">
-        <div
-            id="pixQrCode"
-            class="pix-qr-placeholder"
-            aria-label="QR Code Pix">
-        </div>
-
-        <strong>Pix para Jorge Guilherme Araújo Do Valle</strong>
-
-        <p id="pixAmountLabel">
-            O valor será atualizado conforme o plano escolhido.
-        </p>
-
-        <textarea
-            id="pixCode"
-            class="pix-code"
-            readonly
-            rows="4"
-            aria-label="Pix copia e cola">
-        </textarea>
-
-        <button
-            type="button"
-            class="secondary"
-            id="copyPixCode">
-            Copiar código Pix
-        </button>
-
-        <p id="pixStatus" role="status" aria-live="polite"></p>
-
-        <span class="payment-demo-label">
-            PIX — CONFIRMAÇÃO MANUAL
-        </span>
-    </div>
-</div>
     <!-- RESUMO DA CONTRATAÇÃO -->
 
     <div class="summary">
@@ -644,7 +609,6 @@
 
     </div>
 
-
     <!-- CHECKOUT NEO PAY -->
 
     <div class="payment-checkout">
@@ -663,6 +627,7 @@
 
         </div>
 
+        <!-- FORMAS DE PAGAMENTO -->
 
         <div>
 
@@ -688,10 +653,9 @@
 
                     <strong>PIX</strong>
 
-                    <small>QR Code e copia e cola</small>
+                    <small>QR Code</small>
 
                 </label>
-
 
                 <!-- CARTÃO -->
 
@@ -716,52 +680,53 @@
 
         </div>
 
-
         <!-- PAINEL PIX -->
 
         <div
             class="payment-panel"
             id="pixPanel"
+            hidden
         >
 
             <h3>Pagamento via PIX</h3>
 
             <p>
-                O pagamento será realizado por meio de uma
-                cobrança PIX gerada pelo sistema Neo Pay.
+                Escaneie o QR Code abaixo utilizando o aplicativo
+                do seu banco.
             </p>
 
             <div class="pix-demo">
 
-                <div class="pix-qr-placeholder">
-
-                    <i data-lucide="qr-code"></i>
-
-                </div>
+                <img
+                    src="qrcode.png"
+                    alt="QR Code Pix do Neo Flux"
+                    id="pixQrCode"
+                    style="width: 220px; height: 220px; object-fit: contain;"
+                >
 
                 <strong>
-                    Seu QR Code aparecerá aqui
+                    Jorge Guilherme Araújo Do Valle
                 </strong>
 
                 <p>
-                    Após a integração com o provedor de pagamentos,
-                    você poderá escanear o código pelo aplicativo
-                    do seu banco.
+                    Valor da contratação:
+                    <strong id="pixAmountLabel">
+                        Confira o valor acima.
+                    </strong>
                 </p>
 
-                <div class="pix-code">
-                    O código PIX será disponibilizado aqui.
-                </div>
-
                 <span class="payment-demo-label">
-                    <i data-lucide="flask-conical"></i>
-                    AMBIENTE DE TESTES
+                    PIX — CONFIRMAÇÃO MANUAL
                 </span>
+
+                <p id="pixStatus" role="status" aria-live="polite">
+                    Após realizar o pagamento, aguarde a confirmação
+                    da equipe Neo Flux.
+                </p>
 
             </div>
 
         </div>
-
 
         <!-- PAINEL CARTÃO -->
 
@@ -775,15 +740,13 @@
 
             <p>
                 O pagamento com cartão será realizado por meio
-                de uma integração segura com nosso provedor.
+                da maquininha InfinitePay.
             </p>
 
             <div class="pix-demo">
 
                 <div class="pix-qr-placeholder">
-
                     <i data-lucide="credit-card"></i>
-
                 </div>
 
                 <strong>
@@ -791,20 +754,17 @@
                 </strong>
 
                 <p>
-                    Os campos seguros para informar os dados
-                    do cartão serão disponibilizados nesta área
-                    quando a integração estiver pronta.
+                    Entre em contato com nossa equipe para receber
+                    as orientações de pagamento.
                 </p>
 
                 <span class="payment-demo-label">
-                    <i data-lucide="flask-conical"></i>
-                    INTEGRAÇÃO EM DESENVOLVIMENTO
+                    CONFIRMAÇÃO MANUAL
                 </span>
 
             </div>
 
         </div>
-
 
         <!-- SEGURANÇA -->
 
@@ -813,18 +773,15 @@
             <i data-lucide="shield-check"></i>
 
             <p>
-                O Neo Pay utilizará processamento seguro.
-                Seus dados financeiros não serão armazenados
-                diretamente no cadastro.
+                A confirmação da contratação será realizada
+                após a conferência do pagamento.
             </p>
 
         </div>
 
     </div>
 
-
     <p class="error" id="error5"></p>
-
 
     <!-- BOTÕES -->
 
@@ -851,9 +808,10 @@
 
 </section>
 
+<!-- SCRIPTS -->
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module" src="cadastro.js"></script>
 
 </body>
 </html>
+
