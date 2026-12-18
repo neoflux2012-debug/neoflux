@@ -600,12 +600,13 @@ import {
 
         data.company = company;
 
-        updateSummary();
+updateSummary();
 
-        atualizarCheckout();
+atualizarCheckout();
 
-        showStep(5);
+atualizarPix();
 
+showStep(5);
     });
 
 
@@ -718,42 +719,137 @@ import {
 
     const cardPanel =
         document.getElementById("cardPanel");
+// Dados do Pix extraídos do QR Code enviado.
+const PIX_KEY = "+5561991614509";
+
+const PIX_PREFIX =
+    "00020126430014br.gov.bcb.pix0114" + PIX_KEY +
+    "0203Pix520400005303986";
+
+const PIX_SUFFIX =
+    "5802BR5925JORGE_GUILHERME_ARAUJO_DO6008BRASILIA" +
+    "62290525WZOrcAJq81jeCeup65H7z1TYN";
 
 
-    function atualizarFormaPagamento() {
+function crc16Pix(texto) {
+    let crc = 0xFFFF;
 
-        const selecionado = document.querySelector(
-            'input[name="paymentMethod"]:checked'
-        );
+    for (let i = 0; i < texto.length; i++) {
+        crc ^= texto.charCodeAt(i) << 8;
 
-        if (!selecionado) return;
-
-        paymentMethod = selecionado.value;
-
-        if (pixPanel) {
-            pixPanel.hidden = paymentMethod !== "pix";
+        for (let bit = 0; bit < 8; bit++) {
+            crc = (crc & 0x8000)
+                ? ((crc << 1) ^ 0x1021) & 0xFFFF
+                : (crc << 1) & 0xFFFF;
         }
-
-        if (cardPanel) {
-            cardPanel.hidden = paymentMethod !== "card";
-        }
-
-        clearError("error5");
-
-        initializeIcons();
-
     }
 
+    return crc.toString(16).toUpperCase().padStart(4, "0");
+}
 
-    paymentPix?.addEventListener(
-        "change",
-        atualizarFormaPagamento
+
+function gerarPayloadPix(valor) {
+    const valorFormatado = Number(valor).toFixed(2);
+
+    const campoValor =
+        `54${String(valorFormatado.length).padStart(2, "0")}${valorFormatado}`;
+
+    const parcial =
+        PIX_PREFIX + campoValor + PIX_SUFFIX + "6304";
+
+    return parcial + crc16Pix(parcial);
+}
+
+
+function atualizarPix() {
+    const qr = document.getElementById("pixQrCode");
+    const code = document.getElementById("pixCode");
+    const amount = document.getElementById("pixAmountLabel");
+    const status = document.getElementById("pixStatus");
+    const copy = document.getElementById("copyPixCode");
+
+    if (
+        !qr ||
+        !code ||
+        data.planPrice === null ||
+        !Number.isFinite(Number(data.planPrice))
+    ) {
+        return;
+    }
+
+    const payload = gerarPayloadPix(data.planPrice);
+
+    code.value = payload;
+
+    if (amount) {
+        amount.textContent =
+            `Valor do Pix: ${moeda(data.planPrice)}`;
+    }
+
+    qr.replaceChildren();
+
+    if (window.QRCode) {
+        new window.QRCode(qr, {
+            text: payload,
+            width: 220,
+            height: 220,
+            correctLevel: window.QRCode.CorrectLevel.M
+        });
+    } else {
+        qr.textContent =
+            "QR Code indisponível. Utilize o código Pix copia e cola.";
+    }
+
+    if (status) {
+        status.textContent =
+            "Confira o valor antes de pagar. A confirmação será manual após a conferência no Banco do Brasil.";
+    }
+
+    if (copy) {
+        copy.onclick = async () => {
+            try {
+                await navigator.clipboard.writeText(code.value);
+
+                if (status) {
+                    status.textContent = "Código Pix copiado!";
+                }
+            } catch (error) {
+                code.focus();
+                code.select();
+
+                if (status) {
+                    status.textContent = "Selecione e copie o código Pix.";
+                }
+            }
+        };
+    }
+}
+
+    function atualizarFormaPagamento() {
+    const selecionado = document.querySelector(
+        'input[name="paymentMethod"]:checked'
     );
 
-    paymentCard?.addEventListener(
-        "change",
-        atualizarFormaPagamento
-    );
+    if (!selecionado) return;
+
+    paymentMethod = selecionado.value;
+
+    if (pixPanel) {
+        pixPanel.hidden = paymentMethod !== "pix";
+    }
+
+    if (cardPanel) {
+        cardPanel.hidden = paymentMethod !== "card";
+    }
+
+    clearError("error5");
+
+    if (paymentMethod === "pix") {
+        atualizarPix();
+    }
+
+    initializeIcons();
+}
 
 
     /* =====================================================
