@@ -63,13 +63,9 @@
         <div class="progress-labels">
 
             <span data-label="1" class="on">Plano</span>
-
             <span data-label="2">Acesso</span>
-
             <span data-label="3">Sistema</span>
-
             <span data-label="4">Empresa</span>
-
             <span data-label="5">Pagamento</span>
 
         </div>
@@ -98,6 +94,8 @@
 
                 <div class="plans-grid">
 
+                    <!-- START -->
+
                     <label class="plan-card">
 
                         <input
@@ -110,6 +108,7 @@
                             <span class="plan-icon">
                                 <i data-lucide="rocket"></i>
                             </span>
+
                             <span class="plan-check">
                                 <i data-lucide="check"></i>
                             </span>
@@ -122,12 +121,18 @@
                             e começar a crescer.
                         </p>
 
+                        <div class="plan-price" id="price-start">
+                            Carregando preço...
+                        </div>
+
                         <span class="plan-select">
                             Selecionar plano
                         </span>
 
                     </label>
 
+
+                    <!-- PRO -->
 
                     <label class="plan-card featured">
 
@@ -145,6 +150,7 @@
                             <span class="plan-icon">
                                 <i data-lucide="zap"></i>
                             </span>
+
                             <span class="plan-check">
                                 <i data-lucide="check"></i>
                             </span>
@@ -157,12 +163,18 @@
                             e desenvolver sua operação.
                         </p>
 
+                        <div class="plan-price" id="price-pro">
+                            Carregando preço...
+                        </div>
+
                         <span class="plan-select">
                             Selecionar plano
                         </span>
 
                     </label>
 
+
+                    <!-- ELITE -->
 
                     <label class="plan-card">
 
@@ -176,6 +188,7 @@
                             <span class="plan-icon">
                                 <i data-lucide="crown"></i>
                             </span>
+
                             <span class="plan-check">
                                 <i data-lucide="check"></i>
                             </span>
@@ -187,6 +200,10 @@
                             Uma experiência mais completa
                             para sua gestão.
                         </p>
+
+                        <div class="plan-price" id="price-elite">
+                            Carregando preço...
+                        </div>
 
                         <span class="plan-select">
                             Selecionar plano
@@ -229,6 +246,7 @@
 
                 <input
                     id="name"
+                    name="name"
                     type="text"
                     placeholder="Seu nome completo"
                     autocomplete="name"
@@ -239,6 +257,7 @@
 
                 <input
                     id="email"
+                    name="email"
                     type="email"
                     placeholder="voce@empresa.com.br"
                     autocomplete="email"
@@ -249,6 +268,7 @@
 
                 <input
                     id="phone"
+                    name="phone"
                     type="tel"
                     placeholder="(00) 00000-0000"
                     autocomplete="tel"
@@ -259,6 +279,7 @@
 
                 <input
                     id="password"
+                    name="password"
                     type="password"
                     placeholder="Crie uma senha"
                     minlength="6"
@@ -272,7 +293,7 @@
 
                 <label class="terms">
 
-                    <input id="terms" type="checkbox">
+                    <input id="terms" name="terms" type="checkbox">
 
                     <span>
                         Li e aceito os
@@ -333,6 +354,8 @@
                 <div class="systems-grid">
 
 
+                    <!-- NEO FOOD -->
+
                     <label class="system-card">
 
                         <input
@@ -359,6 +382,8 @@
 
                     </label>
 
+
+                    <!-- NEO SERVIÇOS -->
 
                     <label class="system-card">
 
@@ -500,6 +525,7 @@
 
                 <input
                     id="company"
+                    name="company"
                     type="text"
                     placeholder="Nome do seu negócio"
                     autocomplete="organization"
@@ -636,7 +662,7 @@
 </footer>
 
 
-<script src="cadastro.js"></script>
+<script type="module" src="cadastro.js"></script>
 
 </body>
 </html>
