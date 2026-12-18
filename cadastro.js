@@ -719,6 +719,9 @@ showStep(5);
 
     const cardPanel =
         document.getElementById("cardPanel");
+    // Esconde os painéis de pagamento ao abrir o cadastro.
+if (pixPanel) pixPanel.hidden = true;
+if (cardPanel) cardPanel.hidden = true;
 // Dados do Pix extraídos do QR Code enviado.
 const PIX_KEY = "+5561991614509";
 
