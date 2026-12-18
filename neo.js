@@ -541,51 +541,51 @@ async function sairUsuario() {
    10. OBSERVAR AUTENTICAÇÃO
 ========================================================= */
 
+
 onAuthStateChanged(auth, async user => {
 
     NeoFlux.currentUser = user;
 
+    console.log("=== DIAGNÓSTICO NEO FLUX ===");
+    console.log("Projeto Firebase:", app.options.projectId);
+    console.log("Usuário autenticado:", !!user);
+
     if (!user) {
-
         NeoFlux.currentCompany = null;
-
         console.info("Nenhum usuário autenticado.");
-
         return;
-
     }
 
+    console.log("UID:", user.uid);
+    console.log("E-mail:", user.email);
 
     try {
+        await user.getIdToken(true);
 
         const usuarioRef = doc(db, "usuarios", user.uid);
+        console.log("Caminho consultado:", usuarioRef.path);
 
         const snapshot = await getDoc(usuarioRef);
 
-
         if (snapshot.exists()) {
-
             const dados = snapshot.data();
 
             NeoFlux.currentCompany = dados.empresaId || null;
 
-            console.info("Usuário autenticado:", user.email);
-
+            console.info("Perfil carregado:", dados);
         } else {
-
-            console.warn(
-                "Usuário autenticado sem perfil cadastrado no Firestore."
-            );
-
+            console.warn("Perfil não encontrado para este UID.");
         }
 
     } catch (error) {
-
         console.error("Erro ao carregar perfil:", error);
-
+        console.error("Código:", error.code);
+        console.error("UID consultado:", user.uid);
+        console.error("Projeto:", app.options.projectId);
     }
 
 });
+
 
 
 /* =========================================================
