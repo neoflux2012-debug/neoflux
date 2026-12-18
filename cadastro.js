@@ -35,17 +35,18 @@ import {
        DADOS DO CADASTRO
     ===================================================== */
 
-    const data = {
-        plan: "",
-        planPrice: null,
-        planPriceType: "",
-        name: "",
-        email: "",
-        phone: "",
-        system: "",
-        company: "",
-        terms: false
-    };
+const data = {
+    plan: "",
+    planPrice: null,
+    planPriceType: "",
+    name: "",
+    email: "",
+    phone: "",
+    system: "",
+    company: "",
+    niche: "",
+    terms: false
+};
 
     let configuracaoPrecos = {};
 
@@ -522,7 +523,9 @@ import {
     const servicesInfo =
         document.getElementById("servicesInfo");
 
-
+const serviceNicheGroup =
+    document.getElementById("serviceNicheGroup");
+    
     document.querySelectorAll('input[name="system"]').forEach(input => {
 
         input.addEventListener("change", () => {
@@ -535,7 +538,23 @@ import {
                     input.value !== "servicos";
 
             }
+if (serviceNicheGroup) {
 
+    serviceNicheGroup.hidden =
+        input.value !== "servicos";
+
+}
+
+if (input.value !== "servicos") {
+
+    document.querySelectorAll(
+        'input[name="serviceNiche"]'
+    ).forEach(radio => radio.checked = false);
+
+    data.niche = "";
+
+}
+            
             clearError("error3");
 
             initializeIcons();
@@ -577,37 +596,63 @@ import {
        ETAPA 4 — DADOS DA EMPRESA
     ===================================================== */
 
-    document.getElementById("next4")?.addEventListener("click", () => {
+   document.getElementById("next4")?.addEventListener("click", () => {
 
-        clearError("error4");
+    clearError("error4");
 
-        const company = getValue("company");
+    const company = getValue("company");
 
+    if (!company) {
 
-        if (!company) {
+        showError(
+            "error4",
+            "Informe o nome da sua empresa."
+        );
+
+        document.getElementById("company")?.focus();
+
+        return;
+
+    }
+
+    let selectedNiche = null;
+
+    if (data.system === "servicos") {
+
+        selectedNiche = document.querySelector(
+            'input[name="serviceNiche"]:checked'
+        );
+
+        if (!selectedNiche) {
 
             showError(
                 "error4",
-                "Informe o nome da sua empresa."
+                "Selecione o nicho da sua empresa."
             );
-
-            document.getElementById("company")?.focus();
 
             return;
 
         }
 
+        data.niche = selectedNiche.value;
 
-        data.company = company;
+    } else {
 
-updateSummary();
+        data.niche = "";
 
-atualizarCheckout();
+    }
 
-atualizarPix();
+    data.company = company;
 
-showStep(5);
-    });
+    updateSummary();
+
+    atualizarCheckout();
+
+    atualizarPix();
+
+    showStep(5);
+
+});
 
 
     /* =====================================================
@@ -920,7 +965,7 @@ function atualizarPix() {
             system: data.system,
 
             company: data.company,
-
+            niche: data.niche,
             terms: data.terms
 
         }),
@@ -932,7 +977,9 @@ function atualizarPix() {
         getSistema: () => data.system,
 
         getEmpresa: () => data.company,
-
+        
+        getNicho: () => data.niche,
+        
         getFormaPagamento: () => paymentMethod
 
     };
