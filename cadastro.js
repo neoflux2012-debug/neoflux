@@ -8,9 +8,11 @@ import {
 
 
 (async () => {
+
     "use strict";
 
     await firebaseReady;
+
 
     /* =====================================================
        CONFIGURAÇÕES
@@ -28,6 +30,11 @@ import {
 
     const progress = document.getElementById("progress");
 
+
+    /* =====================================================
+       DADOS DO CADASTRO
+    ===================================================== */
+
     const data = {
         plan: "",
         planPrice: null,
@@ -35,13 +42,16 @@ import {
         name: "",
         email: "",
         phone: "",
-        password: "",
         system: "",
         company: "",
         terms: false
     };
 
+    let configuracaoPrecos = {};
+
     let pricesLoaded = false;
+
+    let paymentMethod = "pix";
 
 
     /* =====================================================
@@ -51,15 +61,20 @@ import {
     const getValue = id =>
         document.getElementById(id)?.value.trim() || "";
 
+
     const showError = (id, message) => {
+
         const element = document.getElementById(id);
 
         if (element) {
             element.textContent = message;
         }
+
     };
 
+
     const clearError = id => showError(id, "");
+
 
     const moeda = valor =>
         Number(valor).toLocaleString("pt-BR", {
@@ -87,6 +102,7 @@ import {
         }
 
         const normal = Number(config.normal);
+
         const promocional = Number(config.promocional);
 
         if (
@@ -103,14 +119,16 @@ import {
             return false;
         }
 
-        // Data local no formato AAAA-MM-DD
+        const agora = new Date();
+
         const hoje = [
-            new Date().getFullYear(),
-            String(new Date().getMonth() + 1).padStart(2, "0"),
-            String(new Date().getDate()).padStart(2, "0")
+            agora.getFullYear(),
+            String(agora.getMonth() + 1).padStart(2, "0"),
+            String(agora.getDate()).padStart(2, "0")
         ].join("-");
 
         return hoje >= config.inicio && hoje <= config.fim;
+
     }
 
 
@@ -153,6 +171,8 @@ import {
 
         const preco = obterPrecoAtual(config);
 
+        elemento.replaceChildren();
+
         if (!preco) {
 
             elemento.textContent = "Preço indisponível";
@@ -167,22 +187,33 @@ import {
                 : "na primeira mensalidade"
             : "por mês";
 
+
         if (preco.promocional) {
 
-            elemento.innerHTML = `
-                <del>${moeda(preco.normal)}</del>
-                <strong>${moeda(preco.valor)}</strong>
-                <small>${periodo}</small>
-            `;
+            const antigo = document.createElement("del");
 
-        } else {
+            antigo.textContent = moeda(preco.normal);
 
-            elemento.innerHTML = `
-                <strong>${moeda(preco.valor)}</strong>
-                <small>${periodo}</small>
-            `;
+            elemento.appendChild(antigo);
 
         }
+
+        const valor = document.createElement("strong");
+
+        valor.textContent = moeda(preco.valor);
+
+        const descricao = document.createElement("small");
+
+        descricao.textContent = periodo;
+
+        elemento.append(valor, descricao);
+
+    }
+
+
+    function obterConfiguracaoPlano(id) {
+
+        return configuracaoPrecos.planos?.[id] || null;
 
     }
 
@@ -203,23 +234,22 @@ import {
 
             }
 
-            const configuracao = snapshot.data();
+            configuracaoPrecos = snapshot.data();
 
             ids.forEach(id => {
 
-                const preco = configuracao.planos?.[id];
-
-                exibirPreco(id, preco);
+                exibirPreco(
+                    id,
+                    obterConfiguracaoPlano(id)
+                );
 
             });
 
             pricesLoaded = ids.every(id => {
 
-                const preco = obterPrecoAtual(
-                    configuracao.planos?.[id]
-                );
-
-                return preco !== null;
+                return obterPrecoAtual(
+                    obterConfiguracaoPlano(id)
+                ) !== null;
 
             });
 
@@ -229,14 +259,19 @@ import {
 
         } catch (error) {
 
-            console.error("Erro ao carregar preços:", error);
+            console.error(
+                "Erro ao carregar preços:",
+                error
+            );
+
+            configuracaoPrecos = {};
 
             ids.forEach(id => {
 
                 const elemento = document.getElementById(`price-${id}`);
 
                 if (elemento) {
-                    elemento.textContent = "Consulte nossos preços";
+                    elemento.textContent = "Preço indisponível";
                 }
 
             });
@@ -252,6 +287,15 @@ import {
        NAVEGAÇÃO ENTRE ETAPAS
     ===================================================== */
 
+    function initializeIcons() {
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
+    }
+
+
     function showStep(number) {
 
         steps.forEach(step => {
@@ -263,6 +307,7 @@ import {
 
         });
 
+
         labels.forEach(label => {
 
             label.classList.toggle(
@@ -272,11 +317,13 @@ import {
 
         });
 
+
         if (progress) {
 
             progress.style.width = `${number * 20}%`;
 
         }
+
 
         window.scrollTo({
             top: 0,
@@ -292,26 +339,32 @@ import {
        ETAPA 1 — SELEÇÃO DO PLANO
     ===================================================== */
 
-    document.getElementById("next1")?.addEventListener("click", () => {
+    document.getElementById("next1")?.addEventListener("click", async () => {
 
         clearError("error1");
 
         if (!pricesLoaded) {
 
-            showError(
-                "error1",
-                "Não foi possível carregar os preços. Tente novamente em instantes."
-            );
+            await carregarPrecos();
 
-            carregarPrecos();
+            if (!pricesLoaded) {
 
-            return;
+                showError(
+                    "error1",
+                    "Não foi possível carregar os preços. Tente novamente."
+                );
+
+                return;
+
+            }
 
         }
+
 
         const selected = document.querySelector(
             'input[name="plan"]:checked'
         );
+
 
         if (!selected) {
 
@@ -324,9 +377,11 @@ import {
 
         }
 
+
         const planConfig = obterConfiguracaoPlano(selected.value);
 
         const preco = obterPrecoAtual(planConfig);
+
 
         if (!preco) {
 
@@ -339,6 +394,7 @@ import {
 
         }
 
+
         data.plan = selected.value;
 
         data.planPrice = preco.valor;
@@ -347,19 +403,10 @@ import {
             ? preco.aplicacao
             : "recorrente";
 
+
         showStep(2);
 
     });
-
-
-    let configuracaoPrecos = {};
-
-
-    function obterConfiguracaoPlano(id) {
-
-        return configuracaoPrecos.planos?.[id] || null;
-
-    }
 
 
     /* =====================================================
@@ -388,7 +435,10 @@ import {
 
         if (!name) {
 
-            showError("error2", "Informe seu nome completo.");
+            showError(
+                "error2",
+                "Informe seu nome completo."
+            );
 
             document.getElementById("name")?.focus();
 
@@ -399,7 +449,10 @@ import {
 
         if (!emailValid) {
 
-            showError("error2", "Digite um e-mail válido.");
+            showError(
+                "error2",
+                "Digite um e-mail válido."
+            );
 
             document.getElementById("email")?.focus();
 
@@ -453,8 +506,6 @@ import {
         data.email = email;
 
         data.phone = phone;
-
-        data.password = password;
 
         data.terms = true;
 
@@ -551,13 +602,15 @@ import {
 
         updateSummary();
 
+        atualizarCheckout();
+
         showStep(5);
 
     });
 
 
     /* =====================================================
-       ETAPA 5 — RESUMO
+       ETAPA 5 — RESUMO DA CONTRATAÇÃO
     ===================================================== */
 
     function updateSummary() {
@@ -606,6 +659,128 @@ import {
 
 
     /* =====================================================
+       NEO PAY — VALOR DO CHECKOUT
+    ===================================================== */
+
+    function atualizarCheckout() {
+
+        const total = document.getElementById("checkoutTotal");
+
+        const periodo = document.getElementById("checkoutPeriod");
+
+
+        if (total) {
+
+            total.textContent =
+                data.planPrice !== null
+                    ? moeda(data.planPrice)
+                    : "—";
+
+        }
+
+
+        if (periodo) {
+
+            if (data.planPriceType === "primeira_mensalidade") {
+
+                periodo.textContent =
+                    "Valor promocional na primeira mensalidade";
+
+            } else if (data.planPriceType === "recorrente") {
+
+                periodo.textContent =
+                    "Valor da mensalidade";
+
+            } else {
+
+                periodo.textContent =
+                    "Conforme plano escolhido";
+
+            }
+
+        }
+
+    }
+
+
+    /* =====================================================
+       NEO PAY — SELEÇÃO DE PAGAMENTO
+    ===================================================== */
+
+    const paymentPix =
+        document.getElementById("paymentPix");
+
+    const paymentCard =
+        document.getElementById("paymentCard");
+
+    const pixPanel =
+        document.getElementById("pixPanel");
+
+    const cardPanel =
+        document.getElementById("cardPanel");
+
+
+    function atualizarFormaPagamento() {
+
+        const selecionado = document.querySelector(
+            'input[name="paymentMethod"]:checked'
+        );
+
+        if (!selecionado) return;
+
+        paymentMethod = selecionado.value;
+
+        if (pixPanel) {
+            pixPanel.hidden = paymentMethod !== "pix";
+        }
+
+        if (cardPanel) {
+            cardPanel.hidden = paymentMethod !== "card";
+        }
+
+        clearError("error5");
+
+        initializeIcons();
+
+    }
+
+
+    paymentPix?.addEventListener(
+        "change",
+        atualizarFormaPagamento
+    );
+
+    paymentCard?.addEventListener(
+        "change",
+        atualizarFormaPagamento
+    );
+
+
+    /* =====================================================
+       NEO PAY — SEGURANÇA
+    ===================================================== */
+
+    // Neste momento o checkout está em modo de desenvolvimento.
+    // Nenhuma cobrança real será criada.
+    // A confirmação real dependerá de um backend seguro
+    // e da integração com um provedor de pagamentos.
+
+
+    const finishButton =
+        document.getElementById("finishRegistration");
+
+
+    if (finishButton) {
+
+        finishButton.disabled = true;
+
+        finishButton.textContent =
+            "Pagamento em configuração";
+
+    }
+
+
+    /* =====================================================
        VOLTAR ETAPAS
     ===================================================== */
 
@@ -624,7 +799,7 @@ import {
 
 
     /* =====================================================
-       RESUMO DAS ESCOLHAS
+       DADOS PÚBLICOS DO CADASTRO
     ===================================================== */
 
     window.NeoFluxCadastro = {
@@ -657,7 +832,9 @@ import {
 
         getSistema: () => data.system,
 
-        getEmpresa: () => data.company
+        getEmpresa: () => data.company,
+
+        getFormaPagamento: () => paymentMethod
 
     };
 
@@ -676,45 +853,18 @@ import {
 
 
     /* =====================================================
-       ÍCONES
-    ===================================================== */
-
-    function initializeIcons() {
-
-        if (window.lucide) {
-
-            window.lucide.createIcons();
-
-        }
-
-    }
-
-
-    /* =====================================================
        INICIALIZAÇÃO
     ===================================================== */
 
-    const yearElement = document.getElementById("year");
-
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-    }
-
-
-    // Busca os preços atuais no Firebase
-    const snapshot = await getDoc(PRECOS_DOC);
-
-    if (snapshot.exists()) {
-
-        configuracaoPrecos = snapshot.data();
-
-    }
-
     await carregarPrecos();
+
+    atualizarFormaPagamento();
 
     initializeIcons();
 
 
-    console.info("Neo Flux Cadastro inicializado.");
+    console.info(
+        "Neo Flux Cadastro e Neo Pay inicializados."
+    );
 
 })();
