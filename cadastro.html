@@ -570,16 +570,49 @@
 
 <!-- ETAPA 5: NEO PAY -->
 
-<section class="step" data-step="5">
+<div class="payment-panel" id="pixPanel">
+    <h3>Pagamento via PIX</h3>
 
-    <small>ETAPA 05</small>
-
-    <h2>Finalize sua contratação</h2>
-
-    <p class="muted">
-        Confira suas escolhas e selecione a forma de pagamento.
+    <p>
+        Escaneie o QR Code ou copie o código Pix para pagar
+        o valor exibido no resumo da contratação.
     </p>
 
+    <div class="pix-demo">
+        <div
+            id="pixQrCode"
+            class="pix-qr-placeholder"
+            aria-label="QR Code Pix">
+        </div>
+
+        <strong>Pix para Jorge Guilherme Araújo Do Valle</strong>
+
+        <p id="pixAmountLabel">
+            O valor será atualizado conforme o plano escolhido.
+        </p>
+
+        <textarea
+            id="pixCode"
+            class="pix-code"
+            readonly
+            rows="4"
+            aria-label="Pix copia e cola">
+        </textarea>
+
+        <button
+            type="button"
+            class="secondary"
+            id="copyPixCode">
+            Copiar código Pix
+        </button>
+
+        <p id="pixStatus" role="status" aria-live="polite"></p>
+
+        <span class="payment-demo-label">
+            PIX — CONFIRMAÇÃO MANUAL
+        </span>
+    </div>
+</div>
     <!-- RESUMO DA CONTRATAÇÃO -->
 
     <div class="summary">
@@ -819,7 +852,7 @@
 </section>
 
 
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module" src="cadastro.js"></script>
 
 </body>
