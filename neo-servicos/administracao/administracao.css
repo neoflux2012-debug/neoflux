@@ -1,0 +1,677 @@
+
+/* =====================================
+   NEO ADMINISTRAÇÃO
+   IDENTIDADE VISUAL
+===================================== */
+
+:root {
+    --primary: #6134A0;
+    --primary-dark: #40206D;
+    --primary-light: #8A60C7;
+    --background: #F5F5F9;
+    --white: #FFFFFF;
+    --text: #292333;
+    --muted: #85808D;
+    --border: #EAE7EF;
+    --sidebar-width: 300px;
+    --shadow: 0 5px 18px rgba(35, 20, 55, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+/* =====================================
+   ESTRUTURA PRINCIPAL
+===================================== */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =====================================
+   MENU LATERAL
+===================================== */
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+/* LOGO */
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 4px 10px 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo-icon {
+    width: 49px;
+    height: 49px;
+    background: linear-gradient(135deg, var(--primary), #8C55C9);
+    color: white;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 12px rgba(97, 52, 160, 0.2);
+}
+
+.logo-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.logo-text h2 {
+    color: var(--primary-dark);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo-text span {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+}
+
+/* EMPRESA */
+
+.company-box {
+    margin: 23px 3px 28px;
+    padding: 17px;
+    border-radius: 15px;
+    background: #F7F3FB;
+    border: 1px solid #EEE7F7;
+}
+
+.section-label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    color: var(--muted);
+    margin-bottom: 9px;
+    font-weight: 700;
+}
+
+.company-box h3 {
+    font-size: 14px;
+    color: var(--primary-dark);
+}
+
+/* NAVEGAÇÃO */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.menu-title {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #96909E;
+    padding: 0 12px 8px;
+    font-weight: 700;
+}
+
+.menu-item {
+    width: 100%;
+    min-height: 49px;
+    padding: 0 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: transparent;
+    color: #686371;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    transition: 0.2s ease;
+}
+
+.menu-item svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.9;
+}
+
+.menu-item:hover {
+    background: #F5F0FA;
+    color: var(--primary);
+}
+
+.menu-item.active {
+    background: linear-gradient(110deg, var(--primary-dark), #7442AD);
+    color: white;
+    box-shadow: 0 5px 12px rgba(97, 52, 160, 0.2);
+}
+
+/* PLANO */
+
+.plan-box {
+    margin-top: auto;
+    padding: 17px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #F8F4FC, #F0EAF8);
+    border: 1px solid #E9DFF4;
+}
+
+.plan-box h3 {
+    font-size: 19px;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+}
+
+.plan-box p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* =====================================
+   CONTEÚDO PRINCIPAL
+===================================== */
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+}
+
+/* =====================================
+   BARRA SUPERIOR
+===================================== */
+
+.topbar {
+    height: 100px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.system-name {
+    color: var(--primary);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.page-heading h1 {
+    font-size: 24px;
+    margin-top: 6px;
+    color: var(--text);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.notification-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #F7F3FB;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 47px;
+    height: 47px;
+    border-radius: 14px;
+    background: #F7F3FB;
+    border: 1px solid #EAE1F2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user-info strong {
+    font-size: 13px;
+}
+
+.user-info span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =====================================
+   ÁREA DAS PÁGINAS
+===================================== */
+
+.page-content {
+    padding: 35px 40px;
+}
+
+.page {
+    display: none;
+    animation: pageFade 0.25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   BANNER DE BOAS-VINDAS
+===================================== */
+
+.welcome-banner {
+    min-height: 210px;
+    padding: 35px 42px;
+    border-radius: 24px;
+    background: linear-gradient(110deg, #40206D, #7844B3);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 12px 28px rgba(64, 32, 109, 0.15);
+    margin-bottom: 28px;
+}
+
+.welcome-content span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #E5D5F7;
+}
+
+.welcome-content h2 {
+    font-size: 30px;
+    margin: 15px 0 10px;
+    letter-spacing: -0.8px;
+}
+
+.welcome-content p {
+    color: #E9DDF5;
+    font-size: 14px;
+}
+
+.welcome-icon {
+    width: 115px;
+    height: 115px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-icon svg {
+    width: 45px;
+    height: 45px;
+}
+
+/* =====================================
+   CARDS DO DASHBOARD
+===================================== */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 27px;
+}
+
+.dashboard-card {
+    background: var(--white);
+    min-height: 135px;
+    padding: 25px 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    box-shadow: var(--shadow);
+    transition: 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(35, 20, 55, 0.09);
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #F5F0FA;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-info span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.card-info h2 {
+    font-size: 23px;
+    color: var(--text);
+}
+
+/* =====================================
+   PAINÉIS INFERIORES
+===================================== */
+
+.dashboard-bottom {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 22px;
+}
+
+.dashboard-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 27px;
+    min-height: 155px;
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    margin-bottom: 12px;
+}
+
+.panel-heading h3 {
+    font-size: 17px;
+    color: var(--text);
+}
+
+.dashboard-panel p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* ACESSO RÁPIDO */
+
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.quick-access-grid button {
+    background: #F8F5FB;
+    color: var(--primary-dark);
+    border: 1px solid #EEE7F5;
+    padding: 13px 10px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.quick-access-grid button:hover {
+    background: #EFE6F8;
+}
+
+.quick-access-grid svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* =====================================
+   MÓDULOS
+===================================== */
+
+.module-header {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.module-header h2 {
+    color: var(--primary-dark);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.module-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   BOTÃO NEO WAVE
+===================================== */
+
+.neo-wave-button {
+    position: fixed;
+    bottom: 25px;
+    right: 28px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 21px;
+    border-radius: 50px;
+    color: white;
+    background: linear-gradient(110deg, #40206D, #8551C1);
+    box-shadow: 0 7px 22px rgba(64, 32, 109, 0.3);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.neo-wave-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(64, 32, 109, 0.4);
+}
+
+.neo-wave-icon {
+    display: flex;
+    align-items: center;
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 1150px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-bottom {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    :root {
+        --sidebar-width: 235px;
+    }
+
+    .sidebar {
+        padding: 20px 14px;
+    }
+
+    .topbar {
+        padding: 0 22px;
+    }
+
+    .page-content {
+        padding: 25px 22px;
+    }
+
+    .welcome-content h2 {
+        font-size: 24px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 75px;
+        padding: 20px 9px;
+    }
+
+    .sidebar-logo {
+        justify-content: center;
+        padding: 0 0 22px;
+    }
+
+    .logo-text,
+    .company-box,
+    .menu-title,
+    .menu-item span,
+    .plan-box {
+        display: none;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .main-content {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+    }
+
+    .topbar {
+        height: 82px;
+        padding: 0 14px;
+    }
+
+    .page-heading h1 {
+        font-size: 19px;
+    }
+
+    .user-info {
+        display: none;
+    }
+
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .page-content {
+        padding: 18px 13px;
+    }
+
+    .welcome-banner {
+        min-height: 170px;
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .welcome-content h2 {
+        font-size: 21px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .dashboard-card {
+        min-height: 100px;
+        padding: 18px;
+    }
+
+    .dashboard-panel {
+        padding: 20px;
+    }
+
+    .quick-access-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .neo-wave-button {
+        right: 14px;
+        bottom: 15px;
+    }
+
+}
