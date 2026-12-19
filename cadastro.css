@@ -1442,3 +1442,72 @@ footer {
         height: 150px;
     }
 }
+
+/* AJUSTE DOS CARTÕES DE NICHOS */
+
+#serviceNicheGroup .niches-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin-top: 18px;
+}
+
+#serviceNicheGroup .niche-card {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    min-height: 72px;
+    padding: 16px 42px 16px 17px;
+    margin: 0 !important;
+    border: 1px solid #39344f;
+    border-radius: 14px;
+    background: #111122;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+#serviceNicheGroup .niche-card input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+#serviceNicheGroup .niche-card span {
+    color: #e5e0f5;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+#serviceNicheGroup .niche-card::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    width: 17px;
+    height: 17px;
+    border: 1px solid #77708f;
+    border-radius: 50%;
+}
+
+#serviceNicheGroup .niche-card:has(input:checked) {
+    border-color: #a78bfa;
+    background: linear-gradient(135deg, #302052, #192746);
+    box-shadow: 0 0 0 2px #8b5cf633;
+}
+
+#serviceNicheGroup .niche-card:has(input:checked)::after {
+    border: 5px solid #a78bfa;
+    background: #fff;
+}
+
+#serviceNicheGroup .niche-card:hover {
+    border-color: #9875ff;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 520px) {
+    #serviceNicheGroup .niches-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
