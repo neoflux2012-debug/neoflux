@@ -1013,3 +1013,675 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("Neo Administração iniciado com sucesso!");
 
 });
+
+/* =====================================================
+   NEO FINANCEIRO — NAVEGAÇÃO E FUNCIONALIDADES
+   Complemento do sistema financeiro novo.
+===================================================== */
+
+/* ---------- 1. RECUPERAR DADOS SALVOS ---------- */
+
+const FINANCE_STORAGE_KEY = "neoFinanceTransactions";
+
+try {
+    const savedFinance = localStorage.getItem(FINANCE_STORAGE_KEY);
+
+    if (savedFinance) {
+        const parsedFinance = JSON.parse(savedFinance);
+
+        if (Array.isArray(parsedFinance)) {
+            financeTransactions = parsedFinance;
+        }
+    }
+} catch (error) {
+    console.error("Erro ao recuperar dados financeiros:", error);
+}
+
+
+/* ---------- 2. NAVEGAÇÃO DAS ABAS ---------- */
+
+function openFinanceTab(tabName) {
+
+    const views = document.querySelectorAll(
+        "#financeiro .finance-view"
+    );
+
+    const buttons = document.querySelectorAll(
+        "#financeiro [data-finance-tab]"
+    );
+
+    const selectedView = document.getElementById(
+        "financeView" + tabName.charAt(0).toUpperCase() + tabName.slice(1)
+    );
+
+    if (!selectedView) {
+        console.warn("Área financeira não encontrada:", tabName);
+        return;
+    }
+
+    views.forEach(view => view.classList.remove("active"));
+
+    selectedView.classList.add("active");
+
+    buttons.forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.financeTab === tabName
+        );
+    });
+
+    if (tabName === "movimentacoes") {
+        renderFinanceMovementTable();
+    }
+
+    if (tabName === "pagar") {
+        renderFinancePayableTable();
+    }
+
+    if (tabName === "receber") {
+        renderFinanceReceivableTable();
+    }
+
+    if (tabName === "fluxo") {
+        renderFinanceCashFlow();
+    }
+
+    if (tabName === "relatorios") {
+        renderFinanceChart();
+    }
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+}
+
+
+/* ---------- 3. CLIQUES NAS ABAS E CARDS ---------- */
+
+document.addEventListener("click", event => {
+
+    const tabButton = event.target.closest(
+        "#financeiro [data-finance-tab]"
+    );
+
+    if (tabButton) {
+        openFinanceTab(tabButton.dataset.financeTab);
+        return;
+    }
+
+    const actionButton = event.target.closest(
+        "#financeiro [data-finance-action]"
+    );
+
+    if (actionButton) {
+
+        const action = actionButton.dataset.financeAction;
+
+        if (action === "entrada") {
+            openFinanceModal("entrada");
+        }
+
+        if (action === "saida" || action === "despesa") {
+            openFinanceModal("saida");
+        }
+
+        if (action === "receber") {
+            openFinanceModal("entrada");
+
+            if (transactionStatus) {
+                transactionStatus.value = "pendente";
+            }
+        }
+
+        return;
+    }
+
+});
+
+
+/* ---------- 4. BOTÃO NOVA MOVIMENTAÇÃO ---------- */
+
+const newMovementButton =
+    document.getElementById("newMovementButton");
+
+if (newMovementButton) {
+    newMovementButton.addEventListener("click", () => {
+        openFinanceModal("entrada");
+    });
+}
+
+
+/* ---------- 5. SALVAR DADOS ---------- */
+
+function saveFinanceTransactions() {
+
+    try {
+        localStorage.setItem(
+            FINANCE_STORAGE_KEY,
+            JSON.stringify(financeTransactions)
+        );
+    } catch (error) {
+        console.error("Erro ao salvar movimentações:", error);
+
+        showNotification(
+            "Não foi possível salvar os dados neste navegador."
+        );
+    }
+}
+
+
+/* ---------- 6. FUNÇÃO AUXILIAR PARA TABELAS ---------- */
+
+function getFinanceStatusLabel(item) {
+
+    if (item.status === "pago") {
+        return item.type === "entrada" ? "Recebido" : "Pago";
+    }
+
+    return "Pendente";
+}
+
+function getFinanceTableRow(item, columns) {
+
+    const date = new Date(
+        item.date + "T12:00:00"
+    ).toLocaleDateString("pt-BR");
+
+    const status = getFinanceStatusLabel(item);
+
+    return `
+        <tr>
+            ${columns(item, date, status)}
+        </tr>
+    `;
+}
+
+
+/* ---------- 7. TABELA DE MOVIMENTAÇÕES ---------- */
+
+function renderFinanceMovementTable() {
+
+    const tbody = document.getElementById(
+        "financeMovementTable"
+    );
+
+    if (!tbody) return;
+
+    const transactions = getFilteredTransactions();
+
+    if (!transactions.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="finance-empty">
+                    Nenhuma movimentação encontrada.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = transactions.map(item => {
+
+        return getFinanceTableRow(item, (item, date, status) => `
+            <td>${escapeHTML(item.description)}</td>
+            <td>${escapeHTML(item.category)}</td>
+            <td>${date}</td>
+            <td>${escapeHTML(item.origin || "Manual")}</td>
+            <td>${formatMoney(item.amount)}</td>
+            <td>
+                <span class="status ${item.status}">
+                    ${status}
+                </span>
+            </td>
+        `);
+
+    }).join("");
+}
+
+
+/* ---------- 8. CONTAS A PAGAR ---------- */
+
+function renderFinancePayableTable() {
+
+    const tbody = document.getElementById(
+        "financePayableTable"
+    );
+
+    if (!tbody) return;
+
+    const expenses = financeTransactions
+        .filter(item => item.type === "saida");
+
+    if (!expenses.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="finance-empty">
+                    Nenhuma conta cadastrada.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = expenses
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .map(item => {
+
+            return getFinanceTableRow(item, (item, date, status) => `
+                <td>${escapeHTML(item.description)}</td>
+                <td>${escapeHTML(item.category)}</td>
+                <td>${date}</td>
+                <td>${formatMoney(item.amount)}</td>
+                <td>
+                    <span class="status ${item.status}">
+                        ${status}
+                    </span>
+                </td>
+                <td>
+                    ${item.status === "pendente"
+                        ? `<button type="button"
+                            class="btn-success"
+                            data-finance-mark-paid="${item.id}">
+                            Marcar como paga
+                           </button>`
+                        : "—"}
+                </td>
+            `);
+
+        }).join("");
+}
+
+
+/* ---------- 9. CONTAS A RECEBER ---------- */
+
+function renderFinanceReceivableTable() {
+
+    const tbody = document.getElementById(
+        "financeReceivableTable"
+    );
+
+    if (!tbody) return;
+
+    const income = financeTransactions
+        .filter(item => item.type === "entrada");
+
+    if (!income.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="finance-empty">
+                    Nenhum recebimento cadastrado.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = income
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .map(item => {
+
+            return getFinanceTableRow(item, (item, date, status) => `
+                <td>${escapeHTML(item.description)}</td>
+                <td>${escapeHTML(item.category)}</td>
+                <td>${date}</td>
+                <td>${formatMoney(item.amount)}</td>
+                <td>${item.status === "pendente"
+                    ? formatMoney(item.amount)
+                    : formatMoney(0)}</td>
+                <td>
+                    <span class="status ${item.status}">
+                        ${status}
+                    </span>
+                    ${item.status === "pendente"
+                        ? `<button type="button"
+                            class="btn-success"
+                            data-finance-mark-paid="${item.id}">
+                            Receber
+                           </button>`
+                        : ""}
+                </td>
+            `);
+
+        }).join("");
+}
+
+
+/* ---------- 10. MARCAR CONTA COMO PAGA OU RECEBIDA ---------- */
+
+document.addEventListener("click", event => {
+
+    const button = event.target.closest(
+        "[data-finance-mark-paid]"
+    );
+
+    if (!button) return;
+
+    const transaction = financeTransactions.find(
+        item => item.id === button.dataset.financeMarkPaid
+    );
+
+    if (!transaction) return;
+
+    transaction.status = "pago";
+
+    saveFinanceTransactions();
+
+    updateFinanceDashboard();
+
+    renderFinanceMovementTable();
+    renderFinancePayableTable();
+    renderFinanceReceivableTable();
+    renderFinanceCashFlow();
+
+    showNotification("Pagamento atualizado com sucesso!");
+});
+
+
+/* ---------- 11. FLUXO DE CAIXA ---------- */
+
+function renderFinanceCashFlow() {
+
+    const tbody = document.getElementById(
+        "financeCashFlowTable"
+    );
+
+    if (!tbody) return;
+
+    const transactions = financeTransactions
+        .filter(item => item.status === "pago")
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+    let balance = 0;
+    let totalIncome = 0;
+    let totalExpenses = 0;
+
+    if (!transactions.length) {
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="finance-empty">
+                    Nenhuma movimentação encontrada.
+                </td>
+            </tr>
+        `;
+
+    } else {
+
+        tbody.innerHTML = transactions.map(item => {
+
+            let income = 0;
+            let expense = 0;
+
+            if (item.type === "entrada") {
+                income = item.amount;
+                totalIncome += income;
+            } else {
+                expense = item.amount;
+                totalExpenses += expense;
+            }
+
+            balance += income - expense;
+
+            const date = new Date(
+                item.date + "T12:00:00"
+            ).toLocaleDateString("pt-BR");
+
+            return `
+                <tr>
+                    <td>${date}</td>
+                    <td>${escapeHTML(item.description)}</td>
+                    <td>${income ? formatMoney(income) : "—"}</td>
+                    <td>${expense ? formatMoney(expense) : "—"}</td>
+                    <td>${formatMoney(balance)}</td>
+                </tr>
+            `;
+
+        }).join("");
+    }
+
+    const opening = document.getElementById(
+        "financeOpeningBalance"
+    );
+
+    const cashIn = document.getElementById("financeCashIn");
+    const cashOut = document.getElementById("financeCashOut");
+    const closing = document.getElementById("financeClosingBalance");
+
+    if (opening) opening.textContent = formatMoney(0);
+    if (cashIn) cashIn.textContent = formatMoney(totalIncome);
+    if (cashOut) cashOut.textContent = formatMoney(totalExpenses);
+    if (closing) closing.textContent = formatMoney(balance);
+}
+
+
+/* ---------- 12. ATUALIZAR CONTAS E RECEBIMENTOS ---------- */
+
+function updateFinanceExtraSummary() {
+
+    const expenses = financeTransactions.filter(
+        item => item.type === "saida"
+    );
+
+    const income = financeTransactions.filter(
+        item => item.type === "entrada"
+    );
+
+    const pendingExpenses = expenses
+        .filter(item => item.status === "pendente")
+        .reduce((total, item) => total + item.amount, 0);
+
+    const pendingIncome = income
+        .filter(item => item.status === "pendente")
+        .reduce((total, item) => total + item.amount, 0);
+
+    const paidExpenses = expenses
+        .filter(item => item.status === "pago")
+        .reduce((total, item) => total + item.amount, 0);
+
+    const receivedIncome = income
+        .filter(item => item.status === "pago")
+        .reduce((total, item) => total + item.amount, 0);
+
+    const values = {
+        financeAccountsPayable: pendingExpenses,
+        financeAccountsReceivable: pendingIncome,
+        financePaidExpenses: paidExpenses,
+        financeReceivedMonth: receivedIncome
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = formatMoney(value);
+        }
+    });
+}
+
+
+/* ---------- 13. ALERTAS FINANCEIROS ---------- */
+
+function renderFinanceAlerts() {
+
+    const container = document.getElementById("financeAlerts");
+
+    if (!container) return;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const overdue = financeTransactions.filter(item => {
+
+        if (item.status !== "pendente") return false;
+
+        const dueDate = new Date(item.date + "T00:00:00");
+
+        return dueDate < today;
+    });
+
+    if (!overdue.length) {
+
+        container.innerHTML = `
+            <div class="finance-empty-state">
+                <i data-lucide="bell-ring"></i>
+                <p>Nenhum alerta financeiro no momento.</p>
+            </div>
+        `;
+
+    } else {
+
+        container.innerHTML = overdue.slice(0, 5).map(item => `
+            <div class="finance-alert-item">
+                <strong>${escapeHTML(item.description)}</strong>
+                <span>${formatMoney(item.amount)}</span>
+                <small>
+                    ${item.type === "entrada"
+                        ? "Recebimento atrasado"
+                        : "Conta vencida"}
+                </small>
+            </div>
+        `).join("");
+    }
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+}
+
+
+/* ---------- 14. ATUALIZAÇÃO COMPLETA DO DASHBOARD ---------- */
+
+/*
+   Esta versão substitui a função antiga.
+   Também salva os registros e atualiza as novas tabelas.
+*/
+
+function updateFinanceDashboard() {
+
+    saveFinanceTransactions();
+
+    updatePlanFeatures();
+
+    updateFinanceSummary();
+
+    updateFinanceTable();
+
+    updateFinanceExtraSummary();
+
+    renderFinanceChart();
+
+    renderFinanceMovementTable();
+
+    renderFinancePayableTable();
+
+    renderFinanceReceivableTable();
+
+    renderFinanceCashFlow();
+
+    renderFinanceAlerts();
+}
+
+
+/* ---------- 15. FILTROS ---------- */
+
+const financeSearch = document.getElementById("financeSearch");
+
+if (financeSearch) {
+
+    financeSearch.addEventListener("input", () => {
+
+        const search = financeSearch.value
+            .trim()
+            .toLowerCase();
+
+        const tbody = document.getElementById(
+            "financeMovementTable"
+        );
+
+        if (!tbody) return;
+
+        const transactions = getFilteredTransactions()
+            .filter(item =>
+                item.description.toLowerCase().includes(search) ||
+                item.category.toLowerCase().includes(search)
+            );
+
+        if (!transactions.length) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="finance-empty">
+                        Nenhum resultado encontrado.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = transactions.map(item => {
+
+            return getFinanceTableRow(item, (item, date, status) => `
+                <td>${escapeHTML(item.description)}</td>
+                <td>${escapeHTML(item.category)}</td>
+                <td>${date}</td>
+                <td>${escapeHTML(item.origin || "Manual")}</td>
+                <td>${formatMoney(item.amount)}</td>
+                <td>
+                    <span class="status ${item.status}">
+                        ${status}
+                    </span>
+                </td>
+            `);
+
+        }).join("");
+    });
+}
+
+
+/* ---------- 16. BOTÕES DE RELATÓRIOS ---------- */
+
+document.querySelectorAll("[data-finance-report]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const report = button.dataset.financeReport;
+
+        if (getCurrentPlan() === "start") {
+            showNotification(
+                "Os relatórios avançados estão disponíveis nos planos PRO e ELITE."
+            );
+            return;
+        }
+
+        if (report === "receitas") {
+            selectedFinanceChart = "bar";
+        }
+
+        if (report === "despesas") {
+            selectedFinanceChart = "pie";
+        }
+
+        if (report === "resultado") {
+            selectedFinanceChart = "line";
+        }
+
+        renderFinanceChart();
+
+        showNotification("Relatório atualizado.");
+    });
+});
+
+
+/* ---------- 17. INICIALIZAÇÃO FINAL ---------- */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    updateFinanceDashboard();
+
+    openFinanceTab("dashboard");
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+});
