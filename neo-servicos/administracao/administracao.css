@@ -2297,3 +2297,750 @@ button[disabled] {
     }
 
 }
+
+/* =====================================================
+   NEO FINANCEIRO — NOVO DESIGN PREMIUM
+   Não substituir os estilos dos outros módulos.
+===================================================== */
+
+#financeiro {
+    width: 100%;
+    min-width: 0;
+    color: var(--text);
+}
+
+#financeiro * {
+    box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+
+.neo-finance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.neo-finance-header h2 {
+    margin: 8px 0;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.neo-finance-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.neo-finance-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.neo-finance-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 16px;
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.neo-finance-filter:hover {
+    background: #F8F5FC;
+    border-color: #D9C9EB;
+}
+
+/* MENU INTERNO */
+
+.neo-finance-nav {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    margin-bottom: 27px;
+    padding: 7px;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    scrollbar-width: thin;
+}
+
+.neo-finance-nav button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-height: 41px;
+    padding: 0 15px;
+    border-radius: 9px;
+    background: transparent;
+    color: #716B79;
+    font-size: 11px;
+    font-weight: 650;
+    transition: .2s ease;
+}
+
+.neo-finance-nav button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.neo-finance-nav button:hover {
+    background: #F5F0FA;
+    color: var(--primary);
+}
+
+.neo-finance-nav button.active {
+    color: #fff;
+    background: linear-gradient(110deg, #40206D, #7844B3);
+    box-shadow: 0 4px 10px rgba(64,32,109,.17);
+}
+
+/* NAVEGAÇÃO DAS TELAS */
+
+#financeiro .finance-view {
+    display: none;
+    width: 100%;
+    animation: pageFade .22s ease;
+}
+
+#financeiro .finance-view.active {
+    display: block;
+}
+
+/* BANNER DE BOAS-VINDAS */
+
+.finance-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 145px;
+    padding: 27px 32px;
+    margin-bottom: 23px;
+    color: white;
+    border-radius: 19px;
+    background: linear-gradient(110deg, #40206D, #7844B3);
+    box-shadow: 0 9px 23px rgba(64,32,109,.14);
+}
+
+.finance-welcome span {
+    color: #E4D5F3;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.8px;
+}
+
+.finance-welcome h3 {
+    margin: 10px 0 7px;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.finance-welcome p {
+    color: #E9DDF5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.finance-welcome-icon {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 22px;
+    background: rgba(255,255,255,.12);
+}
+
+.finance-welcome-icon svg {
+    width: 35px;
+    height: 35px;
+}
+
+/* INDICADORES */
+
+.neo-finance-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 23px;
+}
+
+.neo-finance-card {
+    min-width: 0;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: .2s ease;
+}
+
+.neo-finance-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(35,20,55,.08);
+}
+
+.neo-finance-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.neo-finance-card-top > span,
+.neo-finance-card > span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 550;
+}
+
+.neo-finance-card h3 {
+    margin-bottom: 7px;
+    color: var(--text);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.neo-finance-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.neo-finance-icon,
+.shortcut-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.neo-finance-icon svg,
+.shortcut-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.neo-finance-icon.income,
+.shortcut-icon.income {
+    color: #159653;
+    background: #E8F8EF;
+}
+
+.neo-finance-icon.expense,
+.shortcut-icon.expense {
+    color: #D94B5E;
+    background: #FFF0F1;
+}
+
+.neo-finance-icon.result,
+.shortcut-icon.reports {
+    color: #7042A7;
+    background: #F1EAF9;
+}
+
+.neo-finance-icon.pending,
+.shortcut-icon.pending {
+    color: #C48619;
+    background: #FFF5E5;
+}
+
+.shortcut-icon.receive {
+    color: #159653;
+    background: #E8F8EF;
+}
+
+.shortcut-icon.flow {
+    color: #2874B9;
+    background: #EAF3FC;
+}
+
+.shortcut-icon.accounts {
+    color: #7650A5;
+    background: #F1EAF9;
+}
+
+.shortcut-icon.dre {
+    color: #BC8131;
+    background: #FFF5E5;
+}
+
+/* PAINÉIS */
+
+.neo-finance-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr);
+    gap: 18px;
+    margin-bottom: 29px;
+}
+
+.neo-finance-panel {
+    min-width: 0;
+    padding: 23px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.neo-finance-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 21px;
+}
+
+.neo-finance-panel-header h3 {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.neo-finance-panel-header p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.neo-finance-panel-header > svg {
+    width: 19px;
+    height: 19px;
+    color: var(--primary);
+}
+
+.neo-finance-panel-header select {
+    max-width: 155px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FAF9FC;
+    color: var(--text);
+    font-size: 11px;
+    outline: none;
+}
+
+/* GRÁFICOS */
+
+.neo-finance-chart {
+    position: relative;
+    width: 100%;
+    height: 285px;
+}
+
+.neo-finance-chart canvas,
+.finance-report-chart canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.finance-report-chart {
+    position: relative;
+    width: 100%;
+    height: 340px;
+}
+
+/* ALERTAS */
+
+.finance-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 150px;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.finance-empty-state svg {
+    width: 29px;
+    height: 29px;
+    color: #A18AB9;
+}
+
+.finance-empty-state p {
+    max-width: 280px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* TÍTULOS DE SEÇÃO */
+
+.neo-finance-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 28px 0 18px;
+}
+
+.neo-finance-section-heading h3 {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.neo-finance-section-heading p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* CARDS DE ACESSO */
+
+.neo-finance-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.neo-finance-shortcut {
+    position: relative;
+    min-width: 0;
+    min-height: 165px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: .2s ease;
+}
+
+.neo-finance-shortcut:hover {
+    transform: translateY(-3px);
+    border-color: #D6C3E9;
+    box-shadow: 0 10px 24px rgba(64,32,109,.09);
+    background: #FEFCFF;
+}
+
+.neo-finance-shortcut .shortcut-icon {
+    width: 42px;
+    height: 42px;
+}
+
+.neo-finance-shortcut strong {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.neo-finance-shortcut > span {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.neo-finance-shortcut .shortcut-arrow {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    width: 16px;
+    height: 16px;
+    color: #A49BAF;
+    transition: .2s ease;
+}
+
+.neo-finance-shortcut:hover .shortcut-arrow {
+    color: var(--primary);
+    transform: translate(2px, -2px);
+}
+
+/* MOVIMENTAÇÕES RECENTES */
+
+.finance-recent-panel {
+    margin-top: 5px;
+}
+
+.finance-recent-panel .neo-finance-panel-header button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: #F5F0FA;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.finance-recent-panel .neo-finance-panel-header button:hover {
+    background: #EDE3F7;
+}
+
+.finance-recent-panel .neo-finance-panel-header button svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* FILTROS E CAMPOS */
+
+#financeiro input,
+#financeiro select {
+    font-family: inherit;
+}
+
+#financeiro input:focus,
+#financeiro select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(97,52,160,.09);
+    outline: none;
+}
+
+#financeiro .finance-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 17px;
+    margin-bottom: 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+#financeiro .finance-filters input,
+#financeiro .finance-filters select {
+    min-width: 150px;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FAF9FC;
+    color: var(--text);
+    font-size: 11px;
+}
+
+#financeiro .finance-filters input[type="search"] {
+    flex: 1 1 230px;
+}
+
+/* TABELAS */
+
+#financeiro .finance-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+#financeiro .finance-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#financeiro .finance-table thead {
+    background: #F8F6FA;
+}
+
+#financeiro .finance-table th {
+    padding: 14px 15px;
+    color: #777080;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+#financeiro .finance-table td {
+    padding: 14px 15px;
+    color: #514B59;
+    font-size: 11px;
+    border-bottom: 1px solid #F0EDF3;
+    vertical-align: middle;
+}
+
+#financeiro .finance-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#financeiro .finance-table tbody tr:hover {
+    background: #FCFAFE;
+}
+
+#financeiro .finance-table .finance-empty {
+    padding: 30px !important;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* BOTÕES E ELEMENTOS DOS SUBMÓDULOS */
+
+#financeiro .finance-view > .neo-finance-section-heading {
+    margin-top: 5px;
+    margin-bottom: 20px;
+}
+
+#financeiro .finance-view > .neo-finance-summary {
+    margin-top: 15px;
+}
+
+#financeiro .finance-view > .neo-finance-panel {
+    margin-bottom: 22px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1200px) {
+    .neo-finance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .neo-finance-shortcuts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .neo-finance-dashboard-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .neo-finance-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .neo-finance-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .neo-finance-nav {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .neo-finance-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .neo-finance-header-actions {
+        width: 100%;
+    }
+
+    .neo-finance-header-actions button {
+        flex: 1;
+    }
+
+    .neo-finance-header h2 {
+        font-size: 25px;
+    }
+
+    .finance-welcome {
+        min-height: 130px;
+        padding: 21px;
+    }
+
+    .finance-welcome h3 {
+        font-size: 18px;
+    }
+
+    .finance-welcome-icon {
+        width: 53px;
+        height: 53px;
+        border-radius: 15px;
+    }
+
+    .finance-welcome-icon svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .neo-finance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .neo-finance-card {
+        padding: 15px;
+    }
+
+    .neo-finance-card h3 {
+        font-size: 17px;
+    }
+
+    .neo-finance-card-top {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 9px;
+    }
+
+    .neo-finance-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .neo-finance-shortcut {
+        min-height: 155px;
+        padding: 15px;
+    }
+
+    .neo-finance-panel {
+        padding: 17px;
+    }
+
+    .neo-finance-chart {
+        height: 245px;
+    }
+
+    .finance-report-chart {
+        height: 270px;
+    }
+
+    .neo-finance-nav button {
+        padding: 0 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .neo-finance-summary,
+    .neo-finance-shortcuts {
+        grid-template-columns: 1fr;
+    }
+
+    .neo-finance-card-top {
+        align-items: center;
+        flex-direction: row;
+    }
+
+    .neo-finance-shortcut {
+        min-height: 130px;
+    }
+}
