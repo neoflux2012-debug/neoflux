@@ -10,416 +10,847 @@
 
     <link rel="stylesheet" href="administracao.css">
 
-    <!-- Ícones -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
 
-    <div class="app-container">
+<div class="app-container">
 
-        <!-- MENU LATERAL -->
-        <aside class="sidebar">
+    <!-- =================================
+         MENU LATERAL
+    ================================== -->
 
-            <!-- LOGO -->
-            <div class="sidebar-logo">
-                <div class="logo-icon">
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                <i data-lucide="briefcase-business"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>NEO ADMIN</h2>
+                <span>GESTÃO INTELIGENTE</span>
+            </div>
+
+        </div>
+
+        <!-- EMPRESA -->
+        <div class="company-box">
+            <span class="section-label">EMPRESA</span>
+            <h3 id="companyName">Minha empresa</h3>
+        </div>
+
+        <!-- NAVEGAÇÃO -->
+        <nav class="sidebar-menu">
+
+            <div class="menu-section">
+
+                <span class="menu-title">PRINCIPAL</span>
+
+                <button class="menu-item active" data-page="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Visão geral</span>
+                </button>
+
+            </div>
+
+            <div class="menu-section">
+
+                <span class="menu-title">GESTÃO</span>
+
+                <button class="menu-item" data-page="financeiro">
+                    <i data-lucide="wallet"></i>
+                    <span>Financeiro</span>
+                </button>
+
+                <button class="menu-item" data-page="clientes">
+                    <i data-lucide="users"></i>
+                    <span>Clientes</span>
+                </button>
+
+                <button class="menu-item" data-page="fornecedores">
+                    <i data-lucide="truck"></i>
+                    <span>Fornecedores</span>
+                </button>
+
+                <button class="menu-item" data-page="servicos">
                     <i data-lucide="briefcase-business"></i>
-                </div>
+                    <span>Serviços</span>
+                </button>
 
-                <div class="logo-text">
-                    <h2>NEO ADMIN</h2>
-                    <span>GESTÃO INTELIGENTE</span>
-                </div>
-            </div>
+                <button class="menu-item" data-page="agenda">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Agenda</span>
+                </button>
 
-            <!-- EMPRESA -->
-            <div class="company-box">
-                <span class="section-label">EMPRESA</span>
-                <h3 id="companyName">Minha empresa</h3>
-            </div>
+                <button class="menu-item" data-page="estoque">
+                    <i data-lucide="package"></i>
+                    <span>Estoque</span>
+                </button>
 
-            <!-- NAVEGAÇÃO -->
-            <nav class="sidebar-menu">
+                <button class="menu-item" data-page="funcionarios">
+                    <i data-lucide="users-round"></i>
+                    <span>Funcionários</span>
+                </button>
 
-                <div class="menu-section">
+                <button class="menu-item" data-page="ponto">
+                    <i data-lucide="clock"></i>
+                    <span>Horário de Ponto</span>
+                </button>
 
-                    <span class="menu-title">PRINCIPAL</span>
-
-                    <button class="menu-item active" data-page="dashboard">
-                        <i data-lucide="layout-dashboard"></i>
-                        <span>Visão geral</span>
-                    </button>
-
-                </div>
-
-                <div class="menu-section">
-
-                    <span class="menu-title">GESTÃO</span>
-
-                    <button class="menu-item" data-page="financeiro">
-                        <i data-lucide="wallet"></i>
-                        <span>Financeiro</span>
-                    </button>
-
-                    <button class="menu-item" data-page="clientes">
-                        <i data-lucide="users"></i>
-                        <span>Clientes</span>
-                    </button>
-
-                    <button class="menu-item" data-page="fornecedores">
-                        <i data-lucide="truck"></i>
-                        <span>Fornecedores</span>
-                    </button>
-
-                    <button class="menu-item" data-page="servicos">
-                        <i data-lucide="briefcase-business"></i>
-                        <span>Serviços</span>
-                    </button>
-
-                    <button class="menu-item" data-page="agenda">
-                        <i data-lucide="calendar-days"></i>
-                        <span>Agenda</span>
-                    </button>
-
-                    <button class="menu-item" data-page="estoque">
-                        <i data-lucide="package"></i>
-                        <span>Estoque</span>
-                    </button>
-
-                    <button class="menu-item" data-page="relatorios">
-                        <i data-lucide="chart-no-axes-combined"></i>
-                        <span>Relatórios</span>
-                    </button>
-
-                </div>
-
-                <div class="menu-section">
-
-                    <span class="menu-title">ADMINISTRAÇÃO</span>
-
-                    <button class="menu-item" data-page="gerencia">
-                        <i data-lucide="briefcase"></i>
-                        <span>Gerência</span>
-                    </button>
-
-                    <button class="menu-item" data-page="configuracoes">
-                        <i data-lucide="settings"></i>
-                        <span>Configurações</span>
-                    </button>
-
-                </div>
-
-            </nav>
-
-            <!-- PLANO -->
-            <div class="plan-box">
-
-                <span class="section-label">SEU PLANO</span>
-
-                <h3 id="planName">NEO ADMINISTRAÇÃO</h3>
-
-                <p>Plano ativo</p>
+                <button class="menu-item" data-page="relatorios">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Relatórios</span>
+                </button>
 
             </div>
 
-        </aside>
+            <div class="menu-section">
+
+                <span class="menu-title">SISTEMA</span>
+
+                <button class="menu-item" data-page="configuracoes">
+                    <i data-lucide="settings"></i>
+                    <span>Configurações</span>
+                </button>
+
+            </div>
+
+        </nav>
+
+        <!-- PLANO -->
+        <div class="plan-box">
+
+            <span class="section-label">SEU PLANO</span>
+
+            <h3 id="planName">NEO START</h3>
+
+            <p id="planStatus">Plano ativo</p>
+
+        </div>
+
+    </aside>
 
 
-        <!-- CONTEÚDO PRINCIPAL -->
-        <main class="main-content">
+    <!-- =================================
+         CONTEÚDO PRINCIPAL
+    ================================== -->
 
-            <!-- BARRA SUPERIOR -->
-            <header class="topbar">
+    <main class="main-content">
 
-                <div class="page-heading">
-                    <span class="system-name">NEO ADMINISTRAÇÃO</span>
-                    <h1 id="pageTitle">Visão geral</h1>
-                </div>
+        <!-- BARRA SUPERIOR -->
+        <header class="topbar">
 
-                <div class="topbar-actions">
+            <div class="page-heading">
 
-                    <button class="notification-button" id="notificationButton"
-                        aria-label="Notificações">
-                        <i data-lucide="bell"></i>
-                    </button>
+                <span class="system-name">NEO ADMINISTRAÇÃO</span>
 
-                    <div class="user-area">
+                <h1 id="pageTitle">Visão geral</h1>
 
-                        <div class="user-avatar">
-                            <i data-lucide="user-round"></i>
-                        </div>
+            </div>
 
-                        <div class="user-info">
-                            <strong id="userName">Usuário</strong>
-                            <span>Acesso ao sistema</span>
-                        </div>
+            <div class="topbar-actions">
 
+                <button
+                    class="notification-button"
+                    id="notificationButton"
+                    aria-label="Notificações">
+
+                    <i data-lucide="bell"></i>
+
+                </button>
+
+                <div class="user-area">
+
+                    <div class="user-avatar">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div class="user-info">
+                        <strong id="userName">Usuário</strong>
+                        <span>Acesso ao sistema</span>
                     </div>
 
                 </div>
 
-            </header>
+            </div>
+
+        </header>
 
 
-            <!-- ÁREA DAS PÁGINAS -->
-            <div class="page-content">
+        <!-- =================================
+             ÁREA DAS PÁGINAS
+        ================================== -->
+
+        <div class="page-content">
 
 
-                <!-- DASHBOARD -->
-                <section class="page active" id="dashboard">
+            <!-- =================================
+                 DASHBOARD
+            ================================== -->
 
-                    <!-- BOAS-VINDAS -->
-                    <div class="welcome-banner">
+            <section class="page active" id="dashboard">
 
-                        <div class="welcome-content">
+                <div class="welcome-banner">
 
-                            <span>PAINEL PRINCIPAL</span>
+                    <div class="welcome-content">
 
-                            <h2>Bem-vindo ao Neo Administração!</h2>
+                        <span>PAINEL PRINCIPAL</span>
 
-                            <p>
-                                Gerencie sua empresa em um só lugar.
-                            </p>
+                        <h2>Bem-vindo ao Neo Administração!</h2>
 
+                        <p>
+                            Gerencie sua empresa em um só lugar.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-icon">
+                        <i data-lucide="building-2"></i>
+                    </div>
+
+                </div>
+
+
+                <!-- INDICADORES -->
+
+                <div class="dashboard-cards">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-icon">
+                            <i data-lucide="wallet"></i>
                         </div>
 
-                        <div class="welcome-icon">
-                            <i data-lucide="building-2"></i>
+                        <div class="card-info">
+                            <span>Faturamento do mês</span>
+                            <h2 id="dashboardRevenue">R$ 0,00</h2>
                         </div>
 
                     </div>
 
 
-                    <!-- INDICADORES -->
-                    <div class="dashboard-cards">
+                    <div class="dashboard-card">
 
-                        <div class="dashboard-card">
-
-                            <div class="card-icon">
-                                <i data-lucide="wallet"></i>
-                            </div>
-
-                            <div class="card-info">
-                                <span>Faturamento do mês</span>
-                                <h2 id="dashboardRevenue">R$ 0,00</h2>
-                            </div>
-
+                        <div class="card-icon">
+                            <i data-lucide="users"></i>
                         </div>
 
-
-                        <div class="dashboard-card">
-
-                            <div class="card-icon">
-                                <i data-lucide="users"></i>
-                            </div>
-
-                            <div class="card-info">
-                                <span>Clientes</span>
-                                <h2 id="dashboardClients">0</h2>
-                            </div>
-
-                        </div>
-
-
-                        <div class="dashboard-card">
-
-                            <div class="card-icon">
-                                <i data-lucide="briefcase-business"></i>
-                            </div>
-
-                            <div class="card-info">
-                                <span>Serviços em andamento</span>
-                                <h2 id="dashboardServices">0</h2>
-                            </div>
-
-                        </div>
-
-
-                        <div class="dashboard-card">
-
-                            <div class="card-icon">
-                                <i data-lucide="receipt"></i>
-                            </div>
-
-                            <div class="card-info">
-                                <span>Despesas do mês</span>
-                                <h2 id="dashboardExpenses">R$ 0,00</h2>
-                            </div>
-
+                        <div class="card-info">
+                            <span>Clientes</span>
+                            <h2 id="dashboardClients">0</h2>
                         </div>
 
                     </div>
 
 
-                    <!-- INFORMAÇÕES INFERIORES -->
-                    <div class="dashboard-bottom">
+                    <div class="dashboard-card">
 
-                        <div class="dashboard-panel activity-panel">
-
-                            <div class="panel-heading">
-                                <h3>Atividade da empresa</h3>
-                            </div>
-
-                            <p>
-                                As movimentações e atividades da empresa
-                                aparecerão aqui.
-                            </p>
-
-                            <div id="recentActivities"></div>
-
+                        <div class="card-icon">
+                            <i data-lucide="briefcase-business"></i>
                         </div>
 
+                        <div class="card-info">
+                            <span>Serviços em andamento</span>
+                            <h2 id="dashboardServices">0</h2>
+                        </div>
 
-                        <div class="dashboard-panel quick-access-panel">
+                    </div>
 
-                            <div class="panel-heading">
-                                <h3>Acesso rápido</h3>
-                            </div>
 
-                            <p>
-                                Escolha um módulo no menu lateral para começar.
-                            </p>
+                    <div class="dashboard-card">
 
-                            <div class="quick-access-grid">
+                        <div class="card-icon">
+                            <i data-lucide="receipt"></i>
+                        </div>
 
-                                <button data-page="clientes">
-                                    <i data-lucide="user-plus"></i>
-                                    <span>Novo cliente</span>
-                                </button>
+                        <div class="card-info">
+                            <span>Despesas do mês</span>
+                            <h2 id="dashboardExpenses">R$ 0,00</h2>
+                        </div>
 
-                                <button data-page="servicos">
-                                    <i data-lucide="plus-circle"></i>
-                                    <span>Novo serviço</span>
-                                </button>
+                    </div>
 
-                                <button data-page="agenda">
-                                    <i data-lucide="calendar-plus"></i>
-                                    <span>Agendamento</span>
-                                </button>
+                </div>
 
-                                <button data-page="financeiro">
-                                    <i data-lucide="arrow-left-right"></i>
-                                    <span>Financeiro</span>
-                                </button>
 
-                            </div>
+                <!-- ATIVIDADES E ACESSO RÁPIDO -->
+
+                <div class="dashboard-bottom">
+
+                    <div class="dashboard-panel activity-panel">
+
+                        <div class="panel-heading">
+                            <h3>Atividade da empresa</h3>
+                        </div>
+
+                        <p>
+                            As movimentações e atividades da empresa
+                            aparecerão aqui.
+                        </p>
+
+                        <div id="recentActivities"></div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel quick-access-panel">
+
+                        <div class="panel-heading">
+                            <h3>Acesso rápido</h3>
+                        </div>
+
+                        <p>
+                            Escolha um módulo para começar.
+                        </p>
+
+                        <div class="quick-access-grid">
+
+                            <button data-page="clientes">
+                                <i data-lucide="user-plus"></i>
+                                <span>Novo cliente</span>
+                            </button>
+
+                            <button data-page="servicos">
+                                <i data-lucide="plus-circle"></i>
+                                <span>Novo serviço</span>
+                            </button>
+
+                            <button data-page="agenda">
+                                <i data-lucide="calendar-plus"></i>
+                                <span>Agendamento</span>
+                            </button>
+
+                            <button data-page="financeiro">
+                                <i data-lucide="arrow-left-right"></i>
+                                <span>Financeiro</span>
+                            </button>
 
                         </div>
 
                     </div>
 
-                </section>
+                </div>
+
+            </section>
 
 
-                <!-- FINANCEIRO -->
-                <section class="page" id="financeiro">
-                    <div class="module-header">
+            <!-- =================================
+                 FINANCEIRO
+            ================================== -->
+
+            <section class="page" id="financeiro">
+
+                <div class="finance-header">
+
+                    <div>
+                        <span class="system-name">GESTÃO FINANCEIRA</span>
                         <h2>Financeiro</h2>
-                        <p>Controle as entradas, saídas e movimentações financeiras da empresa.</p>
+                        <p>Controle todas as movimentações da sua empresa.</p>
                     </div>
-                </section>
+
+                    <button
+                        class="finance-primary-button"
+                        id="newTransactionButton">
+
+                        <i data-lucide="plus"></i>
+                        Nova movimentação
+
+                    </button>
+
+                </div>
 
 
-                <!-- CLIENTES -->
-                <section class="page" id="clientes">
-                    <div class="module-header">
-                        <h2>Clientes</h2>
-                        <p>Cadastre, organize e acompanhe seus clientes.</p>
+                <!-- FILTROS -->
+
+                <div class="finance-filters">
+
+                    <div>
+                        <label for="financeMonth">Mês</label>
+
+                        <select id="financeMonth">
+
+                            <option value="all">Todos os meses</option>
+                            <option value="0">Janeiro</option>
+                            <option value="1">Fevereiro</option>
+                            <option value="2">Março</option>
+                            <option value="3">Abril</option>
+                            <option value="4">Maio</option>
+                            <option value="5">Junho</option>
+                            <option value="6">Julho</option>
+                            <option value="7">Agosto</option>
+                            <option value="8">Setembro</option>
+                            <option value="9">Outubro</option>
+                            <option value="10">Novembro</option>
+                            <option value="11">Dezembro</option>
+
+                        </select>
                     </div>
-                </section>
 
 
-                <!-- FORNECEDORES -->
-                <section class="page" id="fornecedores">
-                    <div class="module-header">
-                        <h2>Fornecedores</h2>
-                        <p>Gerencie seus fornecedores e parceiros comerciais.</p>
+                    <div>
+                        <label for="financeYear">Ano</label>
+                        <select id="financeYear"></select>
                     </div>
-                </section>
+
+                </div>
 
 
-                <!-- SERVIÇOS -->
-                <section class="page" id="servicos">
-                    <div class="module-header">
-                        <h2>Serviços</h2>
-                        <p>Organize os serviços oferecidos pela empresa.</p>
+                <!-- RESUMO FINANCEIRO -->
+
+                <div class="finance-summary">
+
+                    <div class="finance-card">
+
+                        <div class="finance-card-icon income">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+
+                        <span>Total de entradas</span>
+                        <h3 id="financeIncome">R$ 0,00</h3>
+
                     </div>
-                </section>
 
 
-                <!-- AGENDA -->
-                <section class="page" id="agenda">
-                    <div class="module-header">
-                        <h2>Agenda</h2>
-                        <p>Organize compromissos, tarefas e agendamentos.</p>
+                    <div class="finance-card">
+
+                        <div class="finance-card-icon expense">
+                            <i data-lucide="trending-down"></i>
+                        </div>
+
+                        <span>Total de saídas</span>
+                        <h3 id="financeExpenses">R$ 0,00</h3>
+
                     </div>
-                </section>
 
 
-                <!-- ESTOQUE -->
-                <section class="page" id="estoque">
-                    <div class="module-header">
-                        <h2>Estoque</h2>
-                        <p>Controle produtos, materiais e movimentações.</p>
+                    <div class="finance-card">
+
+                        <div class="finance-card-icon balance">
+                            <i data-lucide="wallet"></i>
+                        </div>
+
+                        <span>Saldo do período</span>
+                        <h3 id="financeBalance">R$ 0,00</h3>
+
                     </div>
-                </section>
 
 
-                <!-- RELATÓRIOS -->
-                <section class="page" id="relatorios">
-                    <div class="module-header">
-                        <h2>Relatórios</h2>
-                        <p>Acompanhe os resultados e indicadores da empresa.</p>
+                    <div class="finance-card">
+
+                        <div class="finance-card-icon pending">
+                            <i data-lucide="clock"></i>
+                        </div>
+
+                        <span>Contas pendentes</span>
+                        <h3 id="financePending">R$ 0,00</h3>
+
                     </div>
-                </section>
+
+                </div>
 
 
-                <!-- GERÊNCIA -->
-                <section class="page" id="gerencia">
-                    <div class="module-header">
-                        <h2>Gerência</h2>
-                        <p>Gerencie as atividades administrativas da empresa.</p>
+                <!-- AÇÕES -->
+
+                <div class="finance-actions">
+
+                    <button
+                        class="finance-action-card"
+                        data-finance-type="entrada">
+
+                        <i data-lucide="plus-circle"></i>
+
+                        <span>
+                            <strong>Nova entrada</strong>
+                            <small>Registrar dinheiro recebido</small>
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="finance-action-card"
+                        data-finance-type="saida">
+
+                        <i data-lucide="minus-circle"></i>
+
+                        <span>
+                            <strong>Nova saída</strong>
+                            <small>Registrar uma despesa</small>
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- HISTÓRICO -->
+
+                <div class="finance-table-panel">
+
+                    <div class="finance-table-header">
+
+                        <div>
+                            <h3>Movimentações financeiras</h3>
+                            <p>Histórico de entradas e saídas.</p>
+                        </div>
+
+                        <select id="financeTypeFilter">
+                            <option value="todas">Todas</option>
+                            <option value="entrada">Entradas</option>
+                            <option value="saida">Saídas</option>
+                        </select>
+
                     </div>
-                </section>
 
 
-                <!-- CONFIGURAÇÕES -->
-                <section class="page" id="configuracoes">
-                    <div class="module-header">
-                        <h2>Configurações</h2>
-                        <p>Personalize seu sistema e configure suas preferências.</p>
+                    <div class="finance-table-wrapper">
+
+                        <table class="finance-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Data</th>
+                                    <th>Origem</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="financeTransactions">
+
+                                <tr>
+                                    <td colspan="6" class="finance-empty">
+                                        Nenhuma movimentação cadastrada.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
                     </div>
-                </section>
 
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 CLIENTES
+            ================================== -->
+
+            <section class="page" id="clientes">
+
+                <div class="module-header">
+                    <h2>Clientes</h2>
+                    <p>Cadastre, organize e acompanhe seus clientes.</p>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 FORNECEDORES
+            ================================== -->
+
+            <section class="page" id="fornecedores">
+
+                <div class="module-header">
+                    <h2>Fornecedores</h2>
+                    <p>Gerencie seus fornecedores e parceiros comerciais.</p>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 SERVIÇOS
+            ================================== -->
+
+            <section class="page" id="servicos">
+
+                <div class="module-header">
+                    <h2>Serviços</h2>
+                    <p>Organize os serviços oferecidos pela empresa.</p>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 AGENDA
+            ================================== -->
+
+            <section class="page" id="agenda">
+
+                <div class="module-header">
+                    <h2>Agenda</h2>
+                    <p>Organize compromissos, tarefas e agendamentos.</p>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 ESTOQUE
+            ================================== -->
+
+            <section class="page" id="estoque">
+
+                <div class="module-header">
+                    <h2>Estoque</h2>
+                    <p>Controle produtos, materiais e movimentações.</p>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 FUNCIONÁRIOS
+            ================================== -->
+
+            <section class="page" id="funcionarios">
+
+                <div class="module-header">
+                    <h2>Funcionários</h2>
+                    <p>Cadastre e gerencie os funcionários da empresa.</p>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 HORÁRIO DE PONTO
+            ================================== -->
+
+            <section class="page" id="ponto">
+
+                <div class="module-header">
+                    <h2>Horário de Ponto</h2>
+                    <p>Controle entradas, saídas, intervalos e jornadas de trabalho.</p>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 RELATÓRIOS
+            ================================== -->
+
+            <section class="page" id="relatorios">
+
+                <div class="module-header">
+                    <h2>Relatórios</h2>
+                    <p>Acompanhe os resultados e indicadores da empresa.</p>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 CONFIGURAÇÕES
+            ================================== -->
+
+            <section class="page" id="configuracoes">
+
+                <div class="module-header">
+                    <h2>Configurações</h2>
+                    <p>Personalize seu sistema e configure suas preferências.</p>
+                </div>
+
+                <!-- A GERÊNCIA SERÁ CONFIGURADA AQUI -->
+                <div id="gerenciaSettings"></div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =================================
+     MODAL DE NOVA MOVIMENTAÇÃO
+================================== -->
+
+<div class="finance-modal" id="financeModal">
+
+    <div class="finance-modal-content">
+
+        <div class="finance-modal-header">
+
+            <div>
+                <span class="system-name">FINANCEIRO</span>
+                <h2 id="financeModalTitle">Nova movimentação</h2>
+            </div>
+
+            <button type="button" id="closeFinanceModal"
+                aria-label="Fechar">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="financeForm">
+
+            <input
+                type="hidden"
+                id="transactionType"
+                name="type"
+            >
+
+
+            <div class="finance-form-group">
+
+                <label for="transactionDescription">
+                    Descrição
+                </label>
+
+                <input
+                    type="text"
+                    id="transactionDescription"
+                    placeholder="Ex: Pagamento de cliente"
+                    required
+                >
 
             </div>
 
-        </main>
+
+            <div class="finance-form-row">
+
+                <div class="finance-form-group">
+
+                    <label for="transactionAmount">
+                        Valor (R$)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="transactionAmount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="0,00"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="finance-form-group">
+
+                    <label for="transactionDate">
+                        Data
+                    </label>
+
+                    <input
+                        type="date"
+                        id="transactionDate"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="finance-form-group">
+
+                <label for="transactionCategory">
+                    Categoria
+                </label>
+
+                <select id="transactionCategory" required>
+
+                    <option value="">Selecione uma categoria</option>
+                    <option value="Vendas">Vendas</option>
+                    <option value="Serviços">Serviços</option>
+                    <option value="Fornecedores">Fornecedores</option>
+                    <option value="Aluguel">Aluguel</option>
+                    <option value="Salários">Salários</option>
+                    <option value="Materiais">Materiais</option>
+                    <option value="Impostos">Impostos</option>
+                    <option value="Outros">Outros</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="finance-form-group">
+
+                <label for="transactionStatus">
+                    Situação
+                </label>
+
+                <select id="transactionStatus" required>
+
+                    <option value="pago">Pago / Recebido</option>
+                    <option value="pendente">Pendente</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="finance-form-actions">
+
+                <button type="button" id="cancelFinanceModal">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="finance-primary-button">
+
+                    Salvar movimentação
+
+                </button>
+
+            </div>
+
+        </form>
 
     </div>
 
-
-    <!-- BOTÃO FLUTUANTE NEO WAVE -->
-    <button class="neo-wave-button" id="neoWaveButton">
-
-        <span class="neo-wave-icon">
-            <i data-lucide="sparkles"></i>
-        </span>
-
-        <span>Neo Wave</span>
-
-    </button>
+</div>
 
 
-    <!-- JAVASCRIPT -->
-    <script src="administracao.js"></script>
+<!-- =================================
+     BOTÃO NEO WAVE
+================================== -->
 
-    <script>
-        if (window.lucide) {
-            lucide.createIcons();
-        }
-    </script>
+<button class="neo-wave-button" id="neoWaveButton">
+
+    <span class="neo-wave-icon">
+        <i data-lucide="sparkles"></i>
+    </span>
+
+    <span>Neo Wave</span>
+
+</button>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================== -->
+
+<script src="administracao.js"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
 
 </body>
 </html>
