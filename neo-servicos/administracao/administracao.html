@@ -348,274 +348,677 @@
 ========================================== -->
 
 
+
 <section class="page" id="financeiro">
 
     <!-- CABEÇALHO -->
-    <div class="finance-header">
+    <div class="neo-finance-header">
         <div>
-            <span class="system-name">GESTÃO FINANCEIRA</span>
+            <span class="system-name">NEO ADMINISTRAÇÃO</span>
             <h2>Financeiro</h2>
-            <p>Controle financeiro inteligente da sua empresa.</p>
+            <p>Controle e inteligência financeira da sua empresa.</p>
         </div>
 
-        <button type="button"
-                class="finance-primary-button"
-                id="newTransactionButton">
-            <i data-lucide="plus"></i>
-            Nova movimentação
+        <div class="neo-finance-header-actions">
+            <button type="button" class="neo-finance-filter">
+                <i data-lucide="calendar-days"></i>
+                Período
+            </button>
+
+            <button type="button" class="finance-primary-button"
+                    id="newTransactionButton">
+                <i data-lucide="plus"></i>
+                Nova movimentação
+            </button>
+        </div>
+    </div>
+
+    <!-- MENU INTERNO -->
+    <nav class="neo-finance-nav">
+        <button type="button" class="active" data-finance-tab="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            Visão geral
         </button>
-    </div>
 
-    <!-- FILTROS -->
-    <div class="finance-filters">
+        <button type="button" data-finance-tab="movimentacoes">
+            <i data-lucide="arrow-left-right"></i>
+            Movimentações
+        </button>
 
-        <div>
-            <label for="financeMonth">Mês</label>
-            <select id="financeMonth">
-                <option value="all">Todos os meses</option>
-                <option value="0">Janeiro</option>
-                <option value="1">Fevereiro</option>
-                <option value="2">Março</option>
-                <option value="3">Abril</option>
-                <option value="4">Maio</option>
-                <option value="5">Junho</option>
-                <option value="6">Julho</option>
-                <option value="7">Agosto</option>
-                <option value="8">Setembro</option>
-                <option value="9">Outubro</option>
-                <option value="10">Novembro</option>
-                <option value="11">Dezembro</option>
-            </select>
-        </div>
+        <button type="button" data-finance-tab="pagar">
+            <i data-lucide="calendar-clock"></i>
+            Contas a pagar
+        </button>
 
-        <div>
-            <label for="financeYear">Ano</label>
-            <select id="financeYear"></select>
-        </div>
+        <button type="button" data-finance-tab="receber">
+            <i data-lucide="hand-coins"></i>
+            Contas a receber
+        </button>
 
-    </div>
+        <button type="button" data-finance-tab="fluxo">
+            <i data-lucide="activity"></i>
+            Fluxo de caixa
+        </button>
 
-    <!-- RESUMO FINANCEIRO -->
-    <div class="finance-summary">
+        <button type="button" data-finance-tab="relatorios">
+            <i data-lucide="chart-no-axes-combined"></i>
+            Relatórios
+        </button>
+    </nav>
 
-        <div class="finance-card">
-            <div class="finance-card-icon income">
-                <i data-lucide="trending-up"></i>
+
+    <!-- ==================================
+         DASHBOARD
+    =================================== -->
+
+    <div class="finance-view active" id="financeViewDashboard">
+
+        <div class="finance-welcome">
+            <div>
+                <span>PAINEL FINANCEIRO</span>
+                <h3>Visão geral da sua empresa</h3>
+                <p>Acompanhe seus resultados e mantenha suas finanças organizadas.</p>
             </div>
-            <span>Entradas recebidas</span>
-            <h3 id="financeIncome">R$ 0,00</h3>
-        </div>
 
-        <div class="finance-card">
-            <div class="finance-card-icon expense">
-                <i data-lucide="trending-down"></i>
-            </div>
-            <span>Saídas pagas</span>
-            <h3 id="financeExpenses">R$ 0,00</h3>
-        </div>
-
-        <div class="finance-card">
-            <div class="finance-card-icon balance">
+            <div class="finance-welcome-icon">
                 <i data-lucide="wallet"></i>
             </div>
-            <span>Saldo disponível</span>
-            <h3 id="financeBalance">R$ 0,00</h3>
         </div>
 
-        <div class="finance-card">
-            <div class="finance-card-icon pending">
-                <i data-lucide="clock"></i>
-            </div>
-            <span>Valores a receber</span>
-            <h3 id="financePending">R$ 0,00</h3>
-        </div>
+        <!-- INDICADORES -->
+        <div class="neo-finance-summary">
 
-    </div>
-
-    <!-- VISÃO FINANCEIRA -->
-    <div class="finance-dashboard-panel">
-
-        <div class="finance-dashboard-header">
-            <div>
-                <h3>Visão financeira</h3>
-                <p>Acompanhe a evolução financeira da empresa.</p>
+            <div class="neo-finance-card">
+                <div class="neo-finance-card-top">
+                    <span>Receitas recebidas</span>
+                    <div class="neo-finance-icon income">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                </div>
+                <h3 id="financeIncome">R$ 0,00</h3>
+                <small>Dinheiro que já entrou</small>
             </div>
 
-            <span class="finance-plan-label"
-                  data-plan-feature="pro">
-                PRO / ELITE
-            </span>
-        </div>
-
-        <!-- SELETOR DE GRÁFICOS -->
-        <div class="finance-chart-selector"
-             data-plan-feature="pro">
-
-            <button type="button"
-                    class="finance-chart-option active"
-                    data-finance-chart="line">
-                <i data-lucide="trending-up"></i>
-                Linhas / Setas
-            </button>
-
-            <button type="button"
-                    class="finance-chart-option"
-                    data-finance-chart="bar">
-                <i data-lucide="chart-column"></i>
-                Barras
-            </button>
-
-            <button type="button"
-                    class="finance-chart-option"
-                    data-finance-chart="pie">
-                <i data-lucide="chart-pie"></i>
-                Pizza
-            </button>
-
-        </div>
-
-        <!-- ÁREA DO GRÁFICO -->
-        <div class="finance-chart-container"
-             data-plan-feature="pro">
-
-            <canvas id="financeChart"></canvas>
-
-        </div>
-
-        <!-- AVISO PARA START -->
-        <div class="finance-start-message"
-             data-plan-feature="start">
-
-            <i data-lucide="chart-no-axes-combined"></i>
-
-            <h3>Visualize seu crescimento!</h3>
-
-            <p>
-                Tenha acesso aos gráficos financeiros,
-                comparativos e análises com os planos PRO e ELITE.
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- CONTAS A PAGAR E RECEBER -->
-    <div class="finance-accounts-grid"
-         data-plan-feature="pro">
-
-        <div class="finance-account-card">
-
-            <div class="finance-account-icon receive">
-                <i data-lucide="arrow-down-left"></i>
+            <div class="neo-finance-card">
+                <div class="neo-finance-card-top">
+                    <span>Despesas pagas</span>
+                    <div class="neo-finance-icon expense">
+                        <i data-lucide="trending-down"></i>
+                    </div>
+                </div>
+                <h3 id="financeExpenses">R$ 0,00</h3>
+                <small>Dinheiro que já saiu</small>
             </div>
 
-            <div>
-                <span>Contas a receber</span>
-                <h3 id="financeAccountsReceivable">R$ 0,00</h3>
+            <div class="neo-finance-card">
+                <div class="neo-finance-card-top">
+                    <span>Resultado</span>
+                    <div class="neo-finance-icon result">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+                </div>
+                <h3 id="financeBalance">R$ 0,00</h3>
+                <small>Receitas menos despesas</small>
+            </div>
+
+            <div class="neo-finance-card">
+                <div class="neo-finance-card-top">
+                    <span>Valores pendentes</span>
+                    <div class="neo-finance-icon pending">
+                        <i data-lucide="clock"></i>
+                    </div>
+                </div>
+                <h3 id="financePending">R$ 0,00</h3>
                 <small>Valores aguardando pagamento</small>
             </div>
 
         </div>
 
-        <div class="finance-account-card">
+        <!-- GRÁFICOS E ALERTAS -->
+        <div class="neo-finance-dashboard-grid">
 
-            <div class="finance-account-icon pay">
-                <i data-lucide="arrow-up-right"></i>
+            <div class="neo-finance-panel finance-evolution-panel">
+                <div class="neo-finance-panel-header">
+                    <div>
+                        <h3>Evolução financeira</h3>
+                        <p>Comparativo entre receitas e despesas.</p>
+                    </div>
+
+                    <select id="financePeriod">
+                        <option value="6">Últimos 6 meses</option>
+                        <option value="12">Últimos 12 meses</option>
+                    </select>
+                </div>
+
+                <div class="neo-finance-chart">
+                    <canvas id="financeChart"></canvas>
+                </div>
             </div>
 
-            <div>
-                <span>Contas a pagar</span>
-                <h3 id="financeAccountsPayable">R$ 0,00</h3>
-                <small>Despesas aguardando pagamento</small>
+            <div class="neo-finance-panel finance-alerts-panel">
+                <div class="neo-finance-panel-header">
+                    <div>
+                        <h3>Alertas financeiros</h3>
+                        <p>Atenção aos próximos vencimentos.</p>
+                    </div>
+                    <i data-lucide="bell"></i>
+                </div>
+
+                <div id="financeAlerts">
+                    <div class="finance-empty-state">
+                        <i data-lucide="bell-ring"></i>
+                        <p>Nenhum alerta financeiro no momento.</p>
+                    </div>
+                </div>
             </div>
 
         </div>
 
+        <!-- ACESSO RÁPIDO -->
+        <div class="neo-finance-section-heading">
+            <div>
+                <h3>O que você deseja fazer?</h3>
+                <p>Acesse diretamente as funções do Financeiro.</p>
+            </div>
+        </div>
+
+        <div class="neo-finance-shortcuts">
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-action="entrada">
+                <div class="shortcut-icon income">
+                    <i data-lucide="plus-circle"></i>
+                </div>
+                <strong>Nova receita</strong>
+                <span>Registrar dinheiro que entrou.</span>
+                <i data-lucide="arrow-up-right" class="shortcut-arrow"></i>
+            </button>
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-action="saida">
+                <div class="shortcut-icon expense">
+                    <i data-lucide="minus-circle"></i>
+                </div>
+                <strong>Nova despesa</strong>
+                <span>Registrar gastos da empresa.</span>
+                <i data-lucide="arrow-up-right" class="shortcut-arrow"></i>
+            </button>
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-tab="pagar">
+                <div class="shortcut-icon pending">
+                    <i data-lucide="calendar-clock"></i>
+                </div>
+                <strong>Contas a pagar</strong>
+                <span>Organizar contas e vencimentos.</span>
+                <i data-lucide="arrow-up-right" class="shortcut-arrow"></i>
+            </button>
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-tab="receber">
+                <div class="shortcut-icon receive">
+                    <i data-lucide="hand-coins"></i>
+                </div>
+                <strong>Contas a receber</strong>
+                <span>Acompanhar pagamentos pendentes.</span>
+                <i data-lucide="arrow-up-right" class="shortcut-arrow"></i>
+            </button>
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-tab="fluxo">
+                <div class="shortcut-icon flow">
+                    <i data-lucide="arrow-left-right"></i>
+                </div>
+                <strong>Fluxo de caixa</strong>
+                <span>Acompanhar entradas e saídas.</span>
+                <i data-lucide="arrow-up-right" class="shortcut-arrow"></i>
+            </button>
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-tab="relatorios">
+                <div class="shortcut-icon reports">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                </div>
+                <strong>Relatórios</strong>
+                <span>Analisar os resultados da empresa.</span>
+                <i data-lucide="arrow-up-right" class="shortcut-arrow"></i>
+            </button>
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-tab="contas">
+                <div class="shortcut-icon accounts">
+                    <i data-lucide="landmark"></i>
+                </div>
+                <strong>Contas e caixas</strong>
+                <span>Organizar bancos e dinheiro em caixa.</span>
+                <i data-lucide="arrow-up-right" class="shortcut-arrow"></i>
+            </button>
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-tab="dre">
+                <div class="shortcut-icon dre">
+                    <i data-lucide="calculator"></i>
+                </div>
+                <strong>Demonstrativo DRE</strong>
+                <span>Visualizar custos e resultados.</span>
+                <i data-lucide="arrow-up-right" class="shortcut-arrow"></i>
+            </button>
+
+        </div>
+
+        <!-- MOVIMENTAÇÕES RECENTES -->
+        <div class="neo-finance-panel finance-recent-panel">
+            <div class="neo-finance-panel-header">
+                <div>
+                    <h3>Movimentações recentes</h3>
+                    <p>Últimos registros financeiros.</p>
+                </div>
+
+                <button type="button" data-finance-tab="movimentacoes">
+                    Ver todas
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="finance-table-wrapper">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Data</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="financeTransactions">
+                        <tr>
+                            <td colspan="6" class="finance-empty">
+                                Nenhuma movimentação cadastrada.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
     </div>
 
-    <!-- AÇÕES RÁPIDAS -->
-    <div class="finance-actions">
 
-        <button type="button"
-                class="finance-action-card"
-                data-finance-type="entrada">
+    <!-- ==================================
+         MOVIMENTAÇÕES
+    =================================== -->
 
-            <i data-lucide="plus-circle"></i>
+    <div class="finance-view" id="financeViewMovimentacoes">
 
-            <span>
-                <strong>Nova entrada</strong>
-                <small>Registrar dinheiro recebido</small>
-            </span>
-
-        </button>
-
-        <button type="button"
-                class="finance-action-card"
-                data-finance-type="saida">
-
-            <i data-lucide="minus-circle"></i>
-
-            <span>
-                <strong>Nova saída</strong>
-                <small>Registrar uma despesa</small>
-            </span>
-
-        </button>
-
-    </div>
-
-    <!-- HISTÓRICO FINANCEIRO -->
-    <div class="finance-table-panel">
-
-        <div class="finance-table-header">
-
+        <div class="neo-finance-section-heading">
             <div>
                 <h3>Movimentações financeiras</h3>
-                <p>Histórico completo de entradas e saídas.</p>
+                <p>Consulte todas as entradas e saídas da empresa.</p>
             </div>
 
-            <select id="financeTypeFilter"
-                    aria-label="Filtrar movimentações por tipo">
-                <option value="todas">Todas</option>
-                <option value="entrada">Entradas</option>
-                <option value="saida">Saídas</option>
-            </select>
+            <button type="button" class="finance-primary-button"
+                    id="newMovementButton">
+                <i data-lucide="plus"></i>
+                Nova movimentação
+            </button>
+        </div>
+
+        <div class="neo-finance-panel">
+            <div class="finance-filters">
+                <input type="search" id="financeSearch"
+                       placeholder="Pesquisar movimentação...">
+
+                <select id="financeTypeFilter">
+                    <option value="todas">Todos os tipos</option>
+                    <option value="entrada">Receitas</option>
+                    <option value="saida">Despesas</option>
+                </select>
+
+                <select id="financeMonth">
+                    <option value="all">Todos os meses</option>
+                    <option value="0">Janeiro</option>
+                    <option value="1">Fevereiro</option>
+                    <option value="2">Março</option>
+                    <option value="3">Abril</option>
+                    <option value="4">Maio</option>
+                    <option value="5">Junho</option>
+                    <option value="6">Julho</option>
+                    <option value="7">Agosto</option>
+                    <option value="8">Setembro</option>
+                    <option value="9">Outubro</option>
+                    <option value="10">Novembro</option>
+                    <option value="11">Dezembro</option>
+                </select>
+
+                <select id="financeYear">
+                    <option value="all">Todos os anos</option>
+                </select>
+            </div>
+
+            <div class="finance-table-wrapper">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Data</th>
+                            <th>Origem</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="financeMovementTable">
+                        <tr>
+                            <td colspan="6" class="finance-empty">
+                                Nenhuma movimentação cadastrada.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ==================================
+         CONTAS A PAGAR
+    =================================== -->
+
+    <div class="finance-view" id="financeViewPagar">
+
+        <div class="neo-finance-section-heading">
+            <div>
+                <h3>Contas a pagar</h3>
+                <p>Controle despesas, parcelas e vencimentos.</p>
+            </div>
+
+            <button type="button" class="finance-primary-button"
+                    data-finance-action="despesa">
+                <i data-lucide="plus"></i>
+                Nova conta
+            </button>
+        </div>
+
+        <div class="neo-finance-summary">
+            <div class="neo-finance-card">
+                <span>Total pendente</span>
+                <h3 id="financeAccountsPayable">R$ 0,00</h3>
+            </div>
+            <div class="neo-finance-card">
+                <span>Contas vencidas</span>
+                <h3 id="financeOverduePayable">R$ 0,00</h3>
+            </div>
+            <div class="neo-finance-card">
+                <span>Pagas no mês</span>
+                <h3 id="financePaidExpenses">R$ 0,00</h3>
+            </div>
+        </div>
+
+        <div class="neo-finance-panel">
+            <div class="finance-table-wrapper">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Fornecedor</th>
+                            <th>Vencimento</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="financePayableTable">
+                        <tr>
+                            <td colspan="6" class="finance-empty">
+                                Nenhuma conta cadastrada.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ==================================
+         CONTAS A RECEBER
+    =================================== -->
+
+    <div class="finance-view" id="financeViewReceber">
+
+        <div class="neo-finance-section-heading">
+            <div>
+                <h3>Contas a receber</h3>
+                <p>Acompanhe valores contratados e pagamentos pendentes.</p>
+            </div>
+
+            <button type="button" class="finance-primary-button"
+                    data-finance-action="receber">
+                <i data-lucide="plus"></i>
+                Novo recebimento
+            </button>
+        </div>
+
+        <div class="neo-finance-summary">
+            <div class="neo-finance-card">
+                <span>Total a receber</span>
+                <h3 id="financeAccountsReceivable">R$ 0,00</h3>
+            </div>
+            <div class="neo-finance-card">
+                <span>Recebido no mês</span>
+                <h3 id="financeReceivedMonth">R$ 0,00</h3>
+            </div>
+            <div class="neo-finance-card">
+                <span>Recebimentos atrasados</span>
+                <h3 id="financeOverdueReceivable">R$ 0,00</h3>
+            </div>
+        </div>
+
+        <div class="neo-finance-panel">
+            <div class="finance-table-wrapper">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Descrição</th>
+                            <th>Vencimento</th>
+                            <th>Valor</th>
+                            <th>Pendente</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="financeReceivableTable">
+                        <tr>
+                            <td colspan="6" class="finance-empty">
+                                Nenhum recebimento pendente.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ==================================
+         FLUXO DE CAIXA
+    =================================== -->
+
+    <div class="finance-view" id="financeViewFluxo">
+
+        <div class="neo-finance-section-heading">
+            <div>
+                <h3>Fluxo de caixa</h3>
+                <p>Acompanhe a movimentação real do dinheiro da empresa.</p>
+            </div>
+        </div>
+
+        <div class="neo-finance-summary">
+            <div class="neo-finance-card">
+                <span>Saldo inicial</span>
+                <h3 id="financeOpeningBalance">R$ 0,00</h3>
+            </div>
+            <div class="neo-finance-card">
+                <span>Total de entradas</span>
+                <h3 id="financeCashIn">R$ 0,00</h3>
+            </div>
+            <div class="neo-finance-card">
+                <span>Total de saídas</span>
+                <h3 id="financeCashOut">R$ 0,00</h3>
+            </div>
+            <div class="neo-finance-card">
+                <span>Saldo final</span>
+                <h3 id="financeClosingBalance">R$ 0,00</h3>
+            </div>
+        </div>
+
+        <div class="neo-finance-panel">
+            <div class="neo-finance-panel-header">
+                <div>
+                    <h3>Movimentação do caixa</h3>
+                    <p>Entradas e saídas por período.</p>
+                </div>
+            </div>
+
+            <div class="finance-table-wrapper">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Entrada</th>
+                            <th>Saída</th>
+                            <th>Saldo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="financeCashFlowTable">
+                        <tr>
+                            <td colspan="5" class="finance-empty">
+                                Nenhuma movimentação encontrada.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ==================================
+         RELATÓRIOS
+    =================================== -->
+
+    <div class="finance-view" id="financeViewRelatorios">
+
+        <div class="neo-finance-section-heading">
+            <div>
+                <h3>Relatórios financeiros</h3>
+                <p>Entenda os resultados e o desempenho da empresa.</p>
+            </div>
+        </div>
+
+        <div class="neo-finance-shortcuts">
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-report="receitas">
+                <div class="shortcut-icon income">
+                    <i data-lucide="trending-up"></i>
+                </div>
+                <strong>Relatório de receitas</strong>
+                <span>Entradas por período e categoria.</span>
+            </button>
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-report="despesas">
+                <div class="shortcut-icon expense">
+                    <i data-lucide="trending-down"></i>
+                </div>
+                <strong>Relatório de despesas</strong>
+                <span>Veja onde a empresa está gastando.</span>
+            </button>
+
+            <button type="button" class="neo-finance-shortcut"
+                    data-finance-report="resultado">
+                <div class="shortcut-icon reports">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                </div>
+                <strong>Resultado mensal</strong>
+                <span>Compare receitas e despesas.</span>
+            </button>
 
         </div>
 
-        <div class="finance-table-wrapper">
-
-            <table class="finance-table">
-
-                <thead>
-                    <tr>
-                        <th>Descrição</th>
-                        <th>Categoria</th>
-                        <th>Data</th>
-                        <th>Origem</th>
-                        <th>Valor</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody id="financeTransactions">
-
-                    <tr>
-                        <td colspan="6" class="finance-empty">
-                            Nenhuma movimentação cadastrada.
-                        </td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
+        <div class="neo-finance-panel">
+            <div class="neo-finance-panel-header">
+                <div>
+                    <h3>Análise financeira</h3>
+                    <p>Gráficos e comparativos do negócio.</p>
+                </div>
+            </div>
+            <div class="finance-report-chart">
+                <canvas id="financeReportChart"></canvas>
+            </div>
         </div>
 
+    </div>
+
+
+    <!-- ==================================
+         CONTAS E CAIXAS
+    =================================== -->
+
+    <div class="finance-view" id="financeViewContas">
+        <div class="neo-finance-section-heading">
+            <div>
+                <h3>Contas e caixas</h3>
+                <p>Organize onde o dinheiro da empresa está guardado.</p>
+            </div>
+
+            <button type="button" class="finance-primary-button"
+                    id="newFinanceAccountButton">
+                <i data-lucide="plus"></i>
+                Nova conta
+            </button>
+        </div>
+
+        <div id="financeAccountsList" class="neo-finance-shortcuts">
+            <div class="finance-empty-state">
+                <i data-lucide="landmark"></i>
+                <p>Nenhuma conta ou caixa cadastrado.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================================
+         DRE
+    =================================== -->
+
+    <div class="finance-view" id="financeViewDre">
+        <div class="neo-finance-section-heading">
+            <div>
+                <h3>Demonstrativo de Resultado (DRE)</h3>
+                <p>Visualize a composição do resultado financeiro.</p>
+            </div>
+        </div>
+
+        <div class="neo-finance-panel">
+            <div id="financeDreContent">
+                <div class="finance-empty-state">
+                    <i data-lucide="calculator"></i>
+                    <p>O demonstrativo será calculado com base nas receitas, custos e despesas cadastrados.</p>
+                </div>
+            </div>
+        </div>
     </div>
 
 </section>
-
 
 
             <!-- =================================
