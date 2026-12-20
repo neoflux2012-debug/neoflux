@@ -1,7 +1,7 @@
 
 /* =========================================
    NEO ADMINISTRAÇÃO
-   ARQUIVO PRINCIPAL DE FUNCIONALIDADES
+   SISTEMA PRINCIPAL
 ========================================= */
 
 
@@ -19,7 +19,7 @@ const notificationButton = document.getElementById("notificationButton");
 
 
 /* =========================================
-   NOMES DAS PÁGINAS
+   NAVEGAÇÃO
 ========================================= */
 
 const pageNames = {
@@ -30,99 +30,59 @@ const pageNames = {
     servicos: "Serviços",
     agenda: "Agenda",
     estoque: "Estoque",
+    funcionarios: "Funcionários",
+    ponto: "Horário de Ponto",
     relatorios: "Relatórios",
     gerencia: "Gerência",
     configuracoes: "Configurações"
 };
 
-
-/* =========================================
-   NAVEGAÇÃO ENTRE AS PÁGINAS
-========================================= */
-
 function openPage(pageId) {
 
     const selectedPage = document.getElementById(pageId);
 
-    // Verifica se a página existe
     if (!selectedPage || !selectedPage.classList.contains("page")) {
         console.warn("Página não encontrada:", pageId);
         return;
     }
 
-    // Esconde todas as páginas
-    pages.forEach(page => {
-        page.classList.remove("active");
-    });
+    pages.forEach(page => page.classList.remove("active"));
 
-    // Mostra a página selecionada
     selectedPage.classList.add("active");
 
-    // Atualiza o título
     if (pageTitle) {
         pageTitle.textContent = pageNames[pageId] || "Neo Administração";
     }
 
-    // Atualiza o menu lateral
     menuItems.forEach(item => {
-        item.classList.remove("active");
-
-        if (item.dataset.page === pageId) {
-            item.classList.add("active");
-        }
+        item.classList.toggle("active", item.dataset.page === pageId);
     });
 
-    // Atualiza a identificação da página no navegador
     history.replaceState(null, "", "#" + pageId);
 
-    // Retorna a tela para o início
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
 
+    if (pageId === "financeiro") {
+        updateFinanceDashboard();
+    }
 }
 
-
-/* =========================================
-   CLIQUES NO MENU LATERAL
-========================================= */
-
 menuItems.forEach(item => {
-
     item.addEventListener("click", () => {
-
-        const pageId = item.dataset.page;
-
-        openPage(pageId);
-
+        openPage(item.dataset.page);
     });
-
 });
-
-
-/* =========================================
-   BOTÕES DE ACESSO RÁPIDO
-========================================= */
 
 quickAccessButtons.forEach(button => {
-
     button.addEventListener("click", () => {
-
-        const pageId = button.dataset.page;
-
-        if (pageId) {
-            openPage(pageId);
+        if (button.dataset.page) {
+            openPage(button.dataset.page);
         }
-
     });
-
 });
-
-
-/* =========================================
-   ABRIR PÁGINA PELO ENDEREÇO
-========================================= */
 
 function loadInitialPage() {
 
@@ -133,12 +93,11 @@ function loadInitialPage() {
     } else {
         openPage("dashboard");
     }
-
 }
 
 
 /* =========================================
-   SISTEMA DE NOTIFICAÇÕES
+   NOTIFICAÇÕES
 ========================================= */
 
 function showNotification(message) {
@@ -151,20 +110,21 @@ function showNotification(message) {
 
         notification.id = "neoNotification";
 
-        notification.style.position = "fixed";
-        notification.style.top = "25px";
-        notification.style.right = "25px";
-        notification.style.zIndex = "9999";
-        notification.style.background = "#40206D";
-        notification.style.color = "#FFFFFF";
-        notification.style.padding = "15px 22px";
-        notification.style.borderRadius = "12px";
-        notification.style.fontSize = "13px";
-        notification.style.boxShadow = "0 6px 20px rgba(0,0,0,0.15)";
-        notification.style.transition = "opacity 0.3s ease";
+        Object.assign(notification.style, {
+            position: "fixed",
+            top: "25px",
+            right: "25px",
+            zIndex: "9999",
+            background: "#40206D",
+            color: "#FFFFFF",
+            padding: "15px 22px",
+            borderRadius: "12px",
+            fontSize: "13px",
+            boxShadow: "0 6px 20px rgba(0,0,0,0.15)",
+            transition: "opacity 0.3s ease"
+        });
 
         document.body.appendChild(notification);
-
     }
 
     notification.textContent = message;
@@ -175,18 +135,12 @@ function showNotification(message) {
     notification.timeout = setTimeout(() => {
         notification.style.opacity = "0";
     }, 3000);
-
 }
 
-
 if (notificationButton) {
-
     notificationButton.addEventListener("click", () => {
-
         showNotification("Você não possui novas notificações.");
-
     });
-
 }
 
 
@@ -196,7 +150,6 @@ if (notificationButton) {
 
 function openNeoWave() {
 
-    // Evita criar várias janelas
     if (document.getElementById("neoWaveWindow")) {
         return;
     }
@@ -205,16 +158,18 @@ function openNeoWave() {
 
     windowWave.id = "neoWaveWindow";
 
-    windowWave.style.position = "fixed";
-    windowWave.style.bottom = "90px";
-    windowWave.style.right = "25px";
-    windowWave.style.width = "340px";
-    windowWave.style.maxWidth = "calc(100vw - 30px)";
-    windowWave.style.background = "#FFFFFF";
-    windowWave.style.borderRadius = "18px";
-    windowWave.style.boxShadow = "0 10px 40px rgba(0,0,0,0.18)";
-    windowWave.style.zIndex = "9998";
-    windowWave.style.overflow = "hidden";
+    Object.assign(windowWave.style, {
+        position: "fixed",
+        bottom: "90px",
+        right: "25px",
+        width: "340px",
+        maxWidth: "calc(100vw - 30px)",
+        background: "#FFFFFF",
+        borderRadius: "18px",
+        boxShadow: "0 10px 40px rgba(0,0,0,0.18)",
+        zIndex: "9998",
+        overflow: "hidden"
+    });
 
     windowWave.innerHTML = `
         <div style="
@@ -225,26 +180,19 @@ function openNeoWave() {
             align-items:center;
             justify-content:space-between;
         ">
-
             <div>
                 <strong style="font-size:16px;">✦ Neo Wave</strong>
-                <p style="font-size:11px;margin-top:5px;opacity:.85;">
+                <p style="font-size:11px;margin-top:5px;">
                     Seu assistente inteligente
                 </p>
             </div>
-
-            <button id="closeNeoWave" style="
-                background:transparent;
-                color:white;
-                font-size:22px;
-                border:none;
-                cursor:pointer;
-            ">×</button>
-
+            <button id="closeNeoWave"
+                style="background:transparent;color:white;font-size:22px;">
+                ×
+            </button>
         </div>
 
         <div style="padding:22px;">
-
             <div style="
                 background:#F6F1FB;
                 padding:15px;
@@ -254,25 +202,11 @@ function openNeoWave() {
                 line-height:1.6;
             ">
                 Olá! 👋 Eu sou o Neo Wave.
-
                 <br><br>
-
                 Estou aqui para ajudar você a administrar sua empresa.
-
                 <br><br>
-
                 Em breve teremos minhas ferramentas inteligentes disponíveis!
             </div>
-
-            <p style="
-                font-size:10px;
-                color:#999;
-                margin-top:15px;
-                text-align:center;
-            ">
-                Neo Administração • Assistente inteligente
-            </p>
-
         </div>
     `;
 
@@ -281,26 +215,797 @@ function openNeoWave() {
     document.getElementById("closeNeoWave").addEventListener("click", () => {
         windowWave.remove();
     });
-
 }
 
-
 if (neoWaveButton) {
-
     neoWaveButton.addEventListener("click", openNeoWave);
-
 }
 
 
 /* =========================================
-   INICIALIZAÇÃO DO SISTEMA
+   NEO FINANCEIRO
+========================================= */
+
+
+/*
+   ATENÇÃO:
+   Nesta etapa os dados ficam somente na memória.
+   A integração Firebase será implementada depois.
+*/
+
+let financeTransactions = [];
+
+let financeChart = null;
+
+let selectedFinanceChart = "line";
+
+
+/* =========================================
+   IDENTIFICAÇÃO DO PLANO
+========================================= */
+
+function getCurrentPlan() {
+
+    const planElement = document.getElementById("planName");
+
+    if (!planElement) return "start";
+
+    const plan = planElement.textContent
+        .trim()
+        .toLowerCase();
+
+    if (plan.includes("elite")) return "elite";
+
+    if (plan.includes("pro")) return "pro";
+
+    return "start";
+}
+
+
+function updatePlanFeatures() {
+
+    const plan = getCurrentPlan();
+
+    document.querySelectorAll("[data-plan-feature]").forEach(element => {
+
+        const feature = element.dataset.planFeature;
+
+        const available =
+            feature === "start"
+                ? plan === "start"
+                : feature === "pro"
+                    ? plan === "pro" || plan === "elite"
+                    : feature === "elite"
+                        ? plan === "elite"
+                        : false;
+
+        element.style.display = available ? "" : "none";
+    });
+}
+
+
+/* =========================================
+   ELEMENTOS FINANCEIROS
+========================================= */
+
+const financeModal = document.getElementById("financeModal");
+
+const financeForm = document.getElementById("financeForm");
+
+const financeModalTitle = document.getElementById("financeModalTitle");
+
+const transactionType = document.getElementById("transactionType");
+
+const transactionDescription = document.getElementById("transactionDescription");
+
+const transactionAmount = document.getElementById("transactionAmount");
+
+const transactionDate = document.getElementById("transactionDate");
+
+const transactionCategory = document.getElementById("transactionCategory");
+
+const transactionStatus = document.getElementById("transactionStatus");
+
+const financeTransactionsTable = document.getElementById("financeTransactions");
+
+const financeMonth = document.getElementById("financeMonth");
+
+const financeYear = document.getElementById("financeYear");
+
+const financeTypeFilter = document.getElementById("financeTypeFilter");
+
+
+/* =========================================
+   FORMATAÇÃO
+========================================= */
+
+function formatMoney(value) {
+
+    return Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}
+
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+
+/* =========================================
+   INICIALIZAR FILTRO DE ANO
+========================================= */
+
+function initializeFinanceYears() {
+
+    if (!financeYear) return;
+
+    const currentYear = new Date().getFullYear();
+
+    financeYear.innerHTML = "";
+
+    for (let year = currentYear - 5; year <= currentYear + 2; year++) {
+
+        const option = document.createElement("option");
+
+        option.value = year;
+        option.textContent = year;
+
+        if (year === currentYear) {
+            option.selected = true;
+        }
+
+        financeYear.appendChild(option);
+    }
+}
+
+
+/* =========================================
+   ABRIR MODAL
+========================================= */
+
+function openFinanceModal(type = "entrada") {
+
+    if (!financeModal || !financeForm) return;
+
+    financeForm.reset();
+
+    transactionType.value = type;
+
+    financeModalTitle.textContent =
+        type === "entrada"
+            ? "Nova entrada"
+            : "Nova saída";
+
+    transactionDate.value =
+        new Date().toLocaleDateString("en-CA");
+
+    transactionStatus.value = "pago";
+
+    financeModal.style.display = "flex";
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeFinanceModal() {
+
+    if (!financeModal) return;
+
+    financeModal.style.display = "none";
+
+    document.body.style.overflow = "";
+}
+
+
+/* =========================================
+   BOTÕES DO MODAL
+========================================= */
+
+const newTransactionButton =
+    document.getElementById("newTransactionButton");
+
+const closeFinanceModalButton =
+    document.getElementById("closeFinanceModal");
+
+const cancelFinanceModalButton =
+    document.getElementById("cancelFinanceModal");
+
+
+if (newTransactionButton) {
+
+    newTransactionButton.addEventListener("click", () => {
+        openFinanceModal("entrada");
+    });
+}
+
+
+if (closeFinanceModalButton) {
+
+    closeFinanceModalButton.addEventListener("click", closeFinanceModal);
+}
+
+
+if (cancelFinanceModalButton) {
+
+    cancelFinanceModalButton.addEventListener("click", closeFinanceModal);
+}
+
+
+if (financeModal) {
+
+    financeModal.addEventListener("click", event => {
+
+        if (event.target === financeModal) {
+            closeFinanceModal();
+        }
+    });
+}
+
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeFinanceModal();
+    }
+});
+
+
+/* =========================================
+   BOTÕES DE ENTRADA E SAÍDA
+========================================= */
+
+document.querySelectorAll("[data-finance-type]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        openFinanceModal(button.dataset.financeType);
+
+    });
+});
+
+
+/* =========================================
+   CADASTRAR MOVIMENTAÇÃO
+========================================= */
+
+if (financeForm) {
+
+    financeForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const description = transactionDescription.value.trim();
+
+        const amount = Number(transactionAmount.value);
+
+        const date = transactionDate.value;
+
+        const category = transactionCategory.value;
+
+        const type = transactionType.value;
+
+        const status = transactionStatus.value;
+
+        if (!description || !date || !category || !type) {
+
+            showNotification("Preencha todos os campos.");
+
+            return;
+        }
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+
+            showNotification("Informe um valor válido.");
+
+            return;
+        }
+
+        const transaction = {
+
+            id: crypto.randomUUID(),
+
+            description,
+
+            amount,
+
+            date,
+
+            category,
+
+            type,
+
+            status,
+
+            origin: "Manual",
+
+            createdAt: new Date().toISOString()
+
+        };
+
+        financeTransactions.push(transaction);
+
+        closeFinanceModal();
+
+        updateFinanceDashboard();
+
+        showNotification("Movimentação registrada com sucesso!");
+    });
+}
+
+
+/* =========================================
+   FILTRAR MOVIMENTAÇÕES
+========================================= */
+
+function getFilteredTransactions() {
+
+    let filtered = [...financeTransactions];
+
+    const month = financeMonth?.value ?? "all";
+
+    const year = financeYear?.value ?? String(new Date().getFullYear());
+
+    const type = financeTypeFilter?.value ?? "todas";
+
+    filtered = filtered.filter(transaction => {
+
+        const date = new Date(transaction.date + "T12:00:00");
+
+        const matchesMonth =
+            month === "all" || date.getMonth() === Number(month);
+
+        const matchesYear =
+            date.getFullYear() === Number(year);
+
+        const matchesType =
+            type === "todas" || transaction.type === type;
+
+        return matchesMonth && matchesYear && matchesType;
+    });
+
+    return filtered.sort((a, b) =>
+        b.date.localeCompare(a.date)
+    );
+}
+
+
+/* =========================================
+   ATUALIZAR INDICADORES
+========================================= */
+
+function updateFinanceSummary() {
+
+    const transactions = getFilteredTransactions();
+
+    const income = transactions
+        .filter(item => item.type === "entrada" && item.status === "pago")
+        .reduce((total, item) => total + item.amount, 0);
+
+    const expenses = transactions
+        .filter(item => item.type === "saida" && item.status === "pago")
+        .reduce((total, item) => total + item.amount, 0);
+
+    const receivable = transactions
+        .filter(item => item.type === "entrada" && item.status === "pendente")
+        .reduce((total, item) => total + item.amount, 0);
+
+    const payable = transactions
+        .filter(item => item.type === "saida" && item.status === "pendente")
+        .reduce((total, item) => total + item.amount, 0);
+
+    const balance = income - expenses;
+
+    const values = {
+
+        financeIncome: formatMoney(income),
+
+        financeExpenses: formatMoney(expenses),
+
+        financeBalance: formatMoney(balance),
+
+        financePending: formatMoney(receivable),
+
+        financeAccountsReceivable: formatMoney(receivable),
+
+        financeAccountsPayable: formatMoney(payable)
+
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = value;
+        }
+
+    });
+}
+
+
+/* =========================================
+   ATUALIZAR HISTÓRICO
+========================================= */
+
+function updateFinanceTable() {
+
+    if (!financeTransactionsTable) return;
+
+    const transactions = getFilteredTransactions();
+
+    if (!transactions.length) {
+
+        financeTransactionsTable.innerHTML = `
+            <tr>
+                <td colspan="6" class="finance-empty">
+                    Nenhuma movimentação cadastrada.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    financeTransactionsTable.innerHTML = transactions.map(item => {
+
+        const formattedDate = new Date(
+            item.date + "T12:00:00"
+        ).toLocaleDateString("pt-BR");
+
+        const statusText =
+            item.status === "pago"
+                ? item.type === "entrada" ? "Recebido" : "Pago"
+                : "Pendente";
+
+        return `
+            <tr>
+
+                <td>${escapeHTML(item.description)}</td>
+
+                <td>${escapeHTML(item.category)}</td>
+
+                <td>${formattedDate}</td>
+
+                <td>${escapeHTML(item.origin)}</td>
+
+                <td>
+                    ${formatMoney(item.amount)}
+                </td>
+
+                <td>
+                    <span class="status ${item.status}">
+                        ${statusText}
+                    </span>
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+}
+
+
+/* =========================================
+   DADOS DOS GRÁFICOS
+========================================= */
+
+function getFinanceChartData() {
+
+    const transactions = getFilteredTransactions();
+
+    const labels = [
+        "Jan", "Fev", "Mar", "Abr",
+        "Mai", "Jun", "Jul", "Ago",
+        "Set", "Out", "Nov", "Dez"
+    ];
+
+    const year = Number(
+        financeYear?.value || new Date().getFullYear()
+    );
+
+    const monthlyIncome = Array(12).fill(0);
+
+    const monthlyExpenses = Array(12).fill(0);
+
+    transactions.forEach(item => {
+
+        const date = new Date(item.date + "T12:00:00");
+
+        const month = date.getMonth();
+
+        if (item.status !== "pago") return;
+
+        if (item.type === "entrada") {
+            monthlyIncome[month] += item.amount;
+        } else {
+            monthlyExpenses[month] += item.amount;
+        }
+
+    });
+
+    return {
+        labels,
+        monthlyIncome,
+        monthlyExpenses,
+        year
+    };
+}
+
+
+/* =========================================
+   CRIAR GRÁFICO
+========================================= */
+
+function renderFinanceChart() {
+
+    const canvas = document.getElementById("financeChart");
+
+    if (!canvas) return;
+
+    if (typeof Chart === "undefined") {
+
+        showNotification("Biblioteca de gráficos não carregada.");
+
+        return;
+    }
+
+    const plan = getCurrentPlan();
+
+    if (plan === "start") return;
+
+    const data = getFinanceChartData();
+
+    const chartType = selectedFinanceChart;
+
+    let chartConfig;
+
+    if (chartType === "line") {
+
+        chartConfig = {
+
+            type: "line",
+
+            data: {
+
+                labels: data.labels,
+
+                datasets: [
+
+                    {
+                        label: "Entradas",
+                        data: data.monthlyIncome,
+                        borderColor: "#20A365",
+                        backgroundColor: "rgba(32,163,101,0.10)",
+                        fill: true,
+                        tension: 0.4
+                    },
+
+                    {
+                        label: "Saídas",
+                        data: data.monthlyExpenses,
+                        borderColor: "#D94B5E",
+                        backgroundColor: "rgba(217,75,94,0.08)",
+                        fill: true,
+                        tension: 0.4
+                    }
+
+                ]
+            }
+        };
+
+    } else if (chartType === "bar") {
+
+        chartConfig = {
+
+            type: "bar",
+
+            data: {
+
+                labels: data.labels,
+
+                datasets: [
+
+                    {
+                        label: "Entradas",
+                        data: data.monthlyIncome,
+                        backgroundColor: "#20A365",
+                        borderRadius: 7
+                    },
+
+                    {
+                        label: "Saídas",
+                        data: data.monthlyExpenses,
+                        backgroundColor: "#D94B5E",
+                        borderRadius: 7
+                    }
+
+                ]
+            }
+        };
+
+    } else {
+
+        const categories = {};
+
+        getFilteredTransactions()
+            .filter(item => item.type === "saida" && item.status === "pago")
+            .forEach(item => {
+
+                categories[item.category] =
+                    (categories[item.category] || 0) + item.amount;
+
+            });
+
+        chartConfig = {
+
+            type: "pie",
+
+            data: {
+
+                labels: Object.keys(categories),
+
+                datasets: [{
+                    data: Object.values(categories),
+                    backgroundColor: [
+                        "#6134A0",
+                        "#8A60C7",
+                        "#20A365",
+                        "#E6A23C",
+                        "#D94B5E",
+                        "#4185C5",
+                        "#A18A72",
+                        "#85808D"
+                    ],
+                    borderWidth: 2,
+                    borderColor: "#FFFFFF"
+                }]
+
+            }
+
+        };
+    }
+
+    const options = {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                position: "bottom"
+            },
+
+            tooltip: {
+
+                callbacks: {
+
+                    label: context => {
+
+                        const value = context.parsed.y ?? context.parsed;
+
+                        return `${context.dataset?.label || context.label}: ${formatMoney(value)}`;
+                    }
+
+                }
+
+            }
+
+        },
+
+        scales: chartType === "pie" ? {} : {
+
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: value => formatMoney(value)
+                }
+            }
+
+        }
+
+    };
+
+    if (financeChart) {
+        financeChart.destroy();
+    }
+
+    financeChart = new Chart(canvas, {
+        ...chartConfig,
+        options
+    });
+}
+
+
+/* =========================================
+   SELETOR DE GRÁFICOS
+========================================= */
+
+document.querySelectorAll("[data-finance-chart]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const plan = getCurrentPlan();
+
+        if (plan === "start") {
+
+            showNotification("Os gráficos estão disponíveis nos planos PRO e ELITE.");
+
+            return;
+        }
+
+        selectedFinanceChart = button.dataset.financeChart;
+
+        document.querySelectorAll("[data-finance-chart]").forEach(item => {
+
+            item.classList.toggle("active", item === button);
+
+        });
+
+        renderFinanceChart();
+    });
+});
+
+
+/* =========================================
+   ATUALIZAR DASHBOARD
+========================================= */
+
+function updateFinanceDashboard() {
+
+    updatePlanFeatures();
+
+    updateFinanceSummary();
+
+    updateFinanceTable();
+
+    renderFinanceChart();
+}
+
+
+/* =========================================
+   ATUALIZAÇÃO DOS FILTROS
+========================================= */
+
+[financeMonth, financeYear, financeTypeFilter].forEach(element => {
+
+    if (element) {
+
+        element.addEventListener("change", () => {
+
+            updateFinanceDashboard();
+
+        });
+
+    }
+
+});
+
+
+/* =========================================
+   INICIALIZAÇÃO
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    initializeFinanceYears();
+
+    updatePlanFeatures();
+
     loadInitialPage();
 
-    // Inicializa os ícones
+    updateFinanceDashboard();
+
     if (window.lucide) {
         lucide.createIcons();
     }
