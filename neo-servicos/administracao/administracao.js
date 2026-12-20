@@ -1685,3 +1685,785 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 });
+
+/* =====================================================
+   NEO ADMINISTRAÇÃO — MÓDULO CLIENTES
+   Etapa 1: cadastro, histórico, ficha e navegação
+   Armazenamento temporário: localStorage
+===================================================== */
+
+(() => {
+    "use strict";
+
+    const CLIENT_STORAGE_KEY = "neoAdministracao_clientes_v1";
+    const CONTRACT_TEMPLATE_KEY = "neoAdministracao_modeloContrato_v1";
+
+    let clients = [];
+
+    let editingClientId = null;
+
+    let selectedClientId = null;
+
+    /* ================================================
+       UTILITÁRIOS
+    ================================================ */
+
+    function clientElement(id) {
+        return document.getElementById(id);
+    }
+
+    function clientPlan() {
+        return typeof getCurrentPlan === "function"
+            ? getCurrentPlan()
+            : "start";
+    }
+
+    function clientNotify(message) {
+        if (typeof showNotification === "function") {
+            showNotification(message);
+        } else {
+            alert(message);
+        }
+    }
+
+    function clientMoney(value) {
+        return Number(value || 0).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    }
+
+    function clientEscape(value) {
+        if (typeof escapeHTML === "function") {
+            return escapeHTML(value);
+        }
+
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+    function clientCreateId() {
+        if (window.crypto && typeof crypto.randomUUID === "function") {
+            return crypto.randomUUID();
+        }
+
+        return "cliente_" + Date.now() + "_" +
+            Math.random().toString(16).slice(2);
+    }
+
+    function clientSaveStorage() {
+        try {
+            localStorage.setItem(
+                CLIENT_STORAGE_KEY,
+                JSON.stringify(clients)
+            );
+        } catch (error) {
+            console.error("Erro ao salvar clientes:", error);
+            clientNotify("Não foi possível salvar os dados neste navegador.");
+        }
+    }
+
+    function clientLoadStorage() {
+        try {
+            const saved = localStorage.getItem(CLIENT_STORAGE_KEY);
+            const parsed = saved ? JSON.parse(saved) : [];
+
+            clients = Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+            console.error("Erro ao carregar clientes:", error);
+            clients = [];
+        }
+    }
+
+    function clientFormatDate(date) {
+        if (!date) return "—";
+
+        const parsed = new Date(date + "T12:00:00");
+
+        if (Number.isNaN(parsed.getTime())) return "—";
+
+        return parsed.toLocaleDateString("pt-BR");
+    }
+
+    /* ================================================
+       NAVEGAÇÃO INTERNA DO CLIENTES
+    ================================================ */
+
+    function openClientView(viewName) {
+        const allowedViews = [
+            "inicio",
+            "cadastro",
+            "historico",
+            "contratos",
+            "pagamentos",
+            "campanhas",
+            "relatorios"
+        ];
+
+        if (!allowedViews.includes(viewName)) return;
+
+        document.querySelectorAll("[data-client-view]").forEach(view => {
+            view.hidden = view.dataset.clientView !== viewName;
+        });
+
+        if (viewName === "historico") {
+            renderClientsTable();
+        }
+
+        if (viewName === "relatorios") {
+            updateClientReports();
+        }
+
+        if (viewName === "pagamentos") {
+            updateClientPayments();
+        }
+
+        if (viewName === "contratos") {
+            updateClientContracts();
+        }
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    }
+
+    /* ================================================
+       INDICADORES DO PAINEL
+    ================================================ */
+
+    function updateClientDashboard() {
+        const total = clients.length;
+
+        const active = clients.filter(client =>
+            client.status !== "inativo"
+        ).length;
+
+        const newClients = clients.filter(client => {
+            const created = new Date(client.createdAt);
+            const now = new Date();
+
+            return created.getMonth() === now.getMonth() &&
+                created.getFullYear() === now.getFullYear();
+        }).length;
+
+        const contracts = clients.reduce((sum, client) => {
+            return sum + (Array.isArray(client.contracts)
+                ? client.contracts.length
+                : 0);
+        }, 0);
+
+        const values = {
+            clientsTotal: total,
+            clientsActive: active,
+            clientsNew: newClients,
+            clientsContracts: contracts
+        };
+
+        Object.entries(values).forEach(([id, value]) => {
+            const element = clientElement(id);
+            if (element) element.textContent = value;
+        });
+    }
+
+    /* ================================================
+       FORMULÁRIO DE CLIENTE
+    ================================================ */
+
+    function resetClientForm() {
+        const form = clientElement("clientForm");
+
+        if (!form) return;
+
+        form.reset();
+
+        const idField = clientElement("clientId");
+        if (idField) idField.value = "";
+
+        editingClientId = null;
+
+        const title = document.querySelector(
+            '[data-client-view="cadastro"] h3'
+        );
+
+        if (title) title.textContent = "Cadastrar cliente";
+    }
+
+    function fillClientForm(client) {
+        if (!client) return;
+
+        const fields = {
+            clientId: client.id,
+            clientName: client.name,
+            clientDocument: client.document,
+            clientPhone: client.phone,
+            clientEmail: client.email,
+            clientZip: client.zip,
+            clientCity: client.city,
+            clientAddress: client.address,
+            clientNeighborhood: client.neighborhood,
+            clientNotes: client.notes
+        };
+
+        Object.entries(fields).forEach(([id, value]) => {
+            const field = clientElement(id);
+            if (field) field.value = value || "";
+        });
+
+        editingClientId = client.id;
+
+        const title = document.querySelector(
+            '[data-client-view="cadastro"] h3'
+        );
+
+        if (title) title.textContent = "Editar cliente";
+    }
+
+    function handleClientFormSubmit(event) {
+        event.preventDefault();
+
+        const name = clientElement("clientName")?.value.trim();
+
+        const documentNumber =
+            clientElement("clientDocument")?.value.trim();
+
+        const phone = clientElement("clientPhone")?.value.trim();
+
+        if (!name) {
+            clientNotify("Informe o nome do cliente.");
+            return;
+        }
+
+        if (!phone) {
+            clientNotify("Informe o telefone ou WhatsApp.");
+            return;
+        }
+
+        const duplicate = clients.find(client =>
+            client.id !== editingClientId &&
+            documentNumber &&
+            client.document === documentNumber
+        );
+
+        if (duplicate) {
+            clientNotify("Já existe um cliente cadastrado com esse CPF/CNPJ.");
+            return;
+        }
+
+        const previousClient = clients.find(client =>
+            client.id === editingClientId
+        );
+
+        const clientData = {
+            id: editingClientId || clientCreateId(),
+            name,
+            document: documentNumber,
+            phone,
+            email: clientElement("clientEmail")?.value.trim() || "",
+            zip: clientElement("clientZip")?.value.trim() || "",
+            city: clientElement("clientCity")?.value.trim() || "",
+            address: clientElement("clientAddress")?.value.trim() || "",
+            neighborhood:
+                clientElement("clientNeighborhood")?.value.trim() || "",
+            notes: clientElement("clientNotes")?.value.trim() || "",
+            status: previousClient?.status || "ativo",
+            contracts: previousClient?.contracts || [],
+            createdAt: previousClient?.createdAt || new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+        };
+
+        if (editingClientId) {
+            clients = clients.map(client =>
+                client.id === editingClientId ? clientData : client
+            );
+        } else {
+            clients.push(clientData);
+        }
+
+        clientSaveStorage();
+        updateClientDashboard();
+        renderClientsTable();
+        resetClientForm();
+
+        openClientView("historico");
+
+        clientNotify(
+            previousClient
+                ? "Cadastro do cliente atualizado!"
+                : "Cliente cadastrado com sucesso!"
+        );
+    }
+
+    /* ================================================
+       HISTÓRICO E PESQUISA
+    ================================================ */
+
+    function renderClientsTable() {
+        const tbody = clientElement("clientsTableBody");
+        if (!tbody) return;
+
+        const search = (
+            clientElement("clientSearch")?.value || ""
+        ).trim().toLowerCase();
+
+        const status = clientElement("clientStatusFilter")?.value || "todos";
+
+        const filtered = clients.filter(client => {
+            const matchesSearch = [
+                client.name,
+                client.document,
+                client.phone,
+                client.email
+            ].join(" ").toLowerCase().includes(search);
+
+            const matchesStatus =
+                status === "todos" || client.status === status;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        if (!filtered.length) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="finance-empty">
+                        Nenhum cliente encontrado.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = filtered.map(client => `
+            <tr>
+                <td>
+                    <strong>${clientEscape(client.name)}</strong>
+                </td>
+                <td>${clientEscape(client.phone || "—")}</td>
+                <td>${clientEscape(client.document || "—")}</td>
+                <td>
+                    <span class="status ${client.status}">
+                        ${client.status === "inativo" ? "Inativo" : "Ativo"}
+                    </span>
+                </td>
+                <td>
+                    <button
+                        type="button"
+                        data-client-open-profile="${client.id}"
+                        class="client-secondary-button">
+                        Ver ficha
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+    /* ================================================
+       FICHA DO CLIENTE
+    ================================================ */
+
+    function openClientProfile(clientId) {
+        const client = clients.find(item => item.id === clientId);
+
+        if (!client) {
+            clientNotify("Cliente não encontrado.");
+            return;
+        }
+
+        selectedClientId = client.id;
+
+        const panel = clientElement("clientProfilePanel");
+        const name = clientElement("clientProfileName");
+        const contact = clientElement("clientProfileContact");
+        const content = clientElement("clientProfileContent");
+
+        if (name) name.textContent = client.name;
+
+        if (contact) {
+            contact.textContent =
+                `${client.phone || "Sem telefone"} • ${client.email || "Sem e-mail"}`;
+        }
+
+        if (content) {
+            content.innerHTML = `
+                <div class="client-profile-details">
+                    <p><strong>CPF/CNPJ:</strong>
+                        ${clientEscape(client.document || "Não informado")}</p>
+                    <p><strong>Telefone:</strong>
+                        ${clientEscape(client.phone || "Não informado")}</p>
+                    <p><strong>E-mail:</strong>
+                        ${clientEscape(client.email || "Não informado")}</p>
+                    <p><strong>Endereço:</strong>
+                        ${clientEscape([
+                            client.address,
+                            client.neighborhood,
+                            client.city,
+                            client.zip
+                        ].filter(Boolean).join(", ") || "Não informado")}</p>
+                    <p><strong>Observações:</strong>
+                        ${clientEscape(client.notes || "Nenhuma observação.")}</p>
+                    <p><strong>Cliente desde:</strong>
+                        ${clientFormatDate(client.createdAt.slice(0, 10))}</p>
+                    <p><strong>Contratos:</strong>
+                        ${client.contracts?.length || 0}</p>
+                </div>
+
+                <div class="client-form-actions">
+                    <button type="button"
+                        class="client-secondary-button"
+                        data-client-edit="${client.id}">
+                        Editar cadastro
+                    </button>
+
+                    <button type="button"
+                        class="client-secondary-button"
+                        data-client-toggle-status="${client.id}">
+                        ${client.status === "inativo"
+                            ? "Reativar cliente"
+                            : "Inativar cliente"}
+                    </button>
+                </div>
+            `;
+        }
+
+        if (panel) panel.hidden = false;
+
+        if (window.lucide) lucide.createIcons();
+    }
+
+    function closeClientProfile() {
+        const panel = clientElement("clientProfilePanel");
+        if (panel) panel.hidden = true;
+
+        selectedClientId = null;
+    }
+
+    function editClient(clientId) {
+        const client = clients.find(item => item.id === clientId);
+        if (!client) return;
+
+        closeClientProfile();
+        fillClientForm(client);
+        openClientView("cadastro");
+    }
+
+    function toggleClientStatus(clientId) {
+        const client = clients.find(item => item.id === clientId);
+        if (!client) return;
+
+        client.status = client.status === "inativo" ? "ativo" : "inativo";
+        client.updatedAt = new Date().toISOString();
+
+        clientSaveStorage();
+        updateClientDashboard();
+        renderClientsTable();
+        openClientProfile(clientId);
+
+        clientNotify(
+            client.status === "ativo"
+                ? "Cliente reativado."
+                : "Cliente marcado como inativo."
+        );
+    }
+
+    /* ================================================
+       CONTRATOS — BASE PARA PRÓXIMA ETAPA
+    ================================================ */
+
+    function updateClientContracts() {
+        const tbody = clientElement("clientContractsTable");
+        if (!tbody) return;
+
+        const allContracts = clients.flatMap(client =>
+            (client.contracts || []).map(contract => ({
+                ...contract,
+                clientName: client.name
+            }))
+        );
+
+        if (!allContracts.length) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="finance-empty">
+                        Nenhum contrato cadastrado ainda.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = allContracts.map(contract => `
+            <tr>
+                <td>${clientEscape(contract.clientName)}</td>
+                <td>${clientEscape(contract.description || "—")}</td>
+                <td>${clientFormatDate(contract.date)}</td>
+                <td>${clientFormatDate(contract.serviceDate)}</td>
+                <td>${clientMoney(contract.value)}</td>
+                <td>${clientEscape(contract.status || "Em andamento")}</td>
+            </tr>
+        `).join("");
+    }
+
+    /* ================================================
+       PAGAMENTOS — BASE PARA PRÓXIMA ETAPA
+    ================================================ */
+
+    function updateClientPayments() {
+        const tbody = clientElement("clientPaymentsTable");
+
+        if (tbody) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="finance-empty">
+                        Os pagamentos serão exibidos aqui quando os contratos
+                        e parcelas forem implementados.
+                    </td>
+                </tr>
+            `;
+        }
+
+        const values = {
+            clientPaymentsTotal: clientMoney(0),
+            clientPaymentsReceived: clientMoney(0),
+            clientPaymentsPending: clientMoney(0),
+            clientPaymentsOverdue: clientMoney(0)
+        };
+
+        Object.entries(values).forEach(([id, value]) => {
+            const element = clientElement(id);
+            if (element) element.textContent = value;
+        });
+    }
+
+    /* ================================================
+       RELATÓRIOS INICIAIS
+    ================================================ */
+
+    function updateClientReports() {
+        const now = new Date();
+
+        const newClients = clients.filter(client => {
+            const created = new Date(client.createdAt);
+
+            return created.getMonth() === now.getMonth() &&
+                created.getFullYear() === now.getFullYear();
+        }).length;
+
+        const contracts = clients.reduce((sum, client) =>
+            sum + (client.contracts?.length || 0), 0
+        );
+
+        const reportValues = {
+            reportReturningClients: 0,
+            reportNewClients: newClients,
+            reportContracts: contracts,
+            reportContractValue: clientMoney(0)
+        };
+
+        Object.entries(reportValues).forEach(([id, value]) => {
+            const element = clientElement(id);
+            if (element) element.textContent = value;
+        });
+    }
+
+    /* ================================================
+       MODELO DE CONTRATO — ELITE
+    ================================================ */
+
+    function saveContractTemplate() {
+        if (clientPlan() !== "elite") {
+            clientNotify("O gerador personalizado de contratos é exclusivo do ELITE.");
+            return;
+        }
+
+        const name = clientElement("contractTemplateName")?.value.trim();
+        const content = clientElement("contractTemplateText")?.value.trim();
+
+        if (!name || !content) {
+            clientNotify("Informe o nome e o conteúdo do modelo.");
+            return;
+        }
+
+        try {
+            localStorage.setItem(CONTRACT_TEMPLATE_KEY, JSON.stringify({
+                name,
+                content,
+                updatedAt: new Date().toISOString()
+            }));
+
+            clientNotify("Modelo de contrato salvo neste navegador!");
+        } catch (error) {
+            console.error(error);
+            clientNotify("Não foi possível salvar o modelo.");
+        }
+    }
+
+    function loadContractTemplate() {
+        const nameField = clientElement("contractTemplateName");
+        const contentField = clientElement("contractTemplateText");
+
+        if (!nameField || !contentField) return;
+
+        try {
+            const saved = localStorage.getItem(CONTRACT_TEMPLATE_KEY);
+            if (!saved) return;
+
+            const template = JSON.parse(saved);
+
+            nameField.value = template.name || "";
+            contentField.value = template.content || "";
+        } catch (error) {
+            console.error("Erro ao carregar modelo de contrato:", error);
+        }
+    }
+
+    /* ================================================
+       AÇÕES DOS BOTÕES
+    ================================================ */
+
+    document.addEventListener("click", event => {
+        const viewButton = event.target.closest("[data-client-view-open]");
+
+        if (viewButton) {
+            openClientView(viewButton.dataset.clientViewOpen);
+            return;
+        }
+
+        const actionButton = event.target.closest("[data-client-action]");
+
+        if (actionButton) {
+            const action = actionButton.dataset.clientAction;
+
+            switch (action) {
+                case "novo-cliente":
+                    resetClientForm();
+                    openClientView("cadastro");
+                    break;
+
+                case "voltar":
+                    closeClientProfile();
+                    openClientView("inicio");
+                    break;
+
+                case "fechar-ficha":
+                    closeClientProfile();
+                    break;
+
+                case "novo-contrato":
+                    openClientView("contratos");
+                    clientNotify("Na próxima etapa vamos implementar o cadastro completo de contratos.");
+                    break;
+
+                case "abrir-gerador":
+                    if (clientPlan() !== "elite") {
+                        clientNotify("O gerador de contratos personalizados é exclusivo do plano ELITE.");
+                        return;
+                    }
+
+                    const generator = clientElement("clientContractGenerator");
+
+                    if (generator) {
+                        generator.hidden = false;
+                        generator.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        });
+                    }
+                    break;
+
+                case "tutorial-contrato":
+                    clientNotify("O tutorial interativo do gerador será implementado na etapa do Neo Wave.");
+                    break;
+
+                case "salvar-modelo":
+                    saveContractTemplate();
+                    break;
+            }
+
+            return;
+        }
+
+        const profileButton = event.target.closest("[data-client-open-profile]");
+
+        if (profileButton) {
+            openClientProfile(profileButton.dataset.clientOpenProfile);
+            return;
+        }
+
+        const editButton = event.target.closest("[data-client-edit]");
+
+        if (editButton) {
+            editClient(editButton.dataset.clientEdit);
+            return;
+        }
+
+        const statusButton = event.target.closest("[data-client-toggle-status]");
+
+        if (statusButton) {
+            toggleClientStatus(statusButton.dataset.clientToggleStatus);
+            return;
+        }
+
+        const campaignButton = event.target.closest("[data-campaign-type]");
+
+        if (campaignButton) {
+            const campaignNames = {
+                reativacao: "Reativação de clientes",
+                ofertas: "Ofertas especiais",
+                fidelizacao: "Fidelização de clientes",
+                lembretes: "Lembretes"
+            };
+
+            const campaignName =
+                campaignNames[campaignButton.dataset.campaignType] ||
+                "Campanha";
+
+            clientNotify(
+                `${campaignName}: a seleção de clientes e o envio serão implementados na próxima etapa.`
+            );
+        }
+    });
+
+    /* ================================================
+       EVENTOS DOS FORMULÁRIOS E FILTROS
+    ================================================ */
+
+    const clientForm = clientElement("clientForm");
+
+    if (clientForm) {
+        clientForm.addEventListener("submit", handleClientFormSubmit);
+    }
+
+    const clientSearch = clientElement("clientSearch");
+
+    if (clientSearch) {
+        clientSearch.addEventListener("input", renderClientsTable);
+    }
+
+    const clientStatusFilter = clientElement("clientStatusFilter");
+
+    if (clientStatusFilter) {
+        clientStatusFilter.addEventListener("change", renderClientsTable);
+    }
+
+    /* ================================================
+       INICIALIZAÇÃO DO MÓDULO
+    ================================================ */
+
+    function initializeClientsModule() {
+        clientLoadStorage();
+        updateClientDashboard();
+        renderClientsTable();
+        loadContractTemplate();
+
+        openClientView("inicio");
+
+        console.log("Módulo Clientes inicializado.");
+    }
+
+    initializeClientsModule();
+
+})();
