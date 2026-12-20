@@ -1025,201 +1025,826 @@
                  CLIENTES
             ================================== -->
 
-            <section class="page" id="clientes">
-
-               
 <!-- =========================================
-     CLIENTES — NEO ADMINISTRAÇÃO
+     NEO CLIENTES — CENTRAL DE GESTÃO
 ========================================= -->
 
 <section class="page" id="clientes">
 
-    <!-- CABEÇALHO -->
+    <!-- CABEÇALHO PRINCIPAL -->
     <div class="finance-header">
-
         <div>
-            <span class="system-name">GESTÃO DE CLIENTES</span>
-            <h2>Clientes</h2>
-            <p>Cadastre, organize e acompanhe seus clientes e contratações.</p>
+            <span class="system-name">RELACIONAMENTO E GESTÃO</span>
+            <h2>Central de Clientes</h2>
+            <p>Organize seus clientes, acompanhe contratações e fortaleça seus relacionamentos.</p>
         </div>
 
-        <button class="finance-primary-button" id="newClientButton">
+        <button type="button" class="finance-primary-button"
+                data-client-action="novo-cliente">
             <i data-lucide="user-plus"></i>
-            Novo cliente
+            Cadastrar cliente
         </button>
-
     </div>
 
+    <!-- PAINEL PRINCIPAL -->
+    <div class="client-home" data-client-view="inicio">
 
-    <!-- INDICADORES -->
-    <div class="finance-summary">
+        <!-- INDICADORES -->
+        <div class="finance-summary">
 
-        <div class="finance-card">
-
-            <div class="finance-card-icon balance">
-                <i data-lucide="users"></i>
+            <div class="finance-card">
+                <div class="finance-card-icon balance">
+                    <i data-lucide="users"></i>
+                </div>
+                <span>Total de clientes</span>
+                <h3 id="clientsTotal">0</h3>
             </div>
 
-            <span>Total de clientes</span>
-            <h3 id="clientsTotal">0</h3>
+            <div class="finance-card">
+                <div class="finance-card-icon income">
+                    <i data-lucide="user-check"></i>
+                </div>
+                <span>Clientes ativos</span>
+                <h3 id="clientsActive">0</h3>
+            </div>
+
+            <div class="finance-card">
+                <div class="finance-card-icon pending">
+                    <i data-lucide="user-plus"></i>
+                </div>
+                <span>Novos neste mês</span>
+                <h3 id="clientsNew">0</h3>
+            </div>
+
+            <div class="finance-card">
+                <div class="finance-card-icon expense">
+                    <i data-lucide="file-text"></i>
+                </div>
+                <span>Contratos registrados</span>
+                <h3 id="clientsContracts">0</h3>
+            </div>
 
         </div>
 
-        <div class="finance-card">
-
-            <div class="finance-card-icon income">
-                <i data-lucide="user-check"></i>
-            </div>
-
-            <span>Clientes ativos</span>
-            <h3 id="clientsActive">0</h3>
-
-        </div>
-
-        <div class="finance-card">
-
-            <div class="finance-card-icon pending">
-                <i data-lucide="user-plus"></i>
-            </div>
-
-            <span>Novos clientes no mês</span>
-            <h3 id="clientsNew">0</h3>
-
-        </div>
-
-        <div class="finance-card">
-
-            <div class="finance-card-icon expense">
-                <i data-lucide="repeat"></i>
-            </div>
-
-            <span>Contratações registradas</span>
-            <h3 id="clientsContracts">0</h3>
-
-        </div>
-
-    </div>
-
-
-    <!-- FERRAMENTAS -->
-    <div class="finance-table-panel">
-
-        <div class="finance-table-header">
-
+        <!-- ACESSOS ÀS ÁREAS -->
+        <div class="client-section-heading">
             <div>
-                <h3>Lista de clientes</h3>
-                <p>Pesquise e gerencie seus clientes cadastrados.</p>
+                <h3>O que você deseja acessar?</h3>
+                <p>Escolha uma área para continuar.</p>
             </div>
-
-            <select id="clientStatusFilter">
-                <option value="todos">Todos os clientes</option>
-                <option value="ativo">Ativos</option>
-                <option value="inativo">Inativos</option>
-            </select>
-
         </div>
 
+        <div class="client-module-grid">
 
-        <!-- PESQUISA -->
-        <div class="client-search">
+            <button type="button" class="client-module-card"
+                    data-client-view-open="cadastro">
+                <div class="client-module-icon">
+                    <i data-lucide="user-round-plus"></i>
+                </div>
+                <strong>Cadastrar cliente</strong>
+                <span>Adicione clientes e mantenha os dados organizados.</span>
+                <small>Acesso básico</small>
+            </button>
 
-            <i data-lucide="search"></i>
+            <button type="button" class="client-module-card"
+                    data-client-view-open="historico">
+                <div class="client-module-icon">
+                    <i data-lucide="contact-round"></i>
+                </div>
+                <strong>Histórico de clientes</strong>
+                <span>Consulte fichas, contratações e relacionamento.</span>
+                <small class="client-plan-pro">PRO / ELITE</small>
+            </button>
 
-            <input
-                type="search"
-                id="clientSearch"
-                placeholder="Pesquisar por nome, CPF/CNPJ ou telefone..."
-            >
+            <button type="button" class="client-module-card"
+                    data-client-view-open="contratos">
+                <div class="client-module-icon">
+                    <i data-lucide="file-signature"></i>
+                </div>
+                <strong>Contratos</strong>
+                <span>Organize contratos e acompanhe cada contratação.</span>
+                <small class="client-plan-pro">PRO / ELITE</small>
+            </button>
 
-        </div>
+            <button type="button" class="client-module-card"
+                    data-client-view-open="pagamentos">
+                <div class="client-module-icon">
+                    <i data-lucide="wallet"></i>
+                </div>
+                <strong>Pagamentos</strong>
+                <span>Acompanhe valores recebidos, parcelas e pendências.</span>
+                <small class="client-plan-pro">PRO / ELITE</small>
+            </button>
 
+            <button type="button" class="client-module-card"
+                    data-client-view-open="campanhas">
+                <div class="client-module-icon">
+                    <i data-lucide="megaphone"></i>
+                </div>
+                <strong>Campanhas</strong>
+                <span>Crie oportunidades para trazer clientes de volta.</span>
+                <small class="client-plan-pro">PRO / ELITE</small>
+            </button>
 
-        <!-- TABELA -->
-        <div class="finance-table-wrapper">
-
-            <table class="finance-table">
-
-                <thead>
-                    <tr>
-                        <th>Cliente</th>
-                        <th>CPF/CNPJ</th>
-                        <th>Telefone</th>
-                        <th>Contratações</th>
-                        <th>Cadastro</th>
-                        <th>Status</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-
-                <tbody id="clientsTableBody">
-
-                    <tr>
-                        <td colspan="7" class="finance-empty">
-                            Nenhum cliente cadastrado.
-                        </td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
-
-
-    <!-- RECURSOS PRO E ELITE -->
-    <div class="client-advanced-panel" data-plan-feature="pro">
-
-        <div class="finance-dashboard-header">
-
-            <div>
-                <h3>Relacionamento com clientes</h3>
-                <p>Acompanhe o histórico e o desempenho dos seus clientes.</p>
-            </div>
-
-            <span class="finance-plan-label">PRO / ELITE</span>
-
-        </div>
-
-        <div class="client-advanced-grid">
-
-            <div class="client-advanced-card">
-                <i data-lucide="calendar-clock"></i>
-                <strong>Lembretes</strong>
-                <span>Acompanhe retornos e atendimentos.</span>
-            </div>
-
-            <div class="client-advanced-card">
-                <i data-lucide="history"></i>
-                <strong>Histórico completo</strong>
-                <span>Veja todas as contratações e pagamentos.</span>
-            </div>
-
-            <div class="client-advanced-card">
-                <i data-lucide="chart-no-axes-combined"></i>
+            <button type="button" class="client-module-card"
+                    data-client-view-open="relatorios">
+                <div class="client-module-icon">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                </div>
                 <strong>Relatórios</strong>
-                <span>Acompanhe o relacionamento comercial.</span>
+                <span>Analise seus clientes e resultados comerciais.</span>
+                <small class="client-plan-pro">PRO / ELITE</small>
+            </button>
+
+        </div>
+
+        <!-- DESTAQUE ELITE -->
+        <div class="client-elite-panel" data-plan-feature="elite">
+            <div>
+                <span class="finance-plan-label">RECURSO ELITE</span>
+                <h3>Inteligência de relacionamento com Neo Wave</h3>
+                <p>
+                    Identifique oportunidades, clientes que podem voltar
+                    a comprar e descubra quais relacionamentos merecem atenção.
+                </p>
             </div>
+            <i data-lucide="sparkles"></i>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         CADASTRO DE CLIENTES
+    ====================================== -->
+
+    <div class="client-subview" data-client-view="cadastro" hidden>
+
+        <div class="client-view-header">
+            <button type="button" class="client-back-button"
+                    data-client-action="voltar">
+                <i data-lucide="arrow-left"></i>
+                Voltar
+            </button>
+
+            <div>
+                <h3>Cadastrar cliente</h3>
+                <p>Preencha os dados para criar uma nova ficha.</p>
+            </div>
+        </div>
+
+        <div class="finance-table-panel">
+
+            <form id="clientForm">
+
+                <input type="hidden" id="clientId">
+
+                <div class="client-form-section">
+                    <h4><i data-lucide="user"></i> Dados pessoais</h4>
+
+                    <div class="client-form-grid">
+
+                        <div class="finance-form-group">
+                            <label for="clientName">Nome completo *</label>
+                            <input type="text" id="clientName"
+                                   placeholder="Nome do cliente" required>
+                        </div>
+
+                        <div class="finance-form-group">
+                            <label for="clientDocument">CPF ou CNPJ</label>
+                            <input type="text" id="clientDocument"
+                                   placeholder="Documento do cliente">
+                        </div>
+
+                        <div class="finance-form-group">
+                            <label for="clientPhone">Telefone / WhatsApp *</label>
+                            <input type="tel" id="clientPhone"
+                                   placeholder="(00) 00000-0000" required>
+                        </div>
+
+                        <div class="finance-form-group">
+                            <label for="clientEmail">E-mail</label>
+                            <input type="email" id="clientEmail"
+                                   placeholder="cliente@email.com">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="client-form-section">
+                    <h4><i data-lucide="map-pin"></i> Endereço</h4>
+
+                    <div class="client-form-grid">
+
+                        <div class="finance-form-group">
+                            <label for="clientZip">CEP</label>
+                            <input type="text" id="clientZip"
+                                   placeholder="00000-000">
+                        </div>
+
+                        <div class="finance-form-group">
+                            <label for="clientCity">Cidade</label>
+                            <input type="text" id="clientCity"
+                                   placeholder="Cidade">
+                        </div>
+
+                        <div class="finance-form-group">
+                            <label for="clientAddress">Endereço</label>
+                            <input type="text" id="clientAddress"
+                                   placeholder="Rua, avenida, número">
+                        </div>
+
+                        <div class="finance-form-group">
+                            <label for="clientNeighborhood">Bairro</label>
+                            <input type="text" id="clientNeighborhood"
+                                   placeholder="Bairro">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="client-form-section">
+                    <h4><i data-lucide="notebook-pen"></i> Observações</h4>
+
+                    <div class="finance-form-group">
+                        <label for="clientNotes">Anotações sobre o cliente</label>
+                        <textarea id="clientNotes" rows="4"
+                                  placeholder="Informações adicionais..."></textarea>
+                    </div>
+                </div>
+
+                <div class="client-form-actions">
+                    <button type="button" class="client-secondary-button"
+                            data-client-action="voltar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="finance-primary-button">
+                        <i data-lucide="save"></i>
+                        Salvar cliente
+                    </button>
+                </div>
+
+            </form>
 
         </div>
 
     </div>
 
 
-    <!-- RECURSOS ELITE -->
-    <div class="client-elite-panel" data-plan-feature="elite">
+    <!-- =====================================
+         HISTÓRICO DE CLIENTES
+    ====================================== -->
 
-        <div>
-            <span class="finance-plan-label">ELITE</span>
-            <h3>Inteligência de clientes</h3>
+    <div class="client-subview" data-client-view="historico" hidden>
+
+        <div class="client-view-header">
+            <button type="button" class="client-back-button"
+                    data-client-action="voltar">
+                <i data-lucide="arrow-left"></i>
+                Voltar
+            </button>
+
+            <div>
+                <h3>Histórico de clientes</h3>
+                <p>Pesquise clientes e consulte suas fichas.</p>
+            </div>
+        </div>
+
+        <div class="finance-table-panel" data-plan-feature="pro">
+
+            <div class="finance-table-header">
+                <div>
+                    <h3>Clientes cadastrados</h3>
+                    <p>Consulte o histórico e o relacionamento de cada cliente.</p>
+                </div>
+
+                <select id="clientStatusFilter">
+                    <option value="todos">Todos os clientes</option>
+                    <option value="ativo">Ativos</option>
+                    <option value="inativo">Inativos</option>
+                </select>
+            </div>
+
+            <div class="client-search">
+                <i data-lucide="search"></i>
+                <input type="search" id="clientSearch"
+                       placeholder="Pesquisar por nome, CPF/CNPJ ou telefone...">
+            </div>
+
+            <div class="finance-table-wrapper">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>CPF/CNPJ</th>
+                            <th>Telefone</th>
+                            <th>Contratos</th>
+                            <th>Cadastro</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientsTableBody">
+                        <tr>
+                            <td colspan="7" class="finance-empty">
+                                Nenhum cliente cadastrado.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="client-start-message" data-plan-feature="start">
+            <i data-lucide="lock"></i>
+            <h3>Tenha uma visão completa dos seus clientes</h3>
             <p>
-                Análises de recorrência, clientes inativos,
-                melhores clientes e oportunidades de vendas com Neo Wave.
+                O histórico completo, as fichas detalhadas e o acompanhamento
+                de contratações estão disponíveis nos planos PRO e ELITE.
             </p>
         </div>
 
-        <i data-lucide="sparkles"></i>
+        <!-- FICHA INDIVIDUAL -->
+        <div class="client-profile-panel" id="clientProfilePanel" hidden>
+
+            <div class="client-profile-header">
+                <div>
+                    <span class="system-name">FICHA DO CLIENTE</span>
+                    <h3 id="clientProfileName">Nome do cliente</h3>
+                    <p id="clientProfileContact">Contato do cliente</p>
+                </div>
+
+                <button type="button" class="client-secondary-button"
+                        data-client-action="fechar-ficha">
+                    Fechar ficha
+                </button>
+            </div>
+
+            <div class="client-profile-tabs">
+                <button type="button" data-client-profile-tab="dados">
+                    Dados pessoais
+                </button>
+                <button type="button" data-client-profile-tab="contratos">
+                    Contratos
+                </button>
+                <button type="button" data-client-profile-tab="pagamentos">
+                    Pagamentos
+                </button>
+                <button type="button" data-client-profile-tab="anotacoes">
+                    Anotações
+                </button>
+            </div>
+
+            <div id="clientProfileContent">
+                <p>Selecione uma área da ficha para consultar as informações.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         CONTRATOS
+    ====================================== -->
+
+    <div class="client-subview" data-client-view="contratos" hidden>
+
+        <div class="client-view-header">
+            <button type="button" class="client-back-button"
+                    data-client-action="voltar">
+                <i data-lucide="arrow-left"></i>
+                Voltar
+            </button>
+
+            <div>
+                <h3>Contratos e contratações</h3>
+                <p>Registre serviços contratados e acompanhe cada negociação.</p>
+            </div>
+
+            <button type="button" class="finance-primary-button"
+                    data-client-action="novo-contrato">
+                <i data-lucide="plus"></i>
+                Novo contrato
+            </button>
+        </div>
+
+        <div class="finance-table-panel" data-plan-feature="pro">
+
+            <div class="finance-table-header">
+                <div>
+                    <h3>Contratos registrados</h3>
+                    <p>Um cliente pode ter vários contratos.</p>
+                </div>
+            </div>
+
+            <div class="finance-table-wrapper">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Serviço</th>
+                            <th>Data do contrato</th>
+                            <th>Data do serviço</th>
+                            <th>Valor total</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientContractsTable">
+                        <tr>
+                            <td colspan="7" class="finance-empty">
+                                Nenhum contrato registrado.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- GERADOR DE CONTRATOS ELITE -->
+        <div class="client-contract-generator" data-plan-feature="elite">
+
+            <div class="client-generator-icon">
+                <i data-lucide="file-signature"></i>
+            </div>
+
+            <div class="client-generator-content">
+                <span class="finance-plan-label">RECURSO ELITE</span>
+                <h3>Gerador de contratos personalizados</h3>
+                <p>
+                    Utilize seu próprio modelo de contrato, configure campos
+                    automáticos e gere documentos preenchidos com os dados
+                    do cliente e da contratação.
+                </p>
+
+                <button type="button" class="finance-primary-button"
+                        data-client-action="abrir-gerador">
+                    <i data-lucide="file-plus-2"></i>
+                    Configurar gerador
+                </button>
+            </div>
+
+        </div>
+
+        <!-- CONFIGURAÇÃO DO GERADOR -->
+        <div class="client-generator-setup" id="clientContractGenerator" hidden>
+
+            <div class="client-view-header">
+                <div>
+                    <h3>Configurar modelo de contrato</h3>
+                    <p>Prepare seu documento para preenchimento automático.</p>
+                </div>
+            </div>
+
+            <div class="client-tutorial-notice">
+                <i data-lucide="graduation-cap"></i>
+                <div>
+                    <strong>Primeiro acesso? Veja o tutorial do Neo Wave.</strong>
+                    <p>
+                        Aprenda a preparar seu modelo, inserir variáveis
+                        e gerar contratos corretamente.
+                    </p>
+                    <button type="button" data-client-action="tutorial-contrato">
+                        Assistir ao tutorial
+                    </button>
+                </div>
+            </div>
+
+            <div class="finance-table-panel">
+
+                <div class="finance-form-group">
+                    <label for="contractTemplateName">Nome do modelo</label>
+                    <input type="text" id="contractTemplateName"
+                           placeholder="Ex.: Contrato de prestação de serviço">
+                </div>
+
+                <div class="finance-form-group">
+                    <label for="contractTemplateText">Texto do contrato</label>
+                    <textarea id="contractTemplateText" rows="12"
+                        placeholder="Cole aqui o texto do seu modelo de contrato..."></textarea>
+                </div>
+
+                <p class="client-variable-help">
+                    Variáveis disponíveis:
+                    [NOME], [CPF_CNPJ], [TELEFONE], [DATA_CONTRATO],
+                    [DATA_SERVICO], [DESCRICAO_SERVICO], [VALOR],
+                    [FORMA_PAGAMENTO].
+                </p>
+
+                <button type="button" class="finance-primary-button"
+                        data-client-action="salvar-modelo">
+                    <i data-lucide="save"></i>
+                    Salvar modelo
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="client-start-message" data-plan-feature="start">
+            <i data-lucide="lock"></i>
+            <h3>Organize suas contratações</h3>
+            <p>
+                O gerenciamento de contratos e o histórico de contratações
+                estão disponíveis nos planos PRO e ELITE.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         PAGAMENTOS
+    ====================================== -->
+
+    <div class="client-subview" data-client-view="pagamentos" hidden>
+
+        <div class="client-view-header">
+            <button type="button" class="client-back-button"
+                    data-client-action="voltar">
+                <i data-lucide="arrow-left"></i>
+                Voltar
+            </button>
+
+            <div>
+                <h3>Pagamentos de clientes</h3>
+                <p>Acompanhe recebimentos, parcelas e valores pendentes.</p>
+            </div>
+        </div>
+
+        <div class="finance-summary" data-plan-feature="pro">
+
+            <div class="finance-card">
+                <span>Total contratado</span>
+                <h3 id="clientPaymentsTotal">R$ 0,00</h3>
+            </div>
+
+            <div class="finance-card">
+                <span>Total recebido</span>
+                <h3 id="clientPaymentsReceived">R$ 0,00</h3>
+            </div>
+
+            <div class="finance-card">
+                <span>Valores pendentes</span>
+                <h3 id="clientPaymentsPending">R$ 0,00</h3>
+            </div>
+
+            <div class="finance-card">
+                <span>Parcelas em atraso</span>
+                <h3 id="clientPaymentsOverdue">0</h3>
+            </div>
+
+        </div>
+
+        <div class="finance-table-panel" data-plan-feature="pro">
+
+            <div class="finance-table-header">
+                <div>
+                    <h3>Controle de recebimentos</h3>
+                    <p>Consulte os pagamentos vinculados aos contratos.</p>
+                </div>
+
+                <select id="clientPaymentFilter">
+                    <option value="todos">Todos</option>
+                    <option value="pendente">Pendentes</option>
+                    <option value="pago">Pagos</option>
+                    <option value="atrasado">Em atraso</option>
+                </select>
+            </div>
+
+            <div class="finance-table-wrapper">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Contrato</th>
+                            <th>Vencimento</th>
+                            <th>Valor</th>
+                            <th>Recebido</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientPaymentsTable">
+                        <tr>
+                            <td colspan="7" class="finance-empty">
+                                Nenhum pagamento registrado.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="client-start-message" data-plan-feature="start">
+            <i data-lucide="lock"></i>
+            <h3>Controle seus recebimentos</h3>
+            <p>
+                O controle de parcelas, valores pendentes e integração
+                financeira está disponível nos planos PRO e ELITE.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         CAMPANHAS
+    ====================================== -->
+
+    <div class="client-subview" data-client-view="campanhas" hidden>
+
+        <div class="client-view-header">
+            <button type="button" class="client-back-button"
+                    data-client-action="voltar">
+                <i data-lucide="arrow-left"></i>
+                Voltar
+            </button>
+
+            <div>
+                <h3>Campanhas e relacionamento</h3>
+                <p>Transforme antigos contatos em novas oportunidades.</p>
+            </div>
+        </div>
+
+        <div class="client-campaign-intro" data-plan-feature="pro">
+            <div>
+                <span class="finance-plan-label">PRO / ELITE</span>
+                <h3>Seus próximos clientes podem estar na sua própria carteira.</h3>
+                <p>
+                    Encontre clientes que precisam de um novo contato,
+                    organize campanhas e acompanhe oportunidades.
+                </p>
+            </div>
+            <i data-lucide="send"></i>
+        </div>
+
+        <div class="client-campaign-grid" data-plan-feature="pro">
+
+            <button type="button" class="client-campaign-card"
+                    data-campaign-type="reativacao">
+                <i data-lucide="refresh-ccw"></i>
+                <strong>Reativação</strong>
+                <span>Clientes que estão há algum tempo sem contratar.</span>
+            </button>
+
+            <button type="button" class="client-campaign-card"
+                    data-campaign-type="ofertas">
+                <i data-lucide="tag"></i>
+                <strong>Ofertas especiais</strong>
+                <span>Organize ações para divulgar ofertas e novidades.</span>
+            </button>
+
+            <button type="button" class="client-campaign-card"
+                    data-campaign-type="fidelizacao">
+                <i data-lucide="heart-handshake"></i>
+                <strong>Fidelização</strong>
+                <span>Valorize quem já compra com sua empresa.</span>
+            </button>
+
+            <button type="button" class="client-campaign-card"
+                    data-campaign-type="lembretes">
+                <i data-lucide="bell-ring"></i>
+                <strong>Lembretes</strong>
+                <span>Organize retornos e contatos importantes.</span>
+            </button>
+
+        </div>
+
+        <div class="finance-table-panel" data-plan-feature="pro">
+
+            <div class="finance-table-header">
+                <div>
+                    <h3>Central de oportunidades</h3>
+                    <p>Clientes e situações que merecem sua atenção.</p>
+                </div>
+            </div>
+
+            <div id="clientOpportunitiesList" class="client-opportunities-list">
+                <p class="finance-empty">
+                    Suas oportunidades aparecerão aqui.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="client-start-message" data-plan-feature="start">
+            <i data-lucide="lock"></i>
+            <h3>Não perca oportunidades de novas vendas</h3>
+            <p>
+                Campanhas, reativação de clientes e central de oportunidades
+                são recursos dos planos PRO e ELITE.
+            </p>
+        </div>
+
+        <div class="client-campaign-elite" data-plan-feature="elite">
+            <i data-lucide="sparkles"></i>
+            <div>
+                <span class="finance-plan-label">ELITE</span>
+                <h3>Campanhas inteligentes com Neo Wave</h3>
+                <p>
+                    Receba sugestões de público, oportunidades e ações
+                    de relacionamento com base nos dados da sua empresa.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         RELATÓRIOS
+    ====================================== -->
+
+    <div class="client-subview" data-client-view="relatorios" hidden>
+
+        <div class="client-view-header">
+            <button type="button" class="client-back-button"
+                    data-client-action="voltar">
+                <i data-lucide="arrow-left"></i>
+                Voltar
+            </button>
+
+            <div>
+                <h3>Relatórios de clientes</h3>
+                <p>Entenda o comportamento e os resultados da sua carteira.</p>
+            </div>
+        </div>
+
+        <div class="finance-table-panel" data-plan-feature="pro">
+
+            <div class="finance-table-header">
+                <div>
+                    <h3>Indicadores de relacionamento</h3>
+                    <p>Resumo do desempenho da sua base de clientes.</p>
+                </div>
+
+                <select id="clientReportPeriod">
+                    <option value="mes">Este mês</option>
+                    <option value="trimestre">Últimos 3 meses</option>
+                    <option value="semestre">Últimos 6 meses</option>
+                    <option value="ano">Este ano</option>
+                </select>
+            </div>
+
+            <div class="client-report-grid">
+
+                <div class="client-report-card">
+                    <span>Clientes recorrentes</span>
+                    <h3 id="reportReturningClients">0</h3>
+                </div>
+
+                <div class="client-report-card">
+                    <span>Novos clientes</span>
+                    <h3 id="reportNewClients">0</h3>
+                </div>
+
+                <div class="client-report-card">
+                    <span>Contratações realizadas</span>
+                    <h3 id="reportContracts">0</h3>
+                </div>
+
+                <div class="client-report-card">
+                    <span>Valor contratado</span>
+                    <h3 id="reportContractValue">R$ 0,00</h3>
+                </div>
+
+            </div>
+
+            <div class="client-report-chart">
+                <canvas id="clientReportChart"></canvas>
+            </div>
+
+        </div>
+
+        <div class="client-start-message" data-plan-feature="start">
+            <i data-lucide="lock"></i>
+            <h3>Conheça melhor seus resultados</h3>
+            <p>
+                Relatórios de recorrência, desempenho e contratações
+                estão disponíveis nos planos PRO e ELITE.
+            </p>
+        </div>
+
+        <div class="client-report-elite" data-plan-feature="elite">
+            <i data-lucide="brain-circuit"></i>
+            <div>
+                <span class="finance-plan-label">ELITE</span>
+                <h3>Análise inteligente de clientes</h3>
+                <p>
+                    Identifique seus melhores clientes, oportunidades de retorno
+                    e tendências de relacionamento com a análise do Neo Wave.
+                </p>
+            </div>
+        </div>
 
     </div>
 
