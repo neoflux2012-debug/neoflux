@@ -675,3 +675,890 @@ button {
     }
 
 }
+
+
+/* =========================================================
+   NEO ADMINISTRAÇÃO — FUNCIONÁRIOS E CONTROLE DE PONTO
+   Complemento visual. Mantém os IDs usados pelo HTML/JS.
+========================================================= */
+
+/* Cabeçalhos e ações dos módulos */
+#funcionarios,
+#ponto,
+#controle-ponto,
+#pagina-funcionarios,
+#pagina-ponto {
+    width: 100%;
+    min-width: 0;
+}
+
+#funcionarios .module-header,
+#ponto .module-header,
+#controle-ponto .module-header,
+#pagina-funcionarios .module-header,
+#pagina-ponto .module-header {
+    margin-bottom: 22px;
+}
+
+.module-title,
+.section-heading,
+.page-section-heading,
+.funcionarios-header,
+.ponto-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.module-title h2,
+.section-heading h2,
+.page-section-heading h2,
+.funcionarios-header h2,
+.ponto-header h2 {
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.45px;
+}
+
+.module-title p,
+.section-heading p,
+.page-section-heading p,
+.funcionarios-header p,
+.ponto-header p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+/* Botões padronizados */
+#funcionarios button,
+#ponto button,
+#controle-ponto button,
+#pagina-funcionarios button,
+#pagina-ponto button {
+    font-family: inherit;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-danger,
+.btn-success,
+.btn-warning,
+#btn-ponto-entrada,
+#btn-ponto-saida {
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.btn-primary,
+#funcionarios .btn-primary,
+#ponto .btn-primary {
+    color: #fff;
+    background: linear-gradient(110deg, var(--primary-dark), var(--primary));
+    box-shadow: 0 5px 13px rgba(97, 52, 160, .16);
+}
+
+.btn-primary:hover,
+#funcionarios .btn-primary:hover,
+#ponto .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 17px rgba(97, 52, 160, .22);
+}
+
+.btn-secondary,
+.btn-outline {
+    color: var(--primary-dark);
+    background: #F7F3FB;
+    border: 1px solid #E9DFF4;
+}
+
+.btn-secondary:hover,
+.btn-outline:hover {
+    background: #EFE7F8;
+}
+
+.btn-danger {
+    color: #B42335;
+    background: #FFF0F1;
+    border: 1px solid #F8D7DB;
+}
+
+.btn-success {
+    color: #167647;
+    background: #EAF8F0;
+    border: 1px solid #CDEEDB;
+}
+
+.btn-warning {
+    color: #946200;
+    background: #FFF7E5;
+    border: 1px solid #F5E4B7;
+}
+
+button:disabled,
+button[disabled] {
+    opacity: .48;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Indicadores de funcionários e folha */
+#funcionarios-total,
+#funcionarios-ativos,
+#funcionarios-inativos,
+#funcionarios-folha {
+    font-variant-numeric: tabular-nums;
+}
+
+#funcionarios .dashboard-cards,
+#funcionarios .stats-grid,
+#funcionarios .employee-stats,
+#funcionarios .funcionarios-cards,
+#funcionarios .resumo-funcionarios {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0 24px;
+}
+
+#funcionarios .dashboard-card,
+#funcionarios .stat-card,
+#funcionarios .employee-stat,
+#funcionarios .funcionario-card {
+    min-width: 0;
+    min-height: 112px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+#funcionarios .stat-card span,
+#funcionarios .employee-stat span,
+#funcionarios .funcionario-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+#funcionarios .stat-card strong,
+#funcionarios .employee-stat strong,
+#funcionarios .funcionario-card strong {
+    display: block;
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+/* Busca e filtros */
+.module-toolbar,
+.table-toolbar,
+.filters-row,
+.search-filter-row,
+.funcionarios-filtros,
+.ponto-filtros {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.search-box,
+.input-search,
+#funcionarios-busca,
+#busca-funcionario,
+#ponto-busca {
+    min-width: 220px;
+    flex: 1 1 250px;
+}
+
+#funcionarios input,
+#funcionarios select,
+#funcionarios textarea,
+#ponto input,
+#ponto select,
+#ponto textarea,
+#controle-ponto input,
+#controle-ponto select,
+#controle-ponto textarea,
+#modal-funcionario input,
+#modal-funcionario select,
+#modal-funcionario textarea,
+#form-usuario-ponto input,
+#form-usuario-ponto select,
+#form-usuario-ponto textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #E4DFEA;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+#funcionarios textarea,
+#ponto textarea,
+#modal-funcionario textarea,
+#form-usuario-ponto textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#funcionarios input:focus,
+#funcionarios select:focus,
+#funcionarios textarea:focus,
+#ponto input:focus,
+#ponto select:focus,
+#ponto textarea:focus,
+#modal-funcionario input:focus,
+#modal-funcionario select:focus,
+#modal-funcionario textarea:focus,
+#form-usuario-ponto input:focus,
+#form-usuario-ponto select:focus,
+#form-usuario-ponto textarea:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(97, 52, 160, .10);
+}
+
+#funcionarios input::placeholder,
+#ponto input::placeholder,
+#modal-funcionario input::placeholder,
+#form-usuario-ponto input::placeholder {
+    color: #A49EAA;
+}
+
+/* Área de tabela */
+.table-card,
+.table-container,
+.funcionarios-table-container,
+.ponto-table-container,
+#funcionarios .table-wrapper,
+#ponto .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+#lista-funcionarios,
+#lista-registros-ponto,
+#lista-ponto {
+    width: 100%;
+}
+
+#funcionarios table,
+#ponto table,
+#controle-ponto table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    text-align: left;
+}
+
+#funcionarios thead,
+#ponto thead,
+#controle-ponto thead {
+    background: #F8F6FA;
+}
+
+#funcionarios th,
+#ponto th,
+#controle-ponto th {
+    padding: 15px 16px;
+    color: #777080;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .55px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+#funcionarios td,
+#ponto td,
+#controle-ponto td {
+    padding: 15px 16px;
+    color: #514B59;
+    font-size: 12px;
+    border-bottom: 1px solid #F0EDF3;
+    vertical-align: middle;
+}
+
+#funcionarios tbody tr:last-child td,
+#ponto tbody tr:last-child td,
+#controle-ponto tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#funcionarios tbody tr:hover,
+#ponto tbody tr:hover,
+#controle-ponto tbody tr:hover {
+    background: #FBF9FD;
+}
+
+#funcionarios td button,
+#ponto td button,
+#controle-ponto td button {
+    margin: 2px;
+}
+
+/* Status */
+.status,
+.badge-status,
+.status-funcionario,
+.status-ponto,
+.tag-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 30px;
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 750;
+    white-space: nowrap;
+    background: #F1EFF4;
+    color: #696271;
+}
+
+.status.ativo,
+.status.entrada,
+.status-presente,
+.status-confirmado,
+.badge-status.ativo,
+.badge-status.entrada {
+    color: #167647;
+    background: #E8F7EF;
+}
+
+.status.inativo,
+.status.saida,
+.status-ausente,
+.status-cancelado,
+.badge-status.inativo {
+    color: #A52A38;
+    background: #FDECEF;
+}
+
+.status.atrasado,
+.status.pendente,
+.status.warning {
+    color: #946200;
+    background: #FFF5DB;
+}
+
+/* Modal de funcionário e modal de usuário do ponto */
+#modal-funcionario,
+#modal-usuario-ponto,
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(25, 17, 35, .52);
+    backdrop-filter: blur(4px);
+}
+
+#modal-funcionario.show,
+#modal-funcionario.active,
+#modal-usuario-ponto.show,
+#modal-usuario-ponto.active,
+.modal-overlay.show,
+.modal-overlay.active {
+    display: flex;
+}
+
+#modal-funcionario .modal-content,
+#modal-funcionario .modal,
+#modal-usuario-ponto .modal-content,
+#modal-usuario-ponto .modal,
+.modal-content {
+    width: min(100%, 620px);
+    max-height: min(90vh, 850px);
+    overflow-y: auto;
+    padding: 27px;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 20px;
+    box-shadow: 0 22px 70px rgba(22, 13, 35, .25);
+    animation: modalEnter .2s ease;
+}
+
+@keyframes modalEnter {
+    from { opacity: 0; transform: translateY(10px) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-header,
+.modal-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.modal-header h2,
+.modal-heading h2,
+#modal-funcionario h2,
+#modal-usuario-ponto h2 {
+    color: var(--primary-dark);
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.modal-header p,
+.modal-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.modal-close,
+.btn-fechar-modal {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 9px;
+    background: #F4F1F6;
+    color: #716A79;
+    font-size: 19px;
+}
+
+#form-funcionario,
+#form-usuario-ponto {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#form-funcionario label,
+#form-usuario-ponto label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #5C5564;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.form-grid,
+.form-row,
+#form-funcionario .form-grid,
+#form-usuario-ponto .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.form-actions,
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Checkboxes e seleção de cargos */
+.checkbox-group,
+.checkbox-list,
+.cargos-list,
+.permissions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.checkbox-group label,
+.checkbox-list label,
+.cargos-list label,
+.permissions-list label,
+#form-funcionario label:has(input[type="checkbox"]) {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px !important;
+    padding: 10px 12px;
+    border: 1px solid #E9E3EF;
+    border-radius: 10px;
+    background: #FBFAFC;
+    cursor: pointer;
+}
+
+#form-funcionario input[type="checkbox"],
+#form-usuario-ponto input[type="checkbox"] {
+    width: 16px;
+    min-height: 16px;
+    accent-color: var(--primary);
+}
+
+/* Controle de ponto — painel de registro */
+#ponto .dashboard-cards,
+#controle-ponto .dashboard-cards,
+#pagina-ponto .dashboard-cards,
+#ponto .ponto-stats,
+#controle-ponto .ponto-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0 24px;
+}
+
+.ponto-card,
+.ponto-stat-card,
+#ponto .stat-card,
+#controle-ponto .stat-card {
+    padding: 19px;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.ponto-card span,
+.ponto-stat-card span,
+#ponto .stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.ponto-card strong,
+.ponto-stat-card strong,
+#ponto .stat-card strong {
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.ponto-actions,
+.registro-ponto-actions,
+#ponto .actions-ponto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+#btn-ponto-entrada {
+    color: #fff;
+    background: linear-gradient(110deg, #16834E, #20A365);
+    box-shadow: 0 5px 13px rgba(22, 131, 78, .16);
+}
+
+#btn-ponto-saida {
+    color: #fff;
+    background: linear-gradient(110deg, #B83245, #D94B5E);
+    box-shadow: 0 5px 13px rgba(184, 50, 69, .15);
+}
+
+#btn-ponto-entrada:hover,
+#btn-ponto-saida:hover {
+    transform: translateY(-1px);
+}
+
+.ponto-clock,
+.relogio-ponto,
+#ponto-horario-atual {
+    color: var(--primary-dark);
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ponto-status,
+.ponto-feedback,
+#ponto-mensagem {
+    padding: 12px 14px;
+    border-radius: 11px;
+    background: #F7F3FB;
+    color: var(--primary-dark);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Listas de usuários e registros de ponto */
+#usuariosPonto,
+#registrosPonto,
+#lista-usuarios-ponto,
+#lista-registros-ponto {
+    min-width: 0;
+}
+
+#ponto .list-card,
+#ponto .usuario-ponto-card,
+#ponto .registro-card,
+#controle-ponto .list-card {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 10px;
+}
+
+#ponto .usuario-ponto-card,
+#ponto .registro-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+#ponto .usuario-ponto-card strong,
+#ponto .registro-card strong {
+    color: var(--text);
+    font-size: 13px;
+}
+
+#ponto .usuario-ponto-card span,
+#ponto .registro-card span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Filtros e período dos relatórios de ponto */
+#ponto .filters,
+#controle-ponto .filters,
+#ponto .filtros-relatorio,
+#controle-ponto .filtros-relatorio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 17px;
+    margin: 18px 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+/* Mensagens vazias e avisos */
+.empty-state,
+.empty-message,
+#funcionarios .empty-state,
+#ponto .empty-state {
+    padding: 34px 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.alert,
+.alert-info,
+.alert-warning,
+.alert-danger,
+.alert-success {
+    padding: 13px 15px;
+    border-radius: 11px;
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 12px 0;
+}
+
+.alert-info {
+    color: #4C3A75;
+    background: #F2EDFA;
+    border: 1px solid #E4D9F2;
+}
+
+.alert-warning {
+    color: #855B00;
+    background: #FFF7E5;
+    border: 1px solid #F3E3B9;
+}
+
+.alert-danger {
+    color: #A52A38;
+    background: #FFF0F1;
+    border: 1px solid #F5D5D9;
+}
+
+.alert-success {
+    color: #167647;
+    background: #EAF8F0;
+    border: 1px solid #CDEEDB;
+}
+
+/* Melhorias gerais de acessibilidade e rolagem */
+#funcionarios *,
+#ponto *,
+#controle-ponto *,
+#pagina-funcionarios *,
+#pagina-ponto * {
+    min-width: 0;
+}
+
+#funcionarios img,
+#ponto img {
+    max-width: 100%;
+}
+
+#funcionarios :focus-visible,
+#ponto :focus-visible,
+#controle-ponto :focus-visible,
+#modal-funcionario :focus-visible,
+#form-usuario-ponto :focus-visible {
+    outline: 3px solid rgba(97, 52, 160, .22);
+    outline-offset: 2px;
+}
+
+/* Responsividade dos módulos */
+@media (max-width: 1150px) {
+    #funcionarios .dashboard-cards,
+    #funcionarios .stats-grid,
+    #funcionarios .employee-stats,
+    #funcionarios .funcionarios-cards,
+    #funcionarios .resumo-funcionarios,
+    #ponto .dashboard-cards,
+    #controle-ponto .dashboard-cards,
+    #pagina-ponto .dashboard-cards,
+    #ponto .ponto-stats,
+    #controle-ponto .ponto-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .module-title,
+    .section-heading,
+    .page-section-heading,
+    .funcionarios-header,
+    .ponto-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #funcionarios .dashboard-cards,
+    #funcionarios .stats-grid,
+    #funcionarios .employee-stats,
+    #funcionarios .funcionarios-cards,
+    #funcionarios .resumo-funcionarios,
+    #ponto .dashboard-cards,
+    #controle-ponto .dashboard-cards,
+    #pagina-ponto .dashboard-cards,
+    #ponto .ponto-stats,
+    #controle-ponto .ponto-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #funcionarios .dashboard-card,
+    #funcionarios .stat-card,
+    #funcionarios .employee-stat,
+    #funcionarios .funcionario-card,
+    .ponto-card,
+    .ponto-stat-card,
+    #ponto .stat-card {
+        padding: 14px;
+    }
+
+    #funcionarios .stat-card strong,
+    #funcionarios .employee-stat strong,
+    #funcionarios .funcionario-card strong,
+    .ponto-card strong,
+    .ponto-stat-card strong,
+    #ponto .stat-card strong {
+        font-size: 19px;
+    }
+
+    .form-grid,
+    .form-row,
+    #form-funcionario .form-grid,
+    #form-usuario-ponto .form-grid,
+    #ponto .filters,
+    #controle-ponto .filters,
+    #ponto .filtros-relatorio,
+    #controle-ponto .filtros-relatorio {
+        grid-template-columns: 1fr;
+    }
+
+    #modal-funcionario,
+    #modal-usuario-ponto,
+    .modal-overlay {
+        padding: 12px;
+        align-items: flex-end;
+    }
+
+    #modal-funcionario .modal-content,
+    #modal-funcionario .modal,
+    #modal-usuario-ponto .modal-content,
+    #modal-usuario-ponto .modal,
+    .modal-content {
+        max-height: 92vh;
+        padding: 21px;
+        border-radius: 18px 18px 12px 12px;
+    }
+
+    .form-actions,
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button,
+    .modal-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    #funcionarios .dashboard-cards,
+    #funcionarios .stats-grid,
+    #funcionarios .employee-stats,
+    #funcionarios .funcionarios-cards,
+    #funcionarios .resumo-funcionarios,
+    #ponto .dashboard-cards,
+    #controle-ponto .dashboard-cards,
+    #pagina-ponto .dashboard-cards,
+    #ponto .ponto-stats,
+    #controle-ponto .ponto-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ponto-actions,
+    .registro-ponto-actions,
+    #ponto .actions-ponto {
+        flex-direction: column;
+    }
+
+    .ponto-actions button,
+    .registro-ponto-actions button,
+    #ponto .actions-ponto button {
+        width: 100%;
+    }
+}
