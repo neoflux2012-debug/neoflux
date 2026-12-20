@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="administracao.css">
 
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -341,203 +342,282 @@
                  FINANCEIRO
             ================================== -->
 
-            <section class="page" id="financeiro">
+           
+<!-- ==========================================
+     NEO FINANCEIRO — DASHBOARD
+========================================== -->
+
+<section class="page" id="financeiro">
+
+    <!-- CABEÇALHO -->
+    <div class="finance-header">
+        <div>
+            <span class="system-name">GESTÃO FINANCEIRA</span>
+            <h2>Financeiro</h2>
+            <p>Controle financeiro inteligente da sua empresa.</p>
+        </div>
+
+        <button class="finance-primary-button"
+                id="newTransactionButton">
+            <i data-lucide="plus"></i>
+            Nova movimentação
+        </button>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="finance-filters">
+
+        <div>
+            <label for="financeMonth">Mês</label>
+            <select id="financeMonth">
+                <option value="all">Todos os meses</option>
+                <option value="0">Janeiro</option>
+                <option value="1">Fevereiro</option>
+                <option value="2">Março</option>
+                <option value="3">Abril</option>
+                <option value="4">Maio</option>
+                <option value="5">Junho</option>
+                <option value="6">Julho</option>
+                <option value="7">Agosto</option>
+                <option value="8">Setembro</option>
+                <option value="9">Outubro</option>
+                <option value="10">Novembro</option>
+                <option value="11">Dezembro</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="financeYear">Ano</label>
+            <select id="financeYear"></select>
+        </div>
+
+    </div>
+
+    <!-- INDICADORES FINANCEIROS -->
+    <div class="finance-summary">
+
+        <div class="finance-card">
+            <div class="finance-card-icon income">
+                <i data-lucide="trending-up"></i>
+            </div>
+            <span>Entradas recebidas</span>
+            <h3 id="financeIncome">R$ 0,00</h3>
+        </div>
+
+        <div class="finance-card">
+            <div class="finance-card-icon expense">
+                <i data-lucide="trending-down"></i>
+            </div>
+            <span>Saídas pagas</span>
+            <h3 id="financeExpenses">R$ 0,00</h3>
+        </div>
+
+        <div class="finance-card">
+            <div class="finance-card-icon balance">
+                <i data-lucide="wallet"></i>
+            </div>
+            <span>Saldo disponível</span>
+            <h3 id="financeBalance">R$ 0,00</h3>
+        </div>
+
+        <div class="finance-card">
+            <div class="finance-card-icon pending">
+                <i data-lucide="clock"></i>
+            </div>
+            <span>Valores a receber</span>
+            <h3 id="financePending">R$ 0,00</h3>
+        </div>
+
+    </div>
+
+    <!-- VISÃO FINANCEIRA -->
+    <div class="finance-dashboard-panel">
+
+        <div class="finance-dashboard-header">
+
+            <div>
+                <h3>Visão financeira</h3>
+                <p>Acompanhe a evolução financeira da empresa.</p>
+            </div>
+
+            <span class="finance-plan-label"
+                  data-plan-feature="pro">
+                PRO / ELITE
+            </span>
 
-                <div class="finance-header">
+        </div>
 
-                    <div>
-                        <span class="system-name">GESTÃO FINANCEIRA</span>
-                        <h2>Financeiro</h2>
-                        <p>Controle todas as movimentações da sua empresa.</p>
-                    </div>
+        <!-- SELETOR DE GRÁFICOS -->
+        <div class="finance-chart-selector"
+             data-plan-feature="pro">
 
-                    <button
-                        class="finance-primary-button"
-                        id="newTransactionButton">
+            <button type="button"
+                    class="finance-chart-option active"
+                    data-finance-chart="line">
+                <i data-lucide="trending-up"></i>
+                Linhas / Setas
+            </button>
 
-                        <i data-lucide="plus"></i>
-                        Nova movimentação
+            <button type="button"
+                    class="finance-chart-option"
+                    data-finance-chart="bar">
+                <i data-lucide="chart-column"></i>
+                Barras
+            </button>
 
-                    </button>
+            <button type="button"
+                    class="finance-chart-option"
+                    data-finance-chart="pie">
+                <i data-lucide="chart-pie"></i>
+                Pizza
+            </button>
 
-                </div>
+        </div>
 
+        <!-- GRÁFICO -->
+        <div class="finance-chart-container"
+             data-plan-feature="pro">
 
-                <!-- FILTROS -->
+            <canvas id="financeChart"></canvas>
 
-                <div class="finance-filters">
+        </div>
 
-                    <div>
-                        <label for="financeMonth">Mês</label>
+        <!-- AVISO START -->
+        <div class="finance-start-message"
+             data-plan-feature="start">
 
-                        <select id="financeMonth">
+            <i data-lucide="chart-no-axes-combined"></i>
 
-                            <option value="all">Todos os meses</option>
-                            <option value="0">Janeiro</option>
-                            <option value="1">Fevereiro</option>
-                            <option value="2">Março</option>
-                            <option value="3">Abril</option>
-                            <option value="4">Maio</option>
-                            <option value="5">Junho</option>
-                            <option value="6">Julho</option>
-                            <option value="7">Agosto</option>
-                            <option value="8">Setembro</option>
-                            <option value="9">Outubro</option>
-                            <option value="10">Novembro</option>
-                            <option value="11">Dezembro</option>
+            <h3>Visualize seu crescimento!</h3>
 
-                        </select>
-                    </div>
+            <p>
+                Tenha acesso aos gráficos financeiros,
+                comparativos e análises com os planos PRO e ELITE.
+            </p>
 
+        </div>
 
-                    <div>
-                        <label for="financeYear">Ano</label>
-                        <select id="financeYear"></select>
-                    </div>
+    </div>
 
-                </div>
+    <!-- CONTAS A PAGAR E RECEBER -->
+    <div class="finance-accounts-grid"
+         data-plan-feature="pro">
 
+        <div class="finance-account-card">
 
-                <!-- RESUMO FINANCEIRO -->
+            <div class="finance-account-icon receive">
+                <i data-lucide="arrow-down-left"></i>
+            </div>
 
-                <div class="finance-summary">
+            <div>
+                <span>Contas a receber</span>
+                <h3 id="financeAccountsReceivable">
+                    R$ 0,00
+                </h3>
+                <small>Valores aguardando pagamento</small>
+            </div>
 
-                    <div class="finance-card">
+        </div>
 
-                        <div class="finance-card-icon income">
-                            <i data-lucide="trending-up"></i>
-                        </div>
+        <div class="finance-account-card">
 
-                        <span>Total de entradas</span>
-                        <h3 id="financeIncome">R$ 0,00</h3>
+            <div class="finance-account-icon pay">
+                <i data-lucide="arrow-up-right"></i>
+            </div>
 
-                    </div>
+            <div>
+                <span>Contas a pagar</span>
+                <h3 id="financeAccountsPayable">
+                    R$ 0,00
+                </h3>
+                <small>Despesas aguardando pagamento</small>
+            </div>
 
+        </div>
 
-                    <div class="finance-card">
+    </div>
 
-                        <div class="finance-card-icon expense">
-                            <i data-lucide="trending-down"></i>
-                        </div>
+    <!-- AÇÕES RÁPIDAS -->
+    <div class="finance-actions">
 
-                        <span>Total de saídas</span>
-                        <h3 id="financeExpenses">R$ 0,00</h3>
+        <button class="finance-action-card"
+                data-finance-type="entrada">
 
-                    </div>
+            <i data-lucide="plus-circle"></i>
 
+            <span>
+                <strong>Nova entrada</strong>
+                <small>Registrar dinheiro recebido</small>
+            </span>
 
-                    <div class="finance-card">
+        </button>
 
-                        <div class="finance-card-icon balance">
-                            <i data-lucide="wallet"></i>
-                        </div>
+        <button class="finance-action-card"
+                data-finance-type="saida">
 
-                        <span>Saldo do período</span>
-                        <h3 id="financeBalance">R$ 0,00</h3>
+            <i data-lucide="minus-circle"></i>
 
-                    </div>
+            <span>
+                <strong>Nova saída</strong>
+                <small>Registrar uma despesa</small>
+            </span>
 
+        </button>
 
-                    <div class="finance-card">
+    </div>
 
-                        <div class="finance-card-icon pending">
-                            <i data-lucide="clock"></i>
-                        </div>
+    <!-- HISTÓRICO -->
+    <div class="finance-table-panel">
 
-                        <span>Contas pendentes</span>
-                        <h3 id="financePending">R$ 0,00</h3>
+        <div class="finance-table-header">
 
-                    </div>
+            <div>
+                <h3>Movimentações financeiras</h3>
+                <p>Histórico completo de entradas e saídas.</p>
+            </div>
 
-                </div>
+            <select id="financeTypeFilter">
+                <option value="todas">Todas</option>
+                <option value="entrada">Entradas</option>
+                <option value="saida">Saídas</option>
+            </select>
 
+        </div>
 
-                <!-- AÇÕES -->
+        <div class="finance-table-wrapper">
 
-                <div class="finance-actions">
+            <table class="finance-table">
 
-                    <button
-                        class="finance-action-card"
-                        data-finance-type="entrada">
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Categoria</th>
+                        <th>Data</th>
+                        <th>Origem</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
 
-                        <i data-lucide="plus-circle"></i>
+                <tbody id="financeTransactions">
 
-                        <span>
-                            <strong>Nova entrada</strong>
-                            <small>Registrar dinheiro recebido</small>
-                        </span>
+                    <tr>
+                        <td colspan="6" class="finance-empty">
+                            Nenhuma movimentação cadastrada.
+                        </td>
+                    </tr>
 
-                    </button>
+                </tbody>
 
+            </table>
 
-                    <button
-                        class="finance-action-card"
-                        data-finance-type="saida">
+        </div>
 
-                        <i data-lucide="minus-circle"></i>
+    </div>
 
-                        <span>
-                            <strong>Nova saída</strong>
-                            <small>Registrar uma despesa</small>
-                        </span>
+</section>
 
-                    </button>
 
-                </div>
-
-
-                <!-- HISTÓRICO -->
-
-                <div class="finance-table-panel">
-
-                    <div class="finance-table-header">
-
-                        <div>
-                            <h3>Movimentações financeiras</h3>
-                            <p>Histórico de entradas e saídas.</p>
-                        </div>
-
-                        <select id="financeTypeFilter">
-                            <option value="todas">Todas</option>
-                            <option value="entrada">Entradas</option>
-                            <option value="saida">Saídas</option>
-                        </select>
-
-                    </div>
-
-
-                    <div class="finance-table-wrapper">
-
-                        <table class="finance-table">
-
-                            <thead>
-                                <tr>
-                                    <th>Descrição</th>
-                                    <th>Categoria</th>
-                                    <th>Data</th>
-                                    <th>Origem</th>
-                                    <th>Valor</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="financeTransactions">
-
-                                <tr>
-                                    <td colspan="6" class="finance-empty">
-                                        Nenhuma movimentação cadastrada.
-                                    </td>
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
-            </section>
 
 
             <!-- =================================
