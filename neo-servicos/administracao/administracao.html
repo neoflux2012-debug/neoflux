@@ -8,7 +8,7 @@
 
     <title>Neo Administração | Gestão Inteligente</title>
 
-    <link rel="stylesheet" href="administracao.css">
+    <link rel="stylesheet" href="administracao_atualizado.css">
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -472,6 +472,14 @@
                 <small>Valores aguardando pagamento</small>
             </div>
 
+            <div class="neo-finance-card employee-payroll-card">
+                <div class="neo-finance-card-top">
+                    <span>Folha mensal estimada</span>
+                    <div class="neo-finance-icon expense"><i data-lucide="users-round"></i></div>
+                </div>
+                <h3 id="financeEmployeePayroll">R$ 0,00</h3>
+                <small>Salários cadastrados da equipe</small>
+            </div>
         </div>
 
         <!-- GRÁFICOS E ALERTAS -->
@@ -1858,12 +1866,16 @@
 
             <section class="page" id="fornecedores">
 
-                <div class="module-header">
-                    <h2>Fornecedores</h2>
-                    <p>Gerencie seus fornecedores e parceiros comerciais.</p>
-                </div>
+<div class="module-header"><div><h2>Fornecedores</h2><p>Cadastre parceiros, acompanhe condições e organize compras.</p></div><button class="neo-primary" data-action="add-supplier">＋ Adicionar fornecedor</button></div>
+<div class="neo-stats"><article><span>Fornecedores ativos</span><strong id="supplierCount">0</strong></article><article><span>Pedidos em aberto</span><strong id="openPurchaseCount">0</strong></article><article><span>Compras registradas</span><strong id="purchaseTotal">R$ 0,00</strong></article></div>
+<div class="neo-toolbar"><input id="supplierSearch" placeholder="Buscar fornecedor..."><select id="supplierCategoryFilter"><option value="">Todas as categorias</option></select><select id="supplierStatusFilter"><option value="">Todos os status</option><option value="ativo">Ativos</option><option value="inativo">Inativos</option></select><button class="neo-secondary" data-action="add-supplier-category">＋ Adicionar categoria</button></div>
+<div id="supplierCategoryChips" class="neo-chips"></div><div id="supplierGrid" class="neo-card-grid"></div>
+<div class="neo-subsection"><div class="neo-section-heading"><div><h3>Pedidos e ordens de compra</h3><p>Registre pedidos, acompanhe entregas e confirme recebimentos.</p></div><button class="neo-primary" data-action="add-order">＋ Nova ordem</button></div><div class="neo-table-wrap"><table class="neo-table"><thead><tr><th>Ordem</th><th>Fornecedor</th><th>Data</th><th>Entrega prevista</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead><tbody id="purchaseOrdersTable"></tbody></table></div></div>
+<div class="neo-modal" id="supplierModal" hidden><div class="neo-modal-card"><button class="neo-modal-close" data-close="supplierModal">×</button><h3 id="supplierModalTitle">Adicionar fornecedor</h3><form id="supplierForm" class="neo-form"><input type="hidden" id="supplierId"><label>Nome da empresa / fornecedor<input id="supplierName" required></label><div class="neo-form-row"><label>Representante<input id="supplierRep"></label><label>Categoria<select id="supplierCategory"></select></label></div><div class="neo-form-row"><label>Telefone / WhatsApp<input id="supplierPhone"></label><label>E-mail<input id="supplierEmail" type="email"></label></div><div class="neo-form-row"><label>Prazo de entrega (dias)<input id="supplierLead" type="number" min="0" value="1"></label><label>Prazo de pagamento (dias)<input id="supplierPayment" type="number" min="0" value="0"></label></div><div class="neo-form-row"><label>Pedido mínimo (R$)<input id="supplierMinimum" type="number" min="0" step=".01" value="0"></label><label>Status<select id="supplierStatus"><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select></label></div><label>Observações<textarea id="supplierNotes" rows="3"></textarea></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="supplierModal">Cancelar</button><button class="neo-primary">Salvar fornecedor</button></div></form></div></div>
+<div class="neo-modal" id="categoryModal" hidden><div class="neo-modal-card neo-modal-small"><button class="neo-modal-close" data-close="categoryModal">×</button><h3>Adicionar categoria</h3><form id="categoryForm" class="neo-form"><label>Nome da categoria<input id="categoryName" required maxlength="50" placeholder="Ex.: Embalagens"></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="categoryModal">Cancelar</button><button class="neo-primary">Adicionar</button></div></form></div></div>
+<div class="neo-modal" id="orderModal" hidden><div class="neo-modal-card"><button class="neo-modal-close" data-close="orderModal">×</button><h3>Nova ordem de compra</h3><form id="orderForm" class="neo-form"><label>Fornecedor<select id="orderSupplier" required></select></label><div class="neo-form-row"><label>Data do pedido<input id="orderDate" type="date" required></label><label>Entrega prevista<input id="orderDelivery" type="date"></label></div><label>Itens do pedido<textarea id="orderItems" rows="4" required placeholder="Produto — quantidade — valor unitário (um por linha)"></textarea></label><label>Valor total (R$)<input id="orderTotal" type="number" min="0" step=".01" required></label><label>Observações<textarea id="orderNotes" rows="2"></textarea></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="orderModal">Cancelar</button><button class="neo-primary">Salvar ordem</button></div></form></div></div>
 
-            </section>
+</section>
 
 
             <!-- =================================
@@ -1872,12 +1884,12 @@
 
             <section class="page" id="servicos">
 
-                <div class="module-header">
-                    <h2>Serviços</h2>
-                    <p>Organize os serviços oferecidos pela empresa.</p>
-                </div>
+<div class="module-header"><div><h2>Serviços</h2><p>Cadastre serviços, preços, custos e acompanhe a execução.</p></div><button class="neo-primary" data-action="add-service">＋ Adicionar serviço</button></div>
+<div class="neo-stats"><article><span>Serviços ativos</span><strong id="serviceCount">0</strong></article><article><span>Preço médio</span><strong id="serviceAverage">R$ 0,00</strong></article><article><span>Margem média</span><strong id="serviceMargin">0%</strong></article></div>
+<div class="neo-toolbar"><input id="serviceSearch" placeholder="Buscar serviço..."><select id="serviceCategoryFilter"><option value="">Todas as categorias</option></select><button class="neo-secondary" data-action="add-service-category">＋ Adicionar categoria</button></div><div id="serviceGrid" class="neo-card-grid"></div>
+<div class="neo-modal" id="serviceModal" hidden><div class="neo-modal-card"><button class="neo-modal-close" data-close="serviceModal">×</button><h3 id="serviceModalTitle">Adicionar serviço</h3><form id="serviceForm" class="neo-form"><input type="hidden" id="serviceId"><label>Nome do serviço<input id="serviceName" required></label><div class="neo-form-row"><label>Categoria<select id="serviceCategory"></select></label><label>Duração estimada (minutos)<input id="serviceDuration" type="number" min="0"></label></div><div class="neo-form-row"><label>Preço de venda (R$)<input id="servicePrice" type="number" min="0" step=".01" required></label><label>Custo estimado (R$)<input id="serviceCost" type="number" min="0" step=".01" value="0"></label></div><label>Descrição<textarea id="serviceDescription" rows="3"></textarea></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="serviceModal">Cancelar</button><button class="neo-primary">Salvar serviço</button></div></form></div></div>
 
-            </section>
+</section>
 
 
             <!-- =================================
@@ -1900,12 +1912,15 @@
 
             <section class="page" id="estoque">
 
-                <div class="module-header">
-                    <h2>Estoque</h2>
-                    <p>Controle produtos, materiais e movimentações.</p>
-                </div>
+<div class="module-header"><div><h2>Estoque</h2><p>Controle produtos, materiais, códigos SKU e movimentações.</p></div><button class="neo-primary" data-action="add-stock">＋ Adicionar produto</button></div>
+<div class="neo-stats"><article><span>Produtos cadastrados</span><strong id="stockCount">0</strong></article><article><span>Unidades em estoque</span><strong id="stockUnits">0</strong></article><article><span>Valor estimado em estoque</span><strong id="stockValue">R$ 0,00</strong></article></div>
+<div class="neo-alert-panel" id="stockAlerts" data-plan-feature="pro" hidden><strong>⚠ Alertas de reposição</strong><div id="stockAlertList"></div></div>
+<div class="neo-toolbar"><input id="stockSearch" placeholder="Buscar por nome ou SKU..."><select id="stockCategoryFilter"><option value="">Todas as categorias</option></select><button class="neo-secondary" data-action="add-stock-category">＋ Adicionar categoria</button></div><div class="neo-table-wrap"><table class="neo-table"><thead><tr><th>Produto</th><th>SKU</th><th>Categoria</th><th>Quantidade</th><th>Mínimo</th><th>Custo unitário</th><th>Ações</th></tr></thead><tbody id="stockTable"></tbody></table></div>
+<div class="neo-modal" id="stockModal" hidden><div class="neo-modal-card"><button class="neo-modal-close" data-close="stockModal">×</button><h3 id="stockModalTitle">Adicionar produto</h3><form id="stockForm" class="neo-form"><input type="hidden" id="stockId"><div class="neo-form-row"><label>Nome do produto<input id="stockName" required></label><label>Código SKU<input id="stockSku" required></label></div><div class="neo-form-row"><label>Categoria<select id="stockCategory"></select></label><label>Quantidade atual<input id="stockQuantity" type="number" min="0" step="1" required></label></div><div class="neo-form-row"><label>Quantidade mínima<input id="stockMinimum" type="number" min="0" step="1" value="0"></label><label>Custo unitário (R$)<input id="stockCost" type="number" min="0" step=".01" value="0"></label></div><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="stockModal">Cancelar</button><button class="neo-primary">Salvar produto</button></div></form></div></div>
+<div class="neo-modal" id="stockMoveModal" hidden><div class="neo-modal-card neo-modal-small"><button class="neo-modal-close" data-close="stockMoveModal">×</button><h3>Movimentar estoque</h3><form id="stockMoveForm" class="neo-form"><input type="hidden" id="stockMoveId"><label>Tipo<select id="stockMoveType"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label><label>Quantidade<input id="stockMoveQuantity" type="number" min="1" step="1" required></label><label>Motivo<input id="stockMoveReason" placeholder="Compra, consumo, ajuste..."></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="stockMoveModal">Cancelar</button><button class="neo-primary">Confirmar</button></div></form></div></div>
+<div class="neo-modal" id="stockCategoryModal" hidden><div class="neo-modal-card neo-modal-small"><button class="neo-modal-close" data-close="stockCategoryModal">×</button><h3>Adicionar categoria</h3><form id="stockCategoryForm" class="neo-form"><label>Nome<input id="stockCategoryName" required></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="stockCategoryModal">Cancelar</button><button class="neo-primary">Adicionar</button></div></form></div></div>
 
-            </section>
+</section>
 
 
             <!-- =================================
@@ -1914,12 +1929,13 @@
 
             <section class="page" id="funcionarios">
 
-                <div class="module-header">
-                    <h2>Funcionários</h2>
-                    <p>Cadastre e gerencie os funcionários da empresa.</p>
-                </div>
+<div class="module-header"><div><h2>Funcionários</h2><p>Gerencie equipe, funções, jornadas e escalas.</p></div><button class="neo-primary" data-action="add-employee">＋ Adicionar funcionário</button></div>
+<div class="neo-stats"><article><span>Funcionários ativos</span><strong id="employeeCount">0</strong></article><article><span>Folha mensal estimada</span><strong id="employeePayroll">R$ 0,00</strong></article></div>
+<div class="neo-toolbar"><input id="employeeSearch" placeholder="Buscar funcionário..."><select id="employeeStatusFilter"><option value="">Todos</option><option value="ativo">Ativos</option><option value="inativo">Inativos</option></select><button class="neo-secondary" data-action="add-role">＋ Adicionar função</button></div><div id="employeeGrid" class="neo-card-grid"></div>
+<div class="neo-modal" id="employeeModal" hidden><div class="neo-modal-card"><button class="neo-modal-close" data-close="employeeModal">×</button><h3 id="employeeModalTitle">Adicionar funcionário</h3><form id="employeeForm" class="neo-form"><input type="hidden" id="employeeId"><div class="neo-form-row"><label>Nome completo<input id="employeeName" required></label><label>Função/cargo<select id="employeeRole" required></select></label></div><div class="neo-form-row"><label>Salário mensal (R$)<input id="employeeSalary" type="number" min="0" step=".01" value="0"></label><label>Carga horária diária<input id="employeeHours" type="number" min="1" max="24" step=".5" value="8" required></label></div><label>Dias de trabalho<select id="employeeDays" multiple size="7"><option value="1" selected>Segunda-feira</option><option value="2" selected>Terça-feira</option><option value="3" selected>Quarta-feira</option><option value="4" selected>Quinta-feira</option><option value="5" selected>Sexta-feira</option><option value="6">Sábado</option><option value="0">Domingo</option></select><small>Use Ctrl (ou Command) para selecionar vários dias.</small></label><div class="neo-form-row"><label>Horário de entrada<input id="employeeStart" type="time" value="08:00" required></label><label>Horário de saída<input id="employeeEnd" type="time" value="17:00" required></label></div><div class="neo-form-row"><label>Folga semanal<select id="employeeDayOff"><option value="">Sem folga fixa</option><option value="0">Domingo</option><option value="1">Segunda</option><option value="2">Terça</option><option value="3">Quarta</option><option value="4">Quinta</option><option value="5">Sexta</option><option value="6">Sábado</option></select></label><label>Tolerância para atraso (minutos)<input id="employeeGrace" type="number" min="0" max="120" value="5"></label></div><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="employeeModal">Cancelar</button><button class="neo-primary">Salvar funcionário</button></div></form></div></div>
+<div class="neo-modal" id="roleModal" hidden><div class="neo-modal-card neo-modal-small"><button class="neo-modal-close" data-close="roleModal">×</button><h3>Adicionar função</h3><form id="roleForm" class="neo-form"><label>Nome da função<input id="roleName" required></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="roleModal">Cancelar</button><button class="neo-primary">Adicionar</button></div></form></div></div>
 
-            </section>
+</section>
 
 
             <!-- =================================
@@ -1928,12 +1944,11 @@
 
             <section class="page" id="ponto">
 
-                <div class="module-header">
-                    <h2>Horário de Ponto</h2>
-                    <p>Controle entradas, saídas, intervalos e jornadas de trabalho.</p>
-                </div>
+<div class="module-header"><div><h2>Horário de Ponto</h2><p>Registre entrada e saída e acompanhe atrasos conforme a jornada cadastrada.</p></div></div>
+<div class="neo-clock-panel"><div><span>REGISTRO DE PONTO</span><h3 id="clockToday">Hoje</h3><p>Digite seu nome exatamente como foi cadastrado.</p></div><form id="clockForm" class="neo-clock-form"><label>Nome do funcionário<input id="clockEmployeeName" list="clockEmployeeOptions" autocomplete="off" required placeholder="Ex.: João"></label><datalist id="clockEmployeeOptions"></datalist><label>Registro<select id="clockType"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label><button class="neo-primary">Registrar ponto</button></form><div id="clockFeedback" aria-live="polite"></div></div>
+<div class="neo-subsection"><div class="neo-section-heading"><div><h3>Registros recentes</h3><p>Entradas, saídas e atrasos registrados.</p></div><button class="neo-secondary" data-action="export-time">Exportar CSV</button></div><div class="neo-table-wrap"><table class="neo-table"><thead><tr><th>Funcionário</th><th>Data</th><th>Entrada</th><th>Saída</th><th>Atraso</th><th>Status</th></tr></thead><tbody id="timeTable"></tbody></table></div></div>
 
-            </section>
+</section>
 
 
             <!-- =================================
@@ -1942,12 +1957,13 @@
 
             <section class="page" id="relatorios">
 
-                <div class="module-header">
-                    <h2>Relatórios</h2>
-                    <p>Acompanhe os resultados e indicadores da empresa.</p>
-                </div>
+<div class="module-header"><div><h2>Relatórios</h2><p>Consulte e exporte informações da operação.</p></div><button class="neo-primary" data-action="create-report">＋ Criar relatório</button></div>
+<div class="neo-stats"><article><span>Funcionários</span><strong id="reportEmployees">0</strong></article><article><span>Produtos em estoque</span><strong id="reportStock">0</strong></article><article><span>Registros de ponto</span><strong id="reportTime">0</strong></article><article><span>Clientes cadastrados</span><strong id="reportClients">0</strong></article></div>
+<div class="neo-report-grid"><button data-report="pontos">Relatório de pontos<span>Entradas, saídas e atrasos</span></button><button data-report="clientes">Relatório de clientes<span>Cadastro e situação</span></button><button data-report="estoque">Relatório de estoque<span>Quantidades e alertas</span></button><button data-report="funcionarios">Relatório de funcionários<span>Equipe, funções e jornadas</span></button><button data-report="financeiro">Relatório financeiro<span>Entradas, despesas e salários</span></button></div>
+<div class="neo-alert-panel neo-elite-panel" data-plan-feature="elite"><strong>✦ Neo Wave — Resumo inteligente dos relatórios</strong><p>Gera um resumo consolidado de funcionários, ponto, clientes, estoque e financeiro com os dados registrados neste sistema.</p><button class="neo-primary" data-action="wave-report">Gerar resumo Neo Wave</button></div>
+<div id="reportOutput" class="neo-report-output" aria-live="polite"></div>
 
-            </section>
+</section>
 
 
             <!-- =================================
@@ -1956,15 +1972,13 @@
 
             <section class="page" id="configuracoes">
 
-                <div class="module-header">
-                    <h2>Configurações</h2>
-                    <p>Personalize seu sistema e configure suas preferências.</p>
-                </div>
+<div class="module-header"><div><h2>Configurações</h2><p>Personalize a aparência, os acessos e as preferências do sistema.</p></div></div>
+<div class="neo-settings-grid"><article class="neo-settings-card"><h3> Aparência</h3><p>Escolha como deseja visualizar o Neo Administração.</p><div class="neo-setting-row"><span>Modo escuro</span><label class="neo-switch"><input type="checkbox" id="darkModeToggle"><span></span></label></div></article>
+<article class="neo-settings-card"><h3>Modo Gerência</h3><p>Escolha quais áreas exigem a senha de gerência.</p><div id="managerFeatureList" class="neo-manager-list"><label><input type="checkbox" value="financeiro"> Financeiro</label><label><input type="checkbox" value="funcionarios"> Funcionários</label><label><input type="checkbox" value="ponto"> Horário de ponto</label><label><input type="checkbox" value="relatorios"> Relatórios</label><label><input type="checkbox" value="configuracoes"> Configurações</label></div><label class="neo-inline-field">Senha de gerência<input id="managerPassword" type="password" placeholder="Cadastre ou altere a senha"></label><button class="neo-primary" data-action="save-manager-settings">Salvar modo gerência</button></article>
+<article class="neo-settings-card"><h3>Privacidade e Neo Wave</h3><p>Controle se conversas podem ser usadas como base de estudo para melhorar as respostas do assistente.</p><div class="neo-setting-row"><span>Permitir uso de conversas como base de estudo</span><label class="neo-switch"><input type="checkbox" id="waveStudyToggle"><span></span></label></div><small>Esta preferência fica salva neste navegador. A ativação não envia conversas automaticamente para treinamento externo.</small></article>
+<article class="neo-settings-card"><h3>Suporte</h3><p>Precisa de ajuda com o sistema?</p><p>O canal de atendimento será conectado à central de suporte do Neo Flux.</p></article></div>
 
-                <!-- A GERÊNCIA SERÁ CONFIGURADA AQUI -->
-                <div id="gerenciaSettings"></div>
-
-            </section>
+</section>
 
 
         </div>
@@ -2142,7 +2156,7 @@
      JAVASCRIPT
 ================================== -->
 
-<script src="administracao.js"></script>
+<script src="administracao_atualizado.js"></script>
 
 <script>
     if (window.lucide) {
