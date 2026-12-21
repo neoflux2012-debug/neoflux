@@ -111,6 +111,7 @@ function mostrarErro(mensagem) {
   loginError.hidden = false;
 }
 
+
 function limparErro() {
   if (!loginError) return;
 
@@ -119,9 +120,11 @@ function limparErro() {
 }
 
 
+
     return entidades[caractere];
   });
 }
+
 
 function formatarMoeda(valor) {
   const numero = Number(valor);
