@@ -1110,3 +1110,50 @@ select option {
     padding: 19px;
   }
 }
+
+/* MODAL DE PLANOS POR EMPRESA */
+
+.company-plan-modal {
+  width: min(100% - 32px, 480px);
+}
+
+.company-plan-modal .modal-header p {
+  margin-top: 5px;
+  color: var(--text-muted, #999);
+  font-size: 13px;
+}
+
+.company-plan-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  margin: 20px 0;
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.10);
+}
+
+.company-plan-info span,
+.company-plan-info small {
+  color: var(--text-muted, #999);
+  font-size: 12px;
+}
+
+.company-plan-info strong {
+  font-size: 17px;
+}
+
+.company-plan-current {
+  margin: 14px 0;
+  font-size: 13px;
+}
+
+#companyPlanFeedback {
+  min-height: 18px;
+  font-size: 13px;
+  color: var(--text-muted, #999);
+}
+
+#companyPlanSelect {
+  width: 100%;
+}
