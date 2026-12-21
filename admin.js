@@ -112,6 +112,7 @@ function mostrarErro(mensagem) {
 }
 
 
+
 function limparErro() {
   if (!loginError) return;
 
@@ -119,11 +120,20 @@ function limparErro() {
   loginError.hidden = true;
 }
 
-
+function escaparHTML(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, caractere => {
+    const entidades = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
 
     return entidades[caractere];
   });
 }
+
 
 
 function formatarMoeda(valor) {
@@ -991,23 +1001,6 @@ function renderizarContas() {
     });
   });
 }
-
-
-// =========================================
-// PROTEÇÃO CONTRA HTML INJETADO
-// =========================================
-
-function escaparHTML(valor) {
-  return String(valor).replace(/[&<>"']/g, caractere => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[caractere]);
-}
-
-
 // =========================================
 // BUSCA E FILTRO
 // =========================================
