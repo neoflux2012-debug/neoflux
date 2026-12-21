@@ -675,6 +675,74 @@
     </div>
   </div>
 
+<!-- MODAL: ATRIBUIR PLANO À EMPRESA -->
+<div class="modal" id="companyPlanModal" hidden>
+  <div class="modal-content company-plan-modal">
+
+    <div class="modal-header">
+      <div>
+        <h3>Gerenciar plano</h3>
+        <p>Altere o plano contratado por esta empresa.</p>
+      </div>
+
+      <button
+        type="button"
+        data-close-modal="companyPlanModal"
+        aria-label="Fechar"
+      >
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="company-plan-info">
+      <span>Empresa selecionada</span>
+      <strong id="companyPlanName">Carregando...</strong>
+      <small id="companyPlanEmail"></small>
+    </div>
+
+    <form id="companyPlanForm">
+
+      <input type="hidden" id="companyPlanId">
+
+      <div class="form-group">
+        <label for="companyPlanSelect">Selecione o novo plano</label>
+
+        <select id="companyPlanSelect" required>
+          <option value="start">START</option>
+          <option value="pro">PRO</option>
+          <option value="elite">ELITE</option>
+        </select>
+      </div>
+
+      <p class="company-plan-current">
+        Plano atual:
+        <strong id="companyCurrentPlan">—</strong>
+      </p>
+
+      <p id="companyPlanFeedback" aria-live="polite"></p>
+
+      <div class="modal-actions">
+        <button
+          type="button"
+          data-close-modal="companyPlanModal"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="submit"
+          class="primary-button"
+          id="saveCompanyPlanButton"
+        >
+          <i data-lucide="save"></i>
+          Salvar alteração
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       if (window.lucide) {
