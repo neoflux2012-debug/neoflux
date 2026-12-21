@@ -13,10 +13,23 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
+  getFirestore,
+  collection,
+  getDocs,
   doc,
-  getDoc,
-  setDoc,
+  updateDoc,
   serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  updateDoc,
+  serverTimestamp,
+  getDoc,
+  setDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 import { auth, db, firebaseReady } from "./firebase.js";
@@ -193,6 +206,7 @@ function mostrarPainel() {
   if (adminPanel) adminPanel.hidden = false;
 
   abrirPagina("overview");
+   carregarContas();
   atualizarIcones();
 }
 
@@ -867,6 +881,156 @@ document.getElementById("chatForm")
    INICIALIZAÇÃO
    ===================================================== */
 
+// =========================================
+// CONTAS - CARREGAR EMPRESAS DO FIRESTORE
+// =========================================
+
+let empresasCarregadas = [];
+
+async function carregarContas() {
+  const tabela = document.getElementById("accountsTable");
+
+  if (!tabela) return;
+
+  tabela.innerHTML = `
+    <tr>
+      <td colspan="5">Carregando empresas...</td>
+    </tr>
+  `;
+
+  try {
+    const resultado = await getDocs(collection(db, "empresas"));
+
+    empresasCarregadas = resultado.docs.map(documento => ({
+      id: documento.id,
+      ...documento.data()
+    }));
+
+    renderizarContas();
+
+    const total = document.getElementById("totalAccounts");
+
+    if (total) {
+      total.textContent = empresasCarregadas.length;
+    }
+
+  } catch (erro) {
+    console.error("Erro ao carregar empresas:", erro);
+
+    tabela.innerHTML = `
+      <tr>
+        <td colspan="5">
+          Não foi possível carregar as empresas.
+          Verifique as regras do Firestore.
+        </td>
+      </tr>
+    `;
+  }
+}
+
+
+// =========================================
+// CONTAS - EXIBIR NA TABELA
+// =========================================
+
+function renderizarContas() {
+  const tabela = document.getElementById("accountsTable");
+
+  if (!tabela) return;
+
+  const busca = (
+    document.getElementById("accountSearch")?.value || ""
+  ).toLowerCase();
+
+  const filtro = document.getElementById("accountFilter")?.value || "all";
+
+  const filtradas = empresasCarregadas.filter(empresa => {
+    const nome = (empresa.nome || "").toLowerCase();
+    const email = (empresa.emailResponsavel || "").toLowerCase();
+
+    const correspondeBusca =
+      nome.includes(busca) || email.includes(busca);
+
+    const status = (empresa.status || "").toLowerCase();
+
+    const correspondeFiltro =
+      filtro === "all" ||
+      (filtro === "active" && status === "ativa") ||
+      (filtro === "suspended" && status === "suspensa");
+
+    return correspondeBusca && correspondeFiltro;
+  });
+
+  if (!filtradas.length) {
+    tabela.innerHTML = `
+      <tr>
+        <td colspan="5">Nenhuma empresa encontrada.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  tabela.innerHTML = filtradas.map(empresa => {
+    const plano = (empresa.plano || "start").toUpperCase();
+
+    const status = empresa.status || "ativa";
+
+    return `
+      <tr>
+        <td>${escaparHTML(empresa.nome || "Sem nome")}</td>
+
+        <td>${escaparHTML(empresa.emailResponsavel || "Não informado")}</td>
+
+        <td>
+          <strong>${escaparHTML(plano)}</strong>
+        </td>
+
+        <td>${escaparHTML(status)}</td>
+
+        <td>
+          <button
+            class="account-plan-button"
+            data-empresa-id="${escaparHTML(empresa.id)}"
+          >
+            Planos
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".account-plan-button").forEach(botao => {
+    botao.addEventListener("click", () => {
+      abrirSeletorPlano(botao.dataset.empresaId);
+    });
+  });
+}
+
+
+// =========================================
+// PROTEÇÃO CONTRA HTML INJETADO
+// =========================================
+
+function escaparHTML(valor) {
+  return String(valor).replace(/[&<>"']/g, caractere => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[caractere]);
+}
+
+
+// =========================================
+// BUSCA E FILTRO
+// =========================================
+
+document.getElementById("accountSearch")
+  ?.addEventListener("input", renderizarContas);
+
+document.getElementById("accountFilter")
+  ?.addEventListener("change", renderizarContas);
 async function iniciarAdmin() {
   try {
     if (firebaseReady) {
