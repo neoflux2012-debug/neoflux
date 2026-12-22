@@ -2429,3 +2429,51 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeClientsModule();
 
 })();
+/* =========================================
+   NEO ADMIN — NAVEGAÇÃO FORNECEDORES
+========================================= */
+
+document.addEventListener("click", function(event) {
+
+    const button = event.target.closest("[data-supplier-view]");
+
+    if (!button) return;
+
+    const view = button.dataset.supplierView;
+
+    // Gestão inteligente abre a central Neo Wave
+    if (view === "neowave") {
+
+        const mensagem =
+            "Analise meus fornecedores e mercadorias. " +
+            "Identifique os melhores preços, variações de valores " +
+            "e oportunidades de economia para minha empresa.";
+
+        const url = new URL(
+            "https://neoflux2012-debug.github.io/neoflux/neowave.html"
+        );
+
+        url.searchParams.set("mensagem", mensagem);
+        url.searchParams.set("origem", "Neo Administração");
+
+        window.location.href = url.toString();
+        return;
+    }
+
+    // Abre cadastro ou mercadorias
+    const menu = document.querySelector("#fornecedores .supplier-menu");
+
+    const subviews = document.querySelectorAll(
+        "#fornecedores [data-supplier-view-content]"
+    );
+
+    subviews.forEach(function(section) {
+        section.hidden =
+            section.dataset.supplierViewContent !== view;
+    });
+
+    if (menu) {
+        menu.hidden = true;
+    }
+
+});
