@@ -171,79 +171,35 @@ if (notificationButton) {
    NEO WAVE
 ========================================= */
 
-function openNeoWave() {
+const NEO_WAVE_URL =
+    "https://neoflux2012-debug.github.io/neoflux/neowave.html";
 
-    if (document.getElementById("neoWaveWindow")) {
-        return;
-    }
+function openNeoWave(mensagem = "Olá, Neo Wave! Quero ajuda com a administração da minha empresa.") {
 
-    const windowWave = document.createElement("div");
+    const url = new URL(NEO_WAVE_URL);
 
-    windowWave.id = "neoWaveWindow";
+    url.searchParams.set("mensagem", mensagem);
+    url.searchParams.set("origem", "Neo Administração");
 
-    Object.assign(windowWave.style, {
-        position: "fixed",
-        bottom: "90px",
-        right: "25px",
-        width: "340px",
-        maxWidth: "calc(100vw - 30px)",
-        background: "#FFFFFF",
-        borderRadius: "18px",
-        boxShadow: "0 10px 40px rgba(0,0,0,0.18)",
-        zIndex: "9998",
-        overflow: "hidden"
-    });
-
-    windowWave.innerHTML = `
-        <div style="
-            background:linear-gradient(110deg,#40206D,#8551C1);
-            padding:20px;
-            color:white;
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
-        ">
-            <div>
-                <strong style="font-size:16px;">✦ Neo Wave</strong>
-                <p style="font-size:11px;margin-top:5px;">
-                    Seu assistente inteligente
-                </p>
-            </div>
-            <button id="closeNeoWave"
-                style="background:transparent;color:white;font-size:22px;">
-                ×
-            </button>
-        </div>
-
-        <div style="padding:22px;">
-            <div style="
-                background:#F6F1FB;
-                padding:15px;
-                border-radius:12px;
-                color:#40206D;
-                font-size:13px;
-                line-height:1.6;
-            ">
-                Olá! 👋 Eu sou o Neo Wave.
-                <br><br>
-                Estou aqui para ajudar você a administrar sua empresa.
-                <br><br>
-                Em breve teremos minhas ferramentas inteligentes disponíveis!
-            </div>
-        </div>
-    `;
-
-    document.body.appendChild(windowWave);
-
-    document.getElementById("closeNeoWave").addEventListener("click", () => {
-        windowWave.remove();
-    });
+    window.location.href = url.toString();
 }
 
 if (neoWaveButton) {
-    neoWaveButton.addEventListener("click", openNeoWave);
+    neoWaveButton.addEventListener("click", () => {
+        openNeoWave();
+    });
 }
 
+document.addEventListener("click", event => {
+
+    const waveButton = event.target.closest("[data-wave-prompt]");
+
+    if (!waveButton) return;
+
+    event.preventDefault();
+
+    openNeoWave(waveButton.dataset.wavePrompt);
+});
 
 /* =========================================
    NEO FINANCEIRO
