@@ -1893,7 +1893,7 @@
         </button>
 
         <button type="button" class="supplier-menu-card"
-                data-supplier-view="neowave">
+                data-wave-prompt="Analise meus fornecedores e as mercadorias cadastradas. Identifique os melhores preços, fornecedores mais vantajosos e oportunidades de economia."
             <i data-lucide="brain-circuit"></i>
             <span class="finance-plan-label">ELITE</span>
             <h3>Gestão Inteligente Neo Wave</h3>
@@ -2067,7 +2067,10 @@
 <div class="module-header"><div><h2>Relatórios</h2><p>Consulte e exporte informações da operação.</p></div><button class="neo-primary" data-action="create-report">＋ Criar relatório</button></div>
 <div class="neo-stats"><article><span>Funcionários</span><strong id="reportEmployees">0</strong></article><article><span>Produtos em estoque</span><strong id="reportStock">0</strong></article><article><span>Registros de ponto</span><strong id="reportTime">0</strong></article><article><span>Clientes cadastrados</span><strong id="reportClients">0</strong></article></div>
 <div class="neo-report-grid"><button data-report="pontos">Relatório de pontos<span>Entradas, saídas e atrasos</span></button><button data-report="clientes">Relatório de clientes<span>Cadastro e situação</span></button><button data-report="estoque">Relatório de estoque<span>Quantidades e alertas</span></button><button data-report="funcionarios">Relatório de funcionários<span>Equipe, funções e jornadas</span></button><button data-report="financeiro">Relatório financeiro<span>Entradas, despesas e salários</span></button></div>
-<div class="neo-alert-panel neo-elite-panel" data-plan-feature="elite"><strong>✦ Neo Wave — Resumo inteligente dos relatórios</strong><p>Gera um resumo consolidado de funcionários, ponto, clientes, estoque e financeiro com os dados registrados neste sistema.</p><button class="neo-primary" data-action="wave-report">Gerar resumo Neo Wave</button></div>
+<div class="neo-alert-panel neo-elite-panel" data-plan-feature="elite"><strong>✦ Neo Wave — Resumo inteligente dos relatórios</strong><p>Gera um resumo consolidado de funcionários, ponto, clientes, estoque e financeiro com os dados registrados neste sistema.</p><button class="neo-primary"
+data-wave-prompt="Gere um resumo geral dos relatórios da minha empresa. Analise financeiro, clientes, estoque, funcionários e controle de ponto. Destaque indicadores, problemas e oportunidades de melhoria.">
+Gerar resumo Neo Wave
+</button></div>
 <div id="reportOutput" class="neo-report-output" aria-live="polite"></div>
 
 </section>
