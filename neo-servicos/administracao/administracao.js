@@ -2430,6 +2430,211 @@ document.addEventListener("DOMContentLoaded", () => {
 
 })();
 /* =========================================
+   NEO ADMIN — CADASTRO DE FORNECEDORES
+   FIREBASE / FIRESTORE
+========================================= */
+
+let supplierCompanyId = null;
+let suppliers = [];
+
+const supplierForm = document.getElementById("supplierForm");
+
+const supplierList = document.getElementById("supplierList");
+
+const supplierProductSupplier =
+    document.getElementById("supplierProductSupplier");
+
+// Aguarda a autenticação e identifica a empresa
+const supplierAuthReady = new Promise(resolve => {
+
+    onAuthStateChanged(auth, async user => {
+
+        if (!user) {
+            supplierCompanyId = null;
+            resolve(false);
+            return;
+        }
+
+        try {
+
+            await firebaseReady;
+
+            const userRef = doc(db, "usuarios", user.uid);
+            const userSnap = await getDoc(userRef);
+
+            if (!userSnap.exists()) {
+                throw new Error("Perfil do usuário não encontrado.");
+            }
+
+            supplierCompanyId = userSnap.data().empresaId;
+
+            if (!supplierCompanyId) {
+                throw new Error("Empresa não identificada.");
+            }
+
+            await loadSuppliers();
+
+            resolve(true);
+
+        } catch (error) {
+
+            console.error("Erro ao identificar empresa:", error);
+
+            showNotification(
+                "Não foi possível carregar os fornecedores."
+            );
+
+            resolve(false);
+        }
+
+    }, error => {
+        console.error("Erro de autenticação:", error);
+        resolve(false);
+    });
+
+});
+
+// Carregar fornecedores da empresa
+async function loadSuppliers() {
+
+    if (!supplierCompanyId) return;
+
+    const suppliersRef = collection(
+        db,
+        "empresas",
+        supplierCompanyId,
+        "fornecedores"
+    );
+
+    const snapshot = await getDocs(suppliersRef);
+
+    suppliers = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+    }));
+
+    renderSuppliers();
+}
+
+// Mostrar fornecedores cadastrados
+function renderSuppliers() {
+
+    if (supplierList) {
+
+        if (!suppliers.length) {
+
+            supplierList.innerHTML =
+                "<p>Nenhum fornecedor cadastrado ainda.</p>";
+
+        } else {
+
+            supplierList.innerHTML = suppliers.map(supplier => `
+                <div class="supplier-list-item">
+                    <strong>${escapeHTML(supplier.name)}</strong>
+                    <span>${escapeHTML(supplier.phone || "Sem telefone")}</span>
+                    <span>${escapeHTML(supplier.document || "Sem documento")}</span>
+                </div>
+            `).join("");
+        }
+    }
+
+    if (supplierProductSupplier) {
+
+        supplierProductSupplier.innerHTML = `
+            <option value="">Selecione um fornecedor</option>
+            ${suppliers.map(supplier => `
+                <option value="${supplier.id}">
+                    ${escapeHTML(supplier.name)}
+                </option>
+            `).join("")}
+        `;
+    }
+}
+
+// Salvar fornecedor
+if (supplierForm) {
+
+    supplierForm.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        const name = document.getElementById("supplierName")
+            ?.value.trim();
+
+        const documentNumber = document.getElementById("supplierDocument")
+            ?.value.trim();
+
+        const phone = document.getElementById("supplierPhone")
+            ?.value.trim();
+
+        const email = document.getElementById("supplierEmail")
+            ?.value.trim();
+
+        const notes = document.getElementById("supplierNotes")
+            ?.value.trim();
+
+        if (!name) {
+            showNotification("Informe o nome do fornecedor.");
+            return;
+        }
+
+        const authenticated = await supplierAuthReady;
+
+        if (!authenticated || !supplierCompanyId) {
+            showNotification("Não foi possível identificar sua empresa.");
+            return;
+        }
+
+        const submitButton = supplierForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        if (submitButton) submitButton.disabled = true;
+
+        try {
+
+            const suppliersRef = collection(
+                db,
+                "empresas",
+                supplierCompanyId,
+                "fornecedores"
+            );
+
+            await addDoc(suppliersRef, {
+
+                nome: name,
+                documento: documentNumber,
+                telefone: phone,
+                email: email,
+                observacoes: notes,
+                status: "ativo",
+
+                criadoEm: serverTimestamp(),
+                atualizadoEm: serverTimestamp()
+
+            });
+
+            supplierForm.reset();
+
+            await loadSuppliers();
+
+            showNotification("Fornecedor cadastrado com sucesso!");
+
+        } catch (error) {
+
+            console.error("Erro ao cadastrar fornecedor:", error);
+
+            showNotification("Erro ao salvar fornecedor no Firebase.");
+
+        } finally {
+
+            if (submitButton) submitButton.disabled = false;
+        }
+
+    });
+}
+
+/* =========================================
    NEO ADMIN — NAVEGAÇÃO FORNECEDORES
 ========================================= */
 
