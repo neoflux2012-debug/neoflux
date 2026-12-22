@@ -1909,13 +1909,22 @@
             <p>Cadastre mercadorias e acompanhe seus valores.</p>
         </button>
 
-        <button type="button" class="supplier-menu-card"
-                data-wave-prompt="Analise meus fornecedores e as mercadorias cadastradas. Identifique os melhores preços, fornecedores mais vantajosos e oportunidades de economia."
-            <i data-lucide="brain-circuit"></i>
-            <span class="finance-plan-label">ELITE</span>
-            <h3>Gestão Inteligente Neo Wave</h3>
-            <p>Análise inteligente de fornecedores e mercadorias.</p>
-        </button>
+        <button type="button"
+        class="supplier-menu-card"
+        data-supplier-view="historico">
+
+    <i data-lucide="chart-no-axes-combined"></i>
+
+    <span class="finance-plan-label">PRO / ELITE</span>
+
+    <h3>Histórico e comparação</h3>
+
+    <p>
+        Acompanhe a evolução dos preços e compare
+        fornecedores para encontrar as melhores condições.
+    </p>
+
+</button>
 
     </div>
 
@@ -1979,36 +1988,61 @@
     </div>
 
     <!-- NEO WAVE ELITE -->
-    <div class="supplier-subview" data-supplier-view-content="neowave" hidden>
+   <!-- HISTÓRICO E COMPARAÇÃO — PRO / ELITE -->
+<div class="supplier-subview"
+     data-supplier-view-content="historico"
+     hidden>
 
-        <div class="client-report-elite" data-plan-feature="elite">
-            <i data-lucide="brain-circuit"></i>
+    <button type="button"
+            class="supplier-back-button"
+            data-supplier-back>
+        <i data-lucide="arrow-left"></i>
+        Voltar aos fornecedores
+    </button>
+
+    <div data-plan-feature="start" class="client-start-message">
+        <i data-lucide="lock"></i>
+        <h3>Recurso exclusivo Pro e Elite</h3>
+        <p>
+            Atualize seu plano para acompanhar o histórico
+            e comparar preços entre fornecedores.
+        </p>
+    </div>
+
+    <div data-plan-feature="pro">
+
+        <div class="module-header">
             <div>
-                <span class="finance-plan-label">ELITE</span>
-                <h3>Gestão Inteligente Neo Wave</h3>
+                <h2>Histórico e comparação</h2>
                 <p>
-                    Análise inteligente dos fornecedores e dos valores
-                    das mercadorias cadastradas.
+                    Acompanhe preços e encontre as melhores
+                    condições de compra.
                 </p>
             </div>
         </div>
 
-        <div class="client-start-message" data-plan-feature="start">
-            <i data-lucide="lock"></i>
-            <h3>Recurso exclusivo do Elite</h3>
-            <p>Atualize seu plano para utilizar a Gestão Inteligente Neo Wave.</p>
+        <div class="neo-toolbar">
+            <label>
+                Mercadoria
+                <select id="supplierHistoryProduct">
+                    <option value="">Todas as mercadorias</option>
+                </select>
+            </label>
         </div>
 
-        <div class="client-start-message" data-plan-feature="pro">
-            <i data-lucide="lock"></i>
-            <h3>Recurso exclusivo do Elite</h3>
-            <p>Atualize seu plano para utilizar a Gestão Inteligente Neo Wave.</p>
+        <div class="neo-subsection">
+            <h3>Histórico de preços</h3>
+            <div id="supplierHistoryList"></div>
+        </div>
+
+        <div class="neo-subsection">
+            <h3>Comparação de fornecedores</h3>
+            <div id="supplierComparisonList"></div>
         </div>
 
     </div>
 
-</section>
-
+</div>
 
             <!-- =================================
                  SERVIÇOS
