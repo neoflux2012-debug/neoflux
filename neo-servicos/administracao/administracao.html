@@ -1877,14 +1877,31 @@
 
     <!-- MENU PRINCIPAL -->
     <div class="supplier-menu">
+<button type="button"
+        class="supplier-menu-card supplier-wave-card"
+        data-supplier-view="neowave">
 
-        <button type="button" class="supplier-menu-card"
-                data-supplier-view="cadastro">
-            <i data-lucide="user-plus"></i>
-            <h3>Cadastrar fornecedor</h3>
-            <p>Registre seus fornecedores e seus contatos.</p>
-        </button>
+    <span class="wave-best-choice">✦ MELHOR ESCOLHA</span>
 
+    <div class="wave-card-icon">
+        <i data-lucide="brain-circuit"></i>
+    </div>
+
+    <span class="wave-elite-label">PLANO ELITE</span>
+
+    <h3>Neo Wave Inteligente</h3>
+
+    <p>
+        Tenha análises inteligentes de fornecedores,
+        compare preços e descubra oportunidades de economia.
+    </p>
+
+    <span class="wave-card-action">
+        Conhecer inteligência Neo Wave
+        <i data-lucide="arrow-right"></i>
+    </span>
+
+</button>
         <button type="button" class="supplier-menu-card"
                 data-supplier-view="mercadorias">
             <i data-lucide="package"></i>
@@ -1904,6 +1921,10 @@
 
     <!-- CADASTRO DE FORNECEDOR -->
     <div class="supplier-subview" data-supplier-view-content="cadastro" hidden>
+        <button type="button" class="supplier-back-button" data-supplier-back>
+    <i data-lucide="arrow-left"></i>
+    Voltar aos fornecedores
+</button>
         <h3>Cadastrar fornecedor</h3>
 
         <form id="supplierForm">
@@ -1931,6 +1952,10 @@
 
     <!-- VALOR DAS MERCADORIAS -->
     <div class="supplier-subview" data-supplier-view-content="mercadorias" hidden>
+        <button type="button" class="supplier-back-button" data-supplier-back>
+    <i data-lucide="arrow-left"></i>
+    Voltar aos fornecedores
+</button>
         <h3>Valor da mercadoria</h3>
 
         <form id="supplierProductForm">
