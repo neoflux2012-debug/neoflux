@@ -979,23 +979,6 @@ document.querySelectorAll("[data-finance-chart]").forEach(button => {
     });
 });
 
-
-/* =========================================
-   ATUALIZAR DASHBOARD
-========================================= */
-
-function updateFinanceDashboard() {
-
-    updatePlanFeatures();
-
-    updateFinanceSummary();
-
-    updateFinanceTable();
-
-    renderFinanceChart();
-}
-
-
 /* =========================================
    ATUALIZAÇÃO DOS FILTROS
 ========================================= */
