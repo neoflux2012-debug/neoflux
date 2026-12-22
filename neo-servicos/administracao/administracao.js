@@ -5,7 +5,7 @@ import {
     auth,
     db,
     firebaseReady
-} from "./firebase.js";
+} from "../../firebase.js";
 
 import {
     onAuthStateChanged
