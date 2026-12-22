@@ -2638,7 +2638,35 @@ if (supplierForm) {
    NEO ADMIN — NAVEGAÇÃO FORNECEDORES
 ========================================= */
 
+/* =========================================
+   NEO ADMIN — NAVEGAÇÃO FORNECEDORES
+========================================= */
+
 document.addEventListener("click", function(event) {
+
+    const backButton = event.target.closest("[data-supplier-back]");
+
+    // VOLTAR AO MENU DE FORNECEDORES
+    if (backButton) {
+
+        const menu = document.querySelector(
+            "#fornecedores .supplier-menu"
+        );
+
+        const subviews = document.querySelectorAll(
+            "#fornecedores [data-supplier-view-content]"
+        );
+
+        subviews.forEach(section => {
+            section.hidden = true;
+        });
+
+        if (menu) menu.hidden = false;
+
+        if (window.lucide) lucide.createIcons();
+
+        return;
+    }
 
     const button = event.target.closest("[data-supplier-view]");
 
@@ -2646,7 +2674,7 @@ document.addEventListener("click", function(event) {
 
     const view = button.dataset.supplierView;
 
-    // Gestão inteligente abre a central Neo Wave
+    // GESTÃO INTELIGENTE NEO WAVE
     if (view === "neowave") {
 
         const mensagem =
@@ -2662,23 +2690,25 @@ document.addEventListener("click", function(event) {
         url.searchParams.set("origem", "Neo Administração");
 
         window.location.href = url.toString();
+
         return;
     }
 
-    // Abre cadastro ou mercadorias
-    const menu = document.querySelector("#fornecedores .supplier-menu");
+    const menu = document.querySelector(
+        "#fornecedores .supplier-menu"
+    );
 
     const subviews = document.querySelectorAll(
         "#fornecedores [data-supplier-view-content]"
     );
 
-    subviews.forEach(function(section) {
+    subviews.forEach(section => {
         section.hidden =
             section.dataset.supplierViewContent !== view;
     });
 
-    if (menu) {
-        menu.hidden = true;
-    }
+    if (menu) menu.hidden = true;
+
+    if (window.lucide) lucide.createIcons();
 
 });
