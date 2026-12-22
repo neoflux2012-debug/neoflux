@@ -1864,16 +1864,123 @@
                  FORNECEDORES
             ================================== -->
 
-            <section class="page" id="fornecedores">
+           
+<!-- =================================
+     FORNECEDORES
+================================== -->
+<section class="page" id="fornecedores">
 
-<div class="module-header"><div><h2>Fornecedores</h2><p>Cadastre parceiros, acompanhe condições e organize compras.</p></div><button class="neo-primary" data-action="add-supplier">＋ Adicionar fornecedor</button></div>
-<div class="neo-stats"><article><span>Fornecedores ativos</span><strong id="supplierCount">0</strong></article><article><span>Pedidos em aberto</span><strong id="openPurchaseCount">0</strong></article><article><span>Compras registradas</span><strong id="purchaseTotal">R$ 0,00</strong></article></div>
-<div class="neo-toolbar"><input id="supplierSearch" placeholder="Buscar fornecedor..."><select id="supplierCategoryFilter"><option value="">Todas as categorias</option></select><select id="supplierStatusFilter"><option value="">Todos os status</option><option value="ativo">Ativos</option><option value="inativo">Inativos</option></select><button class="neo-secondary" data-action="add-supplier-category">＋ Adicionar categoria</button></div>
-<div id="supplierCategoryChips" class="neo-chips"></div><div id="supplierGrid" class="neo-card-grid"></div>
-<div class="neo-subsection"><div class="neo-section-heading"><div><h3>Pedidos e ordens de compra</h3><p>Registre pedidos, acompanhe entregas e confirme recebimentos.</p></div><button class="neo-primary" data-action="add-order">＋ Nova ordem</button></div><div class="neo-table-wrap"><table class="neo-table"><thead><tr><th>Ordem</th><th>Fornecedor</th><th>Data</th><th>Entrega prevista</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead><tbody id="purchaseOrdersTable"></tbody></table></div></div>
-<div class="neo-modal" id="supplierModal" hidden><div class="neo-modal-card"><button class="neo-modal-close" data-close="supplierModal">×</button><h3 id="supplierModalTitle">Adicionar fornecedor</h3><form id="supplierForm" class="neo-form"><input type="hidden" id="supplierId"><label>Nome da empresa / fornecedor<input id="supplierName" required></label><div class="neo-form-row"><label>Representante<input id="supplierRep"></label><label>Categoria<select id="supplierCategory"></select></label></div><div class="neo-form-row"><label>Telefone / WhatsApp<input id="supplierPhone"></label><label>E-mail<input id="supplierEmail" type="email"></label></div><div class="neo-form-row"><label>Prazo de entrega (dias)<input id="supplierLead" type="number" min="0" value="1"></label><label>Prazo de pagamento (dias)<input id="supplierPayment" type="number" min="0" value="0"></label></div><div class="neo-form-row"><label>Pedido mínimo (R$)<input id="supplierMinimum" type="number" min="0" step=".01" value="0"></label><label>Status<select id="supplierStatus"><option value="ativo">Ativo</option><option value="inativo">Inativo</option></select></label></div><label>Observações<textarea id="supplierNotes" rows="3"></textarea></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="supplierModal">Cancelar</button><button class="neo-primary">Salvar fornecedor</button></div></form></div></div>
-<div class="neo-modal" id="categoryModal" hidden><div class="neo-modal-card neo-modal-small"><button class="neo-modal-close" data-close="categoryModal">×</button><h3>Adicionar categoria</h3><form id="categoryForm" class="neo-form"><label>Nome da categoria<input id="categoryName" required maxlength="50" placeholder="Ex.: Embalagens"></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="categoryModal">Cancelar</button><button class="neo-primary">Adicionar</button></div></form></div></div>
-<div class="neo-modal" id="orderModal" hidden><div class="neo-modal-card"><button class="neo-modal-close" data-close="orderModal">×</button><h3>Nova ordem de compra</h3><form id="orderForm" class="neo-form"><label>Fornecedor<select id="orderSupplier" required></select></label><div class="neo-form-row"><label>Data do pedido<input id="orderDate" type="date" required></label><label>Entrega prevista<input id="orderDelivery" type="date"></label></div><label>Itens do pedido<textarea id="orderItems" rows="4" required placeholder="Produto — quantidade — valor unitário (um por linha)"></textarea></label><label>Valor total (R$)<input id="orderTotal" type="number" min="0" step=".01" required></label><label>Observações<textarea id="orderNotes" rows="2"></textarea></label><div class="neo-form-actions"><button type="button" class="neo-secondary" data-close="orderModal">Cancelar</button><button class="neo-primary">Salvar ordem</button></div></form></div></div>
+    <div class="module-header">
+        <h2>Fornecedores</h2>
+        <p>Cadastre fornecedores e acompanhe os valores das mercadorias.</p>
+    </div>
+
+    <!-- MENU PRINCIPAL -->
+    <div class="supplier-menu">
+
+        <button type="button" class="supplier-menu-card"
+                data-supplier-view="cadastro">
+            <i data-lucide="user-plus"></i>
+            <h3>Cadastrar fornecedor</h3>
+            <p>Registre seus fornecedores e seus contatos.</p>
+        </button>
+
+        <button type="button" class="supplier-menu-card"
+                data-supplier-view="mercadorias">
+            <i data-lucide="package"></i>
+            <h3>Valor da mercadoria</h3>
+            <p>Cadastre mercadorias e acompanhe seus valores.</p>
+        </button>
+
+        <button type="button" class="supplier-menu-card"
+                data-supplier-view="neowave">
+            <i data-lucide="brain-circuit"></i>
+            <span class="finance-plan-label">ELITE</span>
+            <h3>Gestão Inteligente Neo Wave</h3>
+            <p>Análise inteligente de fornecedores e mercadorias.</p>
+        </button>
+
+    </div>
+
+    <!-- CADASTRO DE FORNECEDOR -->
+    <div class="supplier-subview" data-supplier-view-content="cadastro" hidden>
+        <h3>Cadastrar fornecedor</h3>
+
+        <form id="supplierForm">
+
+            <label for="supplierName">Nome do fornecedor</label>
+            <input type="text" id="supplierName" required>
+
+            <label for="supplierDocument">CPF ou CNPJ</label>
+            <input type="text" id="supplierDocument">
+
+            <label for="supplierPhone">Telefone / WhatsApp</label>
+            <input type="tel" id="supplierPhone">
+
+            <label for="supplierEmail">E-mail</label>
+            <input type="email" id="supplierEmail">
+
+            <label for="supplierNotes">Observações</label>
+            <textarea id="supplierNotes"></textarea>
+
+            <button type="submit">Salvar fornecedor</button>
+        </form>
+
+        <div id="supplierList"></div>
+    </div>
+
+    <!-- VALOR DAS MERCADORIAS -->
+    <div class="supplier-subview" data-supplier-view-content="mercadorias" hidden>
+        <h3>Valor da mercadoria</h3>
+
+        <form id="supplierProductForm">
+
+            <label for="supplierProductName">Nome da mercadoria</label>
+            <input type="text" id="supplierProductName" required>
+
+            <label for="supplierProductSupplier">Fornecedor</label>
+            <select id="supplierProductSupplier" required>
+                <option value="">Selecione um fornecedor</option>
+            </select>
+
+            <label for="supplierProductPrice">Valor da mercadoria</label>
+            <input type="number" id="supplierProductPrice"
+                   min="0" step="0.01" required>
+
+            <button type="submit">Salvar mercadoria</button>
+        </form>
+
+        <div id="supplierProductList"></div>
+    </div>
+
+    <!-- NEO WAVE ELITE -->
+    <div class="supplier-subview" data-supplier-view-content="neowave" hidden>
+
+        <div class="client-report-elite" data-plan-feature="elite">
+            <i data-lucide="brain-circuit"></i>
+            <div>
+                <span class="finance-plan-label">ELITE</span>
+                <h3>Gestão Inteligente Neo Wave</h3>
+                <p>
+                    Análise inteligente dos fornecedores e dos valores
+                    das mercadorias cadastradas.
+                </p>
+            </div>
+        </div>
+
+        <div class="client-start-message" data-plan-feature="start">
+            <i data-lucide="lock"></i>
+            <h3>Recurso exclusivo do Elite</h3>
+            <p>Atualize seu plano para utilizar a Gestão Inteligente Neo Wave.</p>
+        </div>
+
+        <div class="client-start-message" data-plan-feature="pro">
+            <i data-lucide="lock"></i>
+            <h3>Recurso exclusivo do Elite</h3>
+            <p>Atualize seu plano para utilizar a Gestão Inteligente Neo Wave.</p>
+        </div>
+
+    </div>
 
 </section>
 
