@@ -3049,7 +3049,7 @@ button[disabled] {
    NEO CLIENTES — IDENTIDADE VISUAL
 ========================================= */
 
-#clientes {
+#clientes.active {
     display: flex;
     flex-direction: column;
     gap: 25px;
