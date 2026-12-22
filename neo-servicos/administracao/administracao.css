@@ -3922,41 +3922,64 @@ button[disabled] {
 #fornecedores .supplier-menu {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 22px;
+    width: 100%;
+    align-items: stretch;
 }
 
 #fornecedores .supplier-menu-card {
-    position: relative;
-    min-height: 210px;
-    padding: 28px 22px;
-    background: #FFFFFF;
-    border: 1px solid #EAE7EF;
-    border-radius: 18px;
-    box-shadow: 0 5px 18px rgba(35, 20, 55, 0.06);
+    width: 100%;
+    min-width: 0;
+    min-height: 230px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    text-align: left;
+    justify-content: flex-start;
+    gap: 13px;
+    background: #fff;
+    border: 1px solid #EAE7EF;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(35,20,55,.06);
     color: #292333;
-    transition: 0.2s ease;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
 }
 
-#fornecedores .supplier-menu-card:hover {
-    transform: translateY(-4px);
-    border-color: #8A60C7;
-    box-shadow: 0 10px 25px rgba(64, 32, 109, 0.12);
+#fornecedores .supplier-menu-card:nth-child(3) {
+    width: 100%;
+    min-width: 0;
+    grid-column: auto;
+}
+
+#fornecedores .supplier-menu-card h3 {
+    color: #40206D;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+#fornecedores .supplier-menu-card p {
+    color: #85808D;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 #fornecedores .supplier-menu-card svg {
     width: 28px;
     height: 28px;
     color: #6134A0;
+    flex-shrink: 0;
 }
 
-#fornecedores .supplier-menu-card h3 {
-    font-size: 17px;
-    color: #40206D;
+#fornecedores [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    #fornecedores .supplier-menu {
+        grid-template-columns: 1fr;
+    }
 }
 
 #fornecedores .supplier-menu-card p {
