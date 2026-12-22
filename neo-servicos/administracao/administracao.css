@@ -4104,3 +4104,28 @@ button[disabled] {
     width: 17px;
     height: 17px;
 }
+.supplier-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    margin-bottom: 24px;
+    background: #F3EFF9;
+    color: #6134A0;
+    border: 1px solid #E4D9F2;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.supplier-back-button:hover {
+    background: #6134A0;
+    color: #FFFFFF;
+    transform: translateX(-3px);
+}
+
+.supplier-back-button svg {
+    width: 18px;
+    height: 18px;
+}
